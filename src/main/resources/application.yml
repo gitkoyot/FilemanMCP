@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: fileman-mcp
+
+  ai:
+    mcp:
+      server:
+        # Streamable-HTTP: the server is an independent process that remote MCP clients
+        # (GitHub Copilot, Claude, ...) connect to over the network. SSE is deprecated,
+        # STDIO would only work for a client running on this same machine.
+        protocol: STREAMABLE
+        type: SYNC
+        name: fileman-mcp
+        version: 0.0.1
+        instructions: >
+          Read-only introspection of the machine this server runs on.
+          Use list_log_files / search_logs / read_log_file / tail_log_file to investigate
+          application logs under the configured log directory, and get_system_metrics /
+          list_processes to inspect CPU, memory and running processes.
+          Nothing here modifies the machine.
+        capabilities:
+          tool: true
+          # No resources, prompts or completions are defined; advertising them would only
+          # invite clients to make calls that return nothing.
+          resource: false
+          prompt: false
+          completion: false
+        streamable-http:
+          mcp-endpoint: /mcp
+          keep-alive-interval: 30s
+
+server:
+  port: 8080
+
+fileman:
+  logs:
+    # The single directory this server may read. Override per host, e.g. with
+    # FILEMAN_LOGS_DIRECTORY=/var/log/myapp or --fileman.logs.directory=/var/log/myapp.
+    directory: ./logs
+    include-globs:
+      - "*.log"
+      - "*.txt"
+      - "*.out"
+    max-lines: 2000
+    max-files: 500
+    max-matches: 500
+    max-context-lines: 20
+    max-file-size-bytes: 1073741824
+  metrics:
+    # CPU usage is a rate, so every metrics call samples twice this far apart.
+    sample-interval: 500ms
+    max-processes: 200
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+
+logging:
+  level:
+    com.example.filemanmcp: INFO
