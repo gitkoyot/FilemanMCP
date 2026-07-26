@@ -1,5 +1,8 @@
 package com.example.filemanmcp;
 
+import com.example.filemanmcp.info.ServerInfoController;
+import com.example.filemanmcp.info.ServerInfoTools;
+import com.example.filemanmcp.info.model.ServerInfo;
 import com.example.filemanmcp.log.LogController;
 import com.example.filemanmcp.log.LogTools;
 import com.example.filemanmcp.system.SystemController;
@@ -9,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
 
+import java.nio.file.Path;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,16 +31,32 @@ class FilemanMcpApplicationTests {
     @Autowired
     private ApplicationContext context;
 
-	@Test
-	void contextLoads() {
+    @Test
+    void contextLoads() {
         assertThat(this.context).isNotNull();
     }
 
     @Test
     void bothSurfacesAreWired() {
         assertThat(List.of(this.context.getBean(LogTools.class), this.context.getBean(SystemTools.class),
-                this.context.getBean(LogController.class), this.context.getBean(SystemController.class)))
+                this.context.getBean(ServerInfoTools.class), this.context.getBean(LogController.class),
+                this.context.getBean(SystemController.class), this.context.getBean(ServerInfoController.class)))
                 .doesNotContainNull();
-	}
+    }
+
+    @Test
+    void serverInfoReflectsTheRunningConfiguration() {
+        ServerInfo info = this.context.getBean(ServerInfoTools.class).getServerInfo();
+
+        assertThat(info.name()).isEqualTo("fileman-mcp");
+        assertThat(info.mcpEndpoint()).isEqualTo("/mcp");
+        assertThat(info.logDirectory()).isEqualTo(Path.of(System.getProperty("java.io.tmpdir"))
+                .toAbsolutePath()
+                .normalize()
+                .toString());
+        assertThat(info.logDirectoryReadable()).isTrue();
+        assertThat(info.searchEngine()).isIn("grep", "java");
+        assertThat(info.uptimeSeconds()).isNotNegative();
+    }
 
 }

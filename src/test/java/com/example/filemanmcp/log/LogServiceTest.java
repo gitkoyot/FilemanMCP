@@ -1,6 +1,7 @@
 package com.example.filemanmcp.log;
 
 import com.example.filemanmcp.config.LogsProperties;
+import com.example.filemanmcp.log.model.FileDownload;
 import com.example.filemanmcp.log.model.LogContent;
 import com.example.filemanmcp.log.model.LogFileInfo;
 import com.example.filemanmcp.log.model.LogSearchResult;
@@ -9,14 +10,27 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Base64;
 import java.util.List;
 import java.util.stream.IntStream;
+import java.util.zip.GZIPOutputStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/**
+ * Behaviour of {@link LogService} with the built-in Java search engine.
+ *
+ * <p>
+ * {@code system-grep-enabled} is switched off deliberately: these tests pin the semantics
+ * of the portable engine, which must hold on every host including Windows. The grep engine
+ * is covered separately by {@link SystemGrepSearcherTest}, which skips itself when the
+ * binary is absent.
+ */
 class LogServiceTest {
 
     @TempDir
@@ -34,7 +48,10 @@ class LogServiceTest {
     void setUp() {
         this.properties = new LogsProperties();
         this.properties.setDirectory(this.root);
-        this.service = new LogService(new LogPathResolver(this.properties), this.properties);
+        this.properties.setSystemGrepEnabled(false);
+        LogPathResolver resolver = new LogPathResolver(this.properties);
+        this.service = new LogService(resolver, this.properties, new JavaLogSearcher(resolver),
+                new SystemGrepSearcher(resolver, this.properties));
     }
 
     private Path write(String relative, String content) throws IOException {
@@ -43,19 +60,48 @@ class LogServiceTest {
         return Files.writeString(file, content);
     }
 
+    private Path writeGzip(String relative, String content) throws IOException {
+        Path file = this.root.resolve(relative);
+        Files.createDirectories(file.getParent());
+        try (OutputStream out = new GZIPOutputStream(Files.newOutputStream(file))) {
+            out.write(content.getBytes(StandardCharsets.UTF_8));
+        }
+        return file;
+    }
+
     @Test
     void listsOnlyFilesMatchingIncludeGlobs() throws IOException {
         write("app.log", "a\n");
         write("notes.md", "b\n");
 
-        assertThat(this.service.listFiles(null, true, null)).extracting(LogFileInfo::path).containsExactly("app.log");
+        assertThat(this.service.listFiles(null, true, false, null)).extracting(LogFileInfo::path)
+                .containsExactly("app.log");
+    }
+
+    @Test
+    void allFilesIgnoresIncludeGlobs() throws IOException {
+        write("app.log", "a\n");
+        write("notes.md", "b\n");
+        write("application.conf", "c\n");
+
+        assertThat(this.service.listFiles(null, true, true, null)).extracting(LogFileInfo::path)
+                .containsExactlyInAnyOrder("app.log", "notes.md", "application.conf");
+    }
+
+    @Test
+    void explicitPatternWinsOverAllFilesFlag() throws IOException {
+        write("app.log", "a\n");
+        write("notes.md", "b\n");
+
+        assertThat(this.service.listFiles("*.md", true, true, null)).extracting(LogFileInfo::path)
+                .containsExactly("notes.md");
     }
 
     @Test
     void listsRecursivelyAndReportsPathsWithForwardSlashes() throws IOException {
         write("nginx/error.log", "a\n");
 
-        assertThat(this.service.listFiles(null, true, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles(null, true, false, null)).extracting(LogFileInfo::path)
                 .containsExactly("nginx/error.log");
     }
 
@@ -64,7 +110,8 @@ class LogServiceTest {
         write("app.log", "a\n");
         write("nginx/error.log", "b\n");
 
-        assertThat(this.service.listFiles(null, false, null)).extracting(LogFileInfo::path).containsExactly("app.log");
+        assertThat(this.service.listFiles(null, false, false, null)).extracting(LogFileInfo::path)
+                .containsExactly("app.log");
     }
 
     @Test
@@ -72,7 +119,7 @@ class LogServiceTest {
         write("nginx/error.log", "a\n");
         write("nginx/access.log", "b\n");
 
-        assertThat(this.service.listFiles("error*", true, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles("error*", true, false, null)).extracting(LogFileInfo::path)
                 .containsExactly("nginx/error.log");
     }
 
@@ -81,7 +128,7 @@ class LogServiceTest {
         write("nginx/error.log", "a\n");
         write("app/error.log", "b\n");
 
-        assertThat(this.service.listFiles("nginx/*.log", true, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles("nginx/*.log", true, false, null)).extracting(LogFileInfo::path)
                 .containsExactly("nginx/error.log");
     }
 
@@ -92,7 +139,7 @@ class LogServiceTest {
         Files.setLastModifiedTime(older, java.nio.file.attribute.FileTime.fromMillis(1_000_000L));
         Files.setLastModifiedTime(newer, java.nio.file.attribute.FileTime.fromMillis(2_000_000L));
 
-        assertThat(this.service.listFiles(null, true, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles(null, true, false, null)).extracting(LogFileInfo::path)
                 .containsExactly("new.log", "old.log");
     }
 
@@ -167,6 +214,26 @@ class LogServiceTest {
     }
 
     @Test
+    void gzipFilesAreReadDecompressed() throws IOException {
+        writeGzip("app.log.1.gz", numberedLines(5));
+
+        assertThat(this.service.read("app.log.1.gz", 1L, 10).lines()).containsExactly("line 1", "line 2", "line 3",
+                "line 4", "line 5");
+        assertThat(this.service.tail("app.log.1.gz", 2).lines()).containsExactly("line 4", "line 5");
+    }
+
+    @Test
+    void gzipFilesAreSearched() throws IOException {
+        writeGzip("app.log.1.gz", "nothing\nOutOfMemoryError in rotated log\n");
+
+        LogSearchResult result = this.service.search("outofmemoryerror", false, null, null, 0, 10);
+
+        assertThat(result.matchCount()).isEqualTo(1);
+        assertThat(result.matches().get(0).path()).isEqualTo("app.log.1.gz");
+        assertThat(result.matches().get(0).lineNumber()).isEqualTo(2);
+    }
+
+    @Test
     void searchIsCaseInsensitiveByDefault() throws IOException {
         write("app.log", "nothing\nOutOfMemoryError here\n");
 
@@ -175,6 +242,13 @@ class LogServiceTest {
         assertThat(result.matchCount()).isEqualTo(1);
         assertThat(result.matches().get(0).lineNumber()).isEqualTo(2);
         assertThat(result.matches().get(0).path()).isEqualTo("app.log");
+    }
+
+    @Test
+    void searchReportsWhichEngineRan() throws IOException {
+        write("app.log", "boom\n");
+
+        assertThat(this.service.search("boom", false, null, null, 0, 10).engine()).isEqualTo("java");
     }
 
     @Test
@@ -289,6 +363,65 @@ class LogServiceTest {
 
         assertThat(lines).hasSize(1);
         assertThat(lines.get(0)).startsWith("ok");
+    }
+
+    @Test
+    void downloadReturnsExactBytesBase64Encoded() throws IOException {
+        write("app.log", "hello\n");
+
+        FileDownload download = this.service.download("app.log");
+
+        assertThat(download.path()).isEqualTo("app.log");
+        assertThat(download.sizeBytes()).isEqualTo(6);
+        assertThat(Base64.getDecoder().decode(download.contentBase64())).isEqualTo("hello\n".getBytes(
+                StandardCharsets.UTF_8));
+        assertThat(download.downloadPath()).isEqualTo("/api/logs/download?path=app.log");
+    }
+
+    @Test
+    void downloadReturnsGzipFileStillCompressed() throws IOException {
+        Path file = writeGzip("app.log.1.gz", "line 1\n");
+
+        FileDownload download = this.service.download("app.log.1.gz");
+
+        assertThat(Base64.getDecoder().decode(download.contentBase64())).isEqualTo(Files.readAllBytes(file));
+    }
+
+    @Test
+    void downloadUrlEncodesPathsWithSubdirectories() throws IOException {
+        write("nginx/error.log", "x\n");
+
+        assertThat(this.service.download("nginx/error.log").downloadPath())
+                .isEqualTo("/api/logs/download?path=nginx%2Ferror.log");
+    }
+
+    @Test
+    void downloadRejectsFilesOverTheInlineLimitAndNamesTheAlternative() throws IOException {
+        this.properties.setMaxInlineDownloadBytes(3);
+        write("app.log", "far too long\n");
+
+        assertThatThrownBy(() -> this.service.download("app.log")).isInstanceOf(LogAccessException.class)
+                .hasMessageContaining("inline limit")
+                .hasMessageContaining("/api/logs/download?path=app.log");
+    }
+
+    @Test
+    void downloadRejectsPathsOutsideTheRoot() {
+        assertThatThrownBy(() -> this.service.download("../secret.txt")).isInstanceOf(LogAccessException.class);
+    }
+
+    @Test
+    void fileForDownloadValidatesBeforeReturningThePath() throws IOException {
+        Path file = write("app.log", "x\n");
+
+        assertThat(this.service.fileForDownload("app.log")).isEqualTo(file.toAbsolutePath().normalize());
+        assertThatThrownBy(() -> this.service.fileForDownload("../secret.txt"))
+                .isInstanceOf(LogAccessException.class);
+    }
+
+    @Test
+    void searchEngineReportsTheJavaScannerWhenGrepIsDisabled() {
+        assertThat(this.service.searchEngine()).isEqualTo("java");
     }
 
 }

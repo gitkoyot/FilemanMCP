@@ -1,5 +1,6 @@
 package com.example.filemanmcp.log;
 
+import com.example.filemanmcp.log.model.FileDownload;
 import com.example.filemanmcp.log.model.LogContent;
 import com.example.filemanmcp.log.model.LogFileInfo;
 import com.example.filemanmcp.log.model.LogSearchResult;
@@ -13,7 +14,7 @@ import java.util.List;
  * MCP tools for log investigation.
  *
  * <p>
- * All four are read-only and confined to the directory configured as
+ * All five are read-only and confined to the directory configured as
  * {@code fileman.logs.directory}. The descriptions are written for a model rather than
  * for a developer: they say when to reach for the tool and how it composes with the
  * others, because that is what determines whether the model picks the right one.
@@ -21,7 +22,8 @@ import java.util.List;
  * <p>
  * The intended workflow is {@code list_log_files} to discover, {@code search_logs} to
  * locate, {@code read_log_file} to read around the hit, and {@code tail_log_file} for
- * "what is happening right now".
+ * "what is happening right now". {@code fetch_log_file} is the odd one out: it hands the
+ * raw bytes back so the client can save a copy.
  */
 @Component
 public class LogTools {
@@ -34,11 +36,13 @@ public class LogTools {
 
     @McpTool(name = "list_log_files",
             description = """
-                    List the log files available on this machine, newest first. Start here when you do not \
-                    yet know which file to look at. Returns each file's path relative to the configured log \
-                    directory, its size, and when it was last written; use that path with read_log_file, \
-                    tail_log_file or search_logs.""",
-            annotations = @McpTool.McpAnnotations(title = "List log files", readOnlyHint = true,
+                    List the files available on this machine, newest first. Start here when you do not yet \
+                    know which file to look at. By default only files that look like logs are listed \
+                    (*.log, *.txt, *.out, *.gz by configuration); set allFiles=true to see everything in the \
+                    directory regardless of extension. Returns each file's path relative to the configured \
+                    log directory, its size, and when it was last written; use that path with read_log_file, \
+                    tail_log_file, search_logs or fetch_log_file.""",
+            annotations = @McpTool.McpAnnotations(title = "List files", readOnlyHint = true,
                     destructiveHint = false, idempotentHint = true, openWorldHint = false))
     public List<LogFileInfo> listLogFiles(
             @McpToolParam(required = false,
@@ -51,9 +55,16 @@ public class LogTools {
                     description = "Descend into sub-directories. Defaults to true.") Boolean recursive,
 
             @McpToolParam(required = false,
+                    description = """
+                            List every file, ignoring the server's log-extension filter. Use this to see \
+                            what is actually in the directory, e.g. config files or archives sitting \
+                            alongside the logs. Defaults to false. An explicit pattern always wins over \
+                            this flag.""") Boolean allFiles,
+
+            @McpToolParam(required = false,
                     description = "Maximum number of files to return. Defaults to the server limit.") Integer limit) {
 
-        return this.logService.listFiles(pattern, recursive == null || recursive, limit);
+        return this.logService.listFiles(pattern, recursive == null || recursive, Boolean.TRUE.equals(allFiles), limit);
     }
 
     @McpTool(name = "tail_log_file",
@@ -103,7 +114,9 @@ public class LogTools {
                     line number and optional surrounding context. This is the main diagnostic tool: use it to \
                     find stack traces, error codes, request ids or timestamps without knowing which file they \
                     are in. Matching is case-insensitive by default. Set contextLines to see what happened \
-                    around each hit; follow up with read_log_file to read further.""",
+                    around each hit; follow up with read_log_file to read further. Rotated *.gz files are \
+                    searched too, decompressed on the fly. The response reports which engine ran (grep or \
+                    java) and how many files were scanned or skipped.""",
             annotations = @McpTool.McpAnnotations(title = "Search logs", readOnlyHint = true, destructiveHint = false,
                     idempotentHint = true, openWorldHint = false))
     public LogSearchResult searchLogs(
@@ -135,6 +148,25 @@ public class LogTools {
                             narrow the query or the pattern.""") Integer maxMatches) {
 
         return this.logService.search(query, regex, ignoreCase, pattern, contextLines, maxMatches);
+    }
+
+    @McpTool(name = "fetch_log_file",
+            description = """
+                    Download a whole file, returned base64-encoded so it can be written to disk verbatim. \
+                    Use this when the user wants to keep a copy of a log rather than read it in the \
+                    conversation — a *.gz comes back still compressed, giving a byte-identical copy. Only \
+                    small files are allowed, because the encoded bytes go through the conversation; for a \
+                    large file the call fails with a message naming the streaming download URL to use \
+                    instead, and the same URL is always returned in downloadPath. To read a file rather than \
+                    save it, use read_log_file or tail_log_file.""",
+            annotations = @McpTool.McpAnnotations(title = "Fetch a file", readOnlyHint = true,
+                    destructiveHint = false, idempotentHint = true, openWorldHint = false))
+    public FileDownload fetchLogFile(
+            @McpToolParam(description = """
+                    Path of the file relative to the configured log directory, as returned by \
+                    list_log_files (e.g. "app/application.log.1.gz").""") String path) {
+
+        return this.logService.download(path);
     }
 
 }

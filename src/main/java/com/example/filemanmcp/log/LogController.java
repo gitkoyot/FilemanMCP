@@ -8,11 +8,21 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 /**
@@ -32,9 +42,10 @@ public class LogController {
     }
 
     @GetMapping("/files")
-    @Operation(summary = "List log files",
+    @Operation(summary = "List files",
             description = """
-                    Lists the log files under the configured log directory, newest first. \
+                    Lists files under the configured log directory, newest first. By default only files \
+                    matching `fileman.logs.include-globs` are returned; pass `allFiles=true` for everything. \
                     Equivalent to the `list_log_files` MCP tool.""")
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Files listed, newest first."),
             @ApiResponse(responseCode = "400",
@@ -50,10 +61,14 @@ public class LogController {
             @Parameter(description = "Descend into sub-directories.",
                     example = "true") @RequestParam(defaultValue = "true") boolean recursive,
 
+            @Parameter(description = "List every file, ignoring `fileman.logs.include-globs`. An explicit "
+                    + "`pattern` still applies.",
+                    example = "false") @RequestParam(defaultValue = "false") boolean allFiles,
+
             @Parameter(description = "Maximum number of files to return; capped by `fileman.logs.max-files`.",
                     example = "50") @RequestParam(required = false) Integer limit) {
 
-        return this.logService.listFiles(pattern, recursive, limit);
+        return this.logService.listFiles(pattern, recursive, allFiles, limit);
     }
 
     @GetMapping("/tail")
@@ -128,6 +143,39 @@ public class LogController {
                     example = "100") @RequestParam(required = false) Integer maxMatches) {
 
         return this.logService.search(query, regex, ignoreCase, pattern, contextLines, maxMatches);
+    }
+
+    @GetMapping("/download")
+    @Operation(summary = "Download a file",
+            description = """
+                    Streams one file verbatim as an attachment, with no size limit — this is how large logs \
+                    and archives are pulled off the machine (`curl -OJ '.../download?path=app/app.log'`). \
+                    A `*.gz` is returned still compressed. The MCP equivalent, `fetch_log_file`, inlines the \
+                    bytes as base64 instead and is capped at `fileman.logs.max-inline-download-bytes`.""")
+    @ApiResponses({@ApiResponse(responseCode = "200", description = "The file, as an attachment."),
+            @ApiResponse(responseCode = "400",
+                    description = "Path is blank, escapes the log root, or does not point at a readable file.",
+                    content = @io.swagger.v3.oas.annotations.media.Content)})
+    public ResponseEntity<Resource> download(
+            @Parameter(description = "Path relative to the configured log directory.",
+                    example = "app/application.log", required = true) @RequestParam String path) {
+
+        Path file = this.logService.fileForDownload(path);
+        long length;
+        try {
+            length = Files.size(file);
+        } catch (IOException ex) {
+            throw new LogAccessException("failed to stat " + path + ": " + ex.getMessage());
+        }
+        // FileSystemResource streams, so a multi-gigabyte log never lands in heap.
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .contentLength(length)
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                        .filename(file.getFileName().toString(), StandardCharsets.UTF_8)
+                        .build()
+                        .toString())
+                .body(new FileSystemResource(file));
     }
 
 }

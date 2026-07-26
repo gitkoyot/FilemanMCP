@@ -1,19 +1,15 @@
 package com.example.filemanmcp.log;
 
 import com.example.filemanmcp.config.LogsProperties;
-import com.example.filemanmcp.log.model.LogContent;
-import com.example.filemanmcp.log.model.LogFileInfo;
-import com.example.filemanmcp.log.model.LogSearchMatch;
-import com.example.filemanmcp.log.model.LogSearchResult;
+import com.example.filemanmcp.log.model.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.CharsetDecoder;
-import java.nio.charset.CodingErrorAction;
+import java.io.UncheckedIOException;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
@@ -30,17 +26,24 @@ import java.util.stream.Stream;
  * Read-only access to the configured log directory.
  *
  * <p>
- * All four operations stream their input, so memory use is bounded by the requested
- * result size rather than by file size. Reading is deliberately forgiving about encoding:
- * log files routinely contain bytes that are not valid UTF-8, and a decoding error must
- * not fail an entire investigation, so malformed input is replaced rather than rejected.
+ * Listing, reading and searching all stream their input, so memory use is bounded by the
+ * requested result size rather than by file size, and {@code *.gz} files are decompressed
+ * transparently (see {@link LogReaders}). Searching itself is delegated to a
+ * {@link LogSearcher}: the system {@code grep}/{@code zgrep} binaries when they are present
+ * and enabled, the built-in Java scanner otherwise.
  *
  * <p>
- * Every caller-supplied path goes through {@link LogPathResolver}; this class never
- * touches the file system with an unvalidated path.
+ * Every caller-supplied path goes through {@link LogPathResolver}; this class never touches
+ * the file system with an unvalidated path.
  */
 @Service
 public class LogService {
+
+    /**
+     * The REST path {@link LogController} streams files from. Embedded in download
+     * responses so a client that hits the inline size limit is told where to go instead.
+     */
+    private static final String DOWNLOAD_PATH = "/api/logs/download";
 
     private static final Logger logger = LoggerFactory.getLogger(LogService.class);
 
@@ -48,12 +51,23 @@ public class LogService {
 
     private final LogsProperties properties;
 
+    private final JavaLogSearcher javaSearcher;
+
+    private final SystemGrepSearcher grepSearcher;
+
     private final List<PathMatcher> includeMatchers;
 
-    public LogService(LogPathResolver resolver, LogsProperties properties) {
+    public LogService(LogPathResolver resolver, LogsProperties properties, JavaLogSearcher javaSearcher,
+                      SystemGrepSearcher grepSearcher) {
         this.resolver = resolver;
         this.properties = properties;
+        this.javaSearcher = javaSearcher;
+        this.grepSearcher = grepSearcher;
         this.includeMatchers = properties.getIncludeGlobs().stream().map(LogService::globMatcher).toList();
+    }
+
+    private static String downloadPath(String relative) {
+        return DOWNLOAD_PATH + "?path=" + URLEncoder.encode(relative, StandardCharsets.UTF_8);
     }
 
     private static PathMatcher globMatcher(String pattern) {
@@ -64,39 +78,30 @@ public class LogService {
         }
     }
 
-    /**
-     * Log files are not guaranteed to be valid UTF-8; replacing undecodable bytes keeps a
-     * single corrupt line from failing the whole call.
-     */
-    private static BufferedReader newReader(Path file) throws IOException {
-        CharsetDecoder decoder = StandardCharsets.UTF_8.newDecoder()
-                .onMalformedInput(CodingErrorAction.REPLACE)
-                .onUnmappableCharacter(CodingErrorAction.REPLACE);
-        return new BufferedReader(new InputStreamReader(Files.newInputStream(file), decoder));
-    }
-
     private static int clamp(Integer value, int fallback, int min, int max) {
         int effective = (value == null) ? fallback : value;
         return Math.max(min, Math.min(max, effective));
     }
 
     /**
-     * Lists log files under the configured root, newest first.
+     * Lists files under the configured root, newest first.
      *
      * @param pattern   optional glob; without a {@code /} it is matched against the file
      *                  name ({@code *.log}), otherwise against the path relative to the root
      *                  ({@code nginx/*.log}). When absent, {@code fileman.logs.include-globs} applies.
      * @param recursive whether to descend into sub-directories
+     * @param allFiles  when true, ignore {@code fileman.logs.include-globs} and list every
+     *                  file, whatever its extension. An explicit {@code pattern} still applies.
      * @param limit     maximum number of files to return; clamped to
      *                  {@code fileman.logs.max-files}
      */
-    public List<LogFileInfo> listFiles(String pattern, boolean recursive, Integer limit) {
+    public List<LogFileInfo> listFiles(String pattern, boolean recursive, boolean allFiles, Integer limit) {
         this.resolver.requireReadableRoot();
         int max = clamp(limit, this.properties.getMaxFiles(), 1, this.properties.getMaxFiles());
         PathMatcher matcher = optionalMatcher(pattern);
         try (Stream<Path> paths = Files.walk(this.resolver.root(), recursive ? Integer.MAX_VALUE : 1)) {
             return paths.filter(Files::isRegularFile)
-                    .filter((path) -> matches(matcher, path))
+                    .filter((path) -> matches(matcher, path, allFiles))
                     .map(this::describe)
                     .filter(Objects::nonNull)
                     .sorted(Comparator.comparingLong(LogFileInfo::lastModifiedEpochMillis).reversed())
@@ -119,7 +124,7 @@ public class LogService {
         int count = clamp(lines, 100, 1, this.properties.getMaxLines());
         Deque<String> buffer = new ArrayDeque<>();
         long totalLines = 0;
-        try (BufferedReader reader = newReader(file)) {
+        try (BufferedReader reader = LogReaders.newReader(file)) {
             String line;
             while ((line = reader.readLine()) != null) {
                 totalLines++;
@@ -150,7 +155,7 @@ public class LogService {
         int count = clamp(maxLines, 200, 1, this.properties.getMaxLines());
         List<String> lines = new ArrayList<>(Math.min(count, 1024));
         boolean hasMore = false;
-        try (BufferedReader reader = newReader(file)) {
+        try (BufferedReader reader = LogReaders.newReader(file)) {
             String line;
             long lineNumber = 0;
             while ((line = reader.readLine()) != null) {
@@ -169,6 +174,55 @@ public class LogService {
             throw new LogAccessException("failed to read " + path + ": " + ex.getMessage());
         }
         return new LogContent(this.resolver.relativize(file), lines.isEmpty() ? 0 : from, lines.size(), hasMore, lines);
+    }
+
+    /**
+     * Reads a whole file and returns it base64-encoded, for a client that wants to save it.
+     *
+     * <p>
+     * Unlike {@link #read}, this returns the file <em>verbatim</em>: a {@code *.gz} comes
+     * back still compressed, so the caller ends up with a byte-identical copy.
+     *
+     * @param path path relative to the configured log root
+     * @throws LogAccessException when the file exceeds
+     *                            {@code fileman.logs.max-inline-download-bytes}
+     */
+    public FileDownload download(String path) {
+        Path file = this.resolver.resolve(path);
+        String relative = this.resolver.relativize(file);
+        long size;
+        try {
+            size = Files.size(file);
+        } catch (IOException ex) {
+            throw new LogAccessException("failed to stat " + path + ": " + ex.getMessage());
+        }
+        long limit = this.properties.getMaxInlineDownloadBytes();
+        if (size > limit) {
+            throw new LogAccessException(relative + " is " + size + " bytes, over the " + limit
+                    + " byte inline limit; stream it from " + downloadPath(relative) + " instead");
+        }
+        try {
+            byte[] bytes = Files.readAllBytes(file);
+            return new FileDownload(relative, size, Base64.getEncoder().encodeToString(bytes),
+                    downloadPath(relative));
+        } catch (IOException ex) {
+            throw new LogAccessException("failed to read " + path + ": " + ex.getMessage());
+        }
+    }
+
+    /**
+     * Validates a caller-supplied path and hands back the real file, for the REST layer to
+     * stream.
+     *
+     * <p>
+     * This is the only method that lets a {@link Path} out of the service, and it exists
+     * because streaming a large file to an HTTP response must not buffer it in memory
+     * first. The path is fully validated before it is returned.
+     *
+     * @param path path relative to the configured log root
+     */
+    public Path fileForDownload(String path) {
+        return this.resolver.resolve(path);
     }
 
     /**
@@ -191,97 +245,74 @@ public class LogService {
             throw new LogAccessException("query must not be empty");
         }
         boolean asRegex = Boolean.TRUE.equals(regex);
-        int flags = (ignoreCase == null || ignoreCase) ? Pattern.CASE_INSENSITIVE : 0;
-        Pattern compiled;
-        try {
-            compiled = Pattern.compile(asRegex ? query : Pattern.quote(query), flags);
-        } catch (PatternSyntaxException ex) {
-            throw new LogAccessException("invalid regular expression: " + ex.getDescription());
+        // Compiled here purely to reject a broken expression before any file is opened, and
+        // with the same message whichever engine ends up running.
+        if (asRegex) {
+            try {
+                Pattern.compile(query);
+            } catch (PatternSyntaxException ex) {
+                throw new LogAccessException("invalid regular expression: " + ex.getDescription());
+            }
         }
+        SearchSpec spec = new SearchSpec(query, asRegex, ignoreCase == null || ignoreCase,
+                clamp(contextLines, 0, 0, this.properties.getMaxContextLines()),
+                clamp(maxMatches, 100, 1, this.properties.getMaxMatches()));
 
-        int context = clamp(contextLines, 0, 0, this.properties.getMaxContextLines());
-        int limit = clamp(maxMatches, 100, 1, this.properties.getMaxMatches());
         PathMatcher matcher = optionalMatcher(pattern);
-
         List<Path> candidates;
         try (Stream<Path> paths = Files.walk(this.resolver.root())) {
-            candidates = paths.filter(Files::isRegularFile).filter((path) -> matches(matcher, path)).sorted().toList();
+            candidates = paths.filter(Files::isRegularFile)
+                    .filter((path) -> matches(matcher, path, false))
+                    .sorted()
+                    .toList();
         } catch (IOException ex) {
             throw new LogAccessException("failed to walk " + this.resolver.root() + ": " + ex.getMessage());
         }
 
-        List<LogSearchMatch> matches = new ArrayList<>();
-        int scanned = 0;
+        List<Path> searchable = new ArrayList<>(candidates.size());
         int skipped = 0;
-        boolean truncated = false;
         for (Path file : candidates) {
-            if (truncated) {
-                break;
-            }
-            try {
-                if (Files.size(file) > this.properties.getMaxFileSizeBytes()) {
-                    skipped++;
-                    continue;
-                }
-            } catch (IOException ex) {
+            if (withinSizeLimit(file)) {
+                searchable.add(file);
+            } else {
                 skipped++;
-                continue;
             }
-            scanned++;
-            truncated = searchFile(file, compiled, context, limit, matches);
         }
-        return new LogSearchResult(query, asRegex, scanned, skipped, matches.size(), truncated, matches);
+
+        LogSearcher searcher = searcher();
+        List<LogSearchMatch> matches = searcher.search(searchable, spec);
+        return new LogSearchResult(query, asRegex, searcher.engine(), searchable.size(), skipped, matches.size(),
+                matches.size() >= spec.maxMatches(), matches);
     }
 
     /**
-     * Scans one file, appending matches in line order.
-     *
-     * @return true when the overall match limit has been reached
+     * @return the engine a search would use right now, {@code grep} or {@code java}. Part
+     * of the server info a client fetches to understand why a search behaved as it did.
      */
-    private boolean searchFile(Path file, Pattern pattern, int context, int limit, List<LogSearchMatch> matches) {
-        String relative = this.resolver.relativize(file);
-        Deque<String> before = new ArrayDeque<>();
-        List<PendingMatch> pending = new ArrayList<>();
-        try (BufferedReader reader = newReader(file)) {
-            String line;
-            long lineNumber = 0;
-            while ((line = reader.readLine()) != null) {
-                lineNumber++;
-                // Feed the current line as trailing context to matches still waiting for it.
-                for (Iterator<PendingMatch> iterator = pending.iterator(); iterator.hasNext(); ) {
-                    PendingMatch match = iterator.next();
-                    match.after.add(line);
-                    if (match.after.size() >= context) {
-                        matches.add(match.toMatch(relative));
-                        iterator.remove();
-                    }
-                }
-                boolean roomLeft = matches.size() + pending.size() < limit;
-                if (roomLeft && pattern.matcher(line).find()) {
-                    if (context == 0) {
-                        matches.add(new LogSearchMatch(relative, lineNumber, line, List.of(), List.of()));
-                    } else {
-                        pending.add(new PendingMatch(lineNumber, line, List.copyOf(before)));
-                    }
-                }
-                if (matches.size() + pending.size() >= limit && pending.isEmpty()) {
-                    break;
-                }
-                if (context > 0) {
-                    if (before.size() == context) {
-                        before.removeFirst();
-                    }
-                    before.addLast(line);
-                }
-            }
+    public String searchEngine() {
+        return searcher().engine();
+    }
+
+    /**
+     * grep when the host has it and it is not switched off, the Java scanner otherwise.
+     */
+    private LogSearcher searcher() {
+        if (this.properties.isSystemGrepEnabled() && this.grepSearcher.available()) {
+            return this.grepSearcher;
+        }
+        return this.javaSearcher;
+    }
+
+    private boolean withinSizeLimit(Path file) {
+        try {
+            return Files.size(file) <= this.properties.getMaxFileSizeBytes();
         } catch (IOException ex) {
-            logger.warn("skipping unreadable log file {}: {}", relative, ex.getMessage());
+            return false;
         }
-        // Matches close to the end of the file never got their full trailing context.
-        for (PendingMatch match : pending) {
-            matches.add(match.toMatch(relative));
-        }
-        return matches.size() >= limit;
+    }
+
+    private PathMatcher optionalMatcher(String pattern) {
+        return (pattern == null || pattern.isBlank()) ? null : globMatcher(pattern);
     }
 
     private LogFileInfo describe(Path path) {
@@ -290,7 +321,7 @@ public class LogService {
             long modified = attributes.lastModifiedTime().toMillis();
             return new LogFileInfo(this.resolver.relativize(path), attributes.size(), modified,
                     Instant.ofEpochMilli(modified).toString());
-        } catch (IOException ex) {
+        } catch (IOException | UncheckedIOException ex) {
             logger.debug("skipping unreadable entry {}: {}", path, ex.getMessage());
             return null;
         }
@@ -299,43 +330,21 @@ public class LogService {
     /**
      * A pattern without a separator is matched against the file name, which is what
      * {@code *.log} intuitively means; anything else is matched against the relative path.
+     *
+     * <p>
+     * With no pattern at all the configured include globs decide, unless {@code allFiles}
+     * waives them.
      */
-    private boolean matches(PathMatcher matcher, Path path) {
+    private boolean matches(PathMatcher matcher, Path path, boolean allFiles) {
         Path relative = Path.of(this.resolver.relativize(path));
         if (matcher != null) {
             return matcher.matches(relative) || matcher.matches(relative.getFileName());
         }
+        if (allFiles) {
+            return true;
+        }
         return this.includeMatchers.stream()
                 .anyMatch((include) -> include.matches(relative) || include.matches(relative.getFileName()));
-    }
-
-    private PathMatcher optionalMatcher(String pattern) {
-        return (pattern == null || pattern.isBlank()) ? null : globMatcher(pattern);
-    }
-
-    /**
-     * A match whose trailing context has not been read yet.
-     */
-    private static final class PendingMatch {
-
-        private final long lineNumber;
-
-        private final String line;
-
-        private final List<String> before;
-
-        private final List<String> after = new ArrayList<>();
-
-        private PendingMatch(long lineNumber, String line, List<String> before) {
-            this.lineNumber = lineNumber;
-            this.line = line;
-            this.before = before;
-        }
-
-        private LogSearchMatch toMatch(String path) {
-            return new LogSearchMatch(path, this.lineNumber, this.line, this.before, List.copyOf(this.after));
-        }
-
     }
 
 }

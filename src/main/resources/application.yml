@@ -14,9 +14,10 @@ spring:
         version: 0.0.1
         instructions: >
           Read-only introspection of the machine this server runs on.
+          Call get_server_info to confirm which machine and which log directory you are looking at.
           Use list_log_files / search_logs / read_log_file / tail_log_file to investigate
-          application logs under the configured log directory, and get_system_metrics /
-          list_processes to inspect CPU, memory and running processes.
+          application logs under that directory, fetch_log_file to hand a copy of a file to the user,
+          and get_system_metrics / list_processes to inspect CPU, memory and running processes.
           Nothing here modifies the machine.
         capabilities:
           tool: true
@@ -41,11 +42,21 @@ fileman:
       - "*.log"
       - "*.txt"
       - "*.out"
+      - "*.gz"
     max-lines: 2000
     max-files: 500
     max-matches: 500
     max-context-lines: 20
     max-file-size-bytes: 1073741824
+    # Cap on the base64 fetch_log_file tool. Bigger files must go through
+    # GET /api/logs/download, which streams and has no limit.
+    max-inline-download-bytes: 5242880
+    # Search with the system grep/zgrep binaries; falls back to the built-in Java
+    # scanner automatically when they are missing (Windows, minimal containers).
+    system-grep-enabled: true
+    grep-command: grep
+    zgrep-command: zgrep
+    grep-timeout: 30s
   metrics:
     # CPU usage is a rate, so every metrics call samples twice this far apart.
     sample-interval: 500ms

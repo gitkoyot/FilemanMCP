@@ -3,6 +3,7 @@ package com.example.filemanmcp.config;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.List;
 
 /**
@@ -27,7 +28,7 @@ public class LogsProperties {
      * supplied by the caller. A pattern without {@code /} is matched against the file
      * name, otherwise against the path relative to {@link #directory}.
      */
-    private List<String> includeGlobs = List.of("*.log", "*.txt", "*.out");
+    private List<String> includeGlobs = List.of("*.log", "*.txt", "*.out", "*.gz");
 
     /**
      * Hard upper bound on the number of lines a single read/tail call may return.
@@ -53,6 +54,35 @@ public class LogsProperties {
      * Files larger than this are skipped during search to keep call latency bounded.
      */
     private long maxFileSizeBytes = 1024L * 1024L * 1024L;
+
+    /**
+     * Hard upper bound on the size of a file the base64 fetch tool will inline. Larger
+     * files must be pulled through the streaming REST download endpoint instead, because
+     * inlining them would blow up the model's context window.
+     */
+    private long maxInlineDownloadBytes = 5L * 1024L * 1024L;
+
+    /**
+     * Use the system {@code grep} / {@code zgrep} binaries for searching instead of the
+     * built-in Java scanner. Falls back to the Java scanner automatically when the binary
+     * is missing, so this can stay true on Windows.
+     */
+    private boolean systemGrepEnabled = true;
+
+    /**
+     * Name of, or absolute path to, the {@code grep} binary used for uncompressed files.
+     */
+    private String grepCommand = "grep";
+
+    /**
+     * Name of, or absolute path to, the {@code zgrep} binary used for {@code *.gz} files.
+     */
+    private String zgrepCommand = "zgrep";
+
+    /**
+     * How long a single grep invocation may run before it is killed and the search fails.
+     */
+    private Duration grepTimeout = Duration.ofSeconds(30);
 
     public Path getDirectory() {
         return this.directory;
@@ -108,6 +138,46 @@ public class LogsProperties {
 
     public void setMaxFileSizeBytes(long maxFileSizeBytes) {
         this.maxFileSizeBytes = maxFileSizeBytes;
+    }
+
+    public long getMaxInlineDownloadBytes() {
+        return this.maxInlineDownloadBytes;
+    }
+
+    public void setMaxInlineDownloadBytes(long maxInlineDownloadBytes) {
+        this.maxInlineDownloadBytes = maxInlineDownloadBytes;
+    }
+
+    public boolean isSystemGrepEnabled() {
+        return this.systemGrepEnabled;
+    }
+
+    public void setSystemGrepEnabled(boolean systemGrepEnabled) {
+        this.systemGrepEnabled = systemGrepEnabled;
+    }
+
+    public String getGrepCommand() {
+        return this.grepCommand;
+    }
+
+    public void setGrepCommand(String grepCommand) {
+        this.grepCommand = grepCommand;
+    }
+
+    public String getZgrepCommand() {
+        return this.zgrepCommand;
+    }
+
+    public void setZgrepCommand(String zgrepCommand) {
+        this.zgrepCommand = zgrepCommand;
+    }
+
+    public Duration getGrepTimeout() {
+        return this.grepTimeout;
+    }
+
+    public void setGrepTimeout(Duration grepTimeout) {
+        this.grepTimeout = grepTimeout;
     }
 
 }
