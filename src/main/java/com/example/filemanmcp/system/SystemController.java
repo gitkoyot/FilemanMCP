@@ -1,5 +1,6 @@
 package com.example.filemanmcp.system;
 
+import com.example.filemanmcp.system.model.FileStoreInfo;
 import com.example.filemanmcp.system.model.ProcessInfo;
 import com.example.filemanmcp.system.model.ProcessSortField;
 import com.example.filemanmcp.system.model.SystemMetrics;
@@ -37,6 +38,20 @@ public class SystemController {
     @ApiResponse(responseCode = "200", description = "A point-in-time snapshot of the host.")
     public SystemMetrics metrics() {
         return this.systemService.metrics();
+    }
+
+    @GetMapping("/disk")
+    @Operation(summary = "Free and used space per file system",
+            description = """
+                    Returns space and inode usage for every mounted file system, fullest first. Needs no \
+                    sampling, so unlike `/metrics` it returns immediately. `usableBytes` is what an \
+                    unprivileged process can write and is smaller than the free space because of reserved \
+                    blocks; `inodeUsedPercent` matters because a file system with free space but no free \
+                    inodes fails writes exactly like a full one. Equivalent to the `get_disk_usage` MCP \
+                    tool.""")
+    @ApiResponse(responseCode = "200", description = "Mounted file systems, fullest first.")
+    public List<FileStoreInfo> disk() {
+        return this.systemService.fileStores();
     }
 
     @GetMapping("/processes")

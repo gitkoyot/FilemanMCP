@@ -7,11 +7,16 @@ without breaking it.
 ## What this project is, in one paragraph
 
 A Spring Boot agent that runs **on** a VM and exposes read-only introspection of that VM —
-listing, reading, searching and downloading files under one configured directory, plus CPU,
-memory and process metrics — twice: as MCP tools over Streamable-HTTP at `/mcp`, and as a
-REST API documented with OpenAPI. One instance per machine. It never modifies anything and
-never reaches another host. The only process it starts is `grep`/`zgrep`, under the rules in
-invariant 2 below.
+listing, reading, searching, summarising and downloading files under one configured directory,
+plus CPU, memory, disk and process metrics — twice: as MCP tools over Streamable-HTTP at
+`/mcp`, and as a REST API documented with OpenAPI. One instance per machine. It never modifies
+anything and never reaches another host. The only process it starts is `grep`/`zgrep`, under
+the rules in invariant 2 below.
+
+The consumer is a model diagnosing an incident, not a dashboard. That shapes every design
+call here: a tool should answer "why is this machine unhappy" in one or two round trips, and
+return something a model can act on rather than a wall of text it has to summarise itself.
+`summarize_logs` exists precisely because `search_logs` failed that test on a busy log.
 
 ## Commands
 
@@ -82,7 +87,9 @@ Break one of these and the change is wrong regardless of whether it compiles.
    bounded buffers, and the REST download hands a `FileSystemResource` to the container.
    Never `Files.readAllLines` or `Files.readString` on a log file; these reach gigabytes. The
    sole `Files.readAllBytes` is in `LogService.download`, guarded by
-   `max-inline-download-bytes` — do not add another.
+   `max-inline-download-bytes` — do not add another. Summarising holds state proportional to
+   the number of *distinct* patterns, which is why `max-distinct-patterns` exists; any new
+   aggregation needs an equivalent bound.
 7. **Results are clamped, not rejected.** A caller asking for 10 000 lines gets
    `max-lines`. Use the private `clamp(Integer value, int fallback, int min, int max)`
    helper; `null` means "use the default". The exception is the inline download limit, which
@@ -132,8 +139,10 @@ New tunables go in one of these two classes, never read directly with `@Value`.
 ### Search engines
 
 `LogService.search` validates and clamps into a `SearchSpec`, walks and filters the
-candidate files, then hands them to whichever `LogSearcher` is active. Neither engine
-resolves caller input or re-validates; both receive paths that are already checked.
+candidate files via the shared private `candidates(...)` helper, then hands them to whichever
+`LogSearcher` is active. `summarize` uses the same helper with a `SummarySpec`. Neither engine
+nor the summarizer resolves caller input or re-validates; all receive paths that are already
+checked.
 
 `SystemGrepSearcher.available()` probes once with `grep --version` and caches the result, so
 a host without grep costs one failed `exec` per JVM. When it is unavailable, or
@@ -145,6 +154,27 @@ Parsing grep output is the fragile part. grep marks a match with `42:text` and c
 `SystemGrepSearcher.parse` reproduces `JavaLogSearcher` exactly, including two matches close
 enough to appear in each other's context. Unparseable lines are skipped rather than trusted,
 because stderr is merged into stdout on purpose so a failure has a usable message.
+
+### Summarising
+
+`LineNormalizer` decides what counts as "the same event", so the whole value of
+`summarize_logs` rests on it. Two failure modes, both bad: over-normalising merges genuinely
+distinct problems, under-normalising produces one pattern per line and says nothing. The
+current rules err towards merging, because the raw lines are always one `search_logs` call
+away. Any change here needs a `LineNormalizerTest` case on both sides of the line.
+
+The timestamps it extracts are **display-only** — matched by regex, never parsed into an
+`Instant`. That is deliberate: parsing would need a configured format per deployment, and no
+ordering or filtering decision is allowed to depend on it. Do not quietly promote them to
+real timestamps.
+
+### Time filtering
+
+`SinceParser` accepts a shorthand (`15m`), an ISO duration (`PT15M`) and an absolute instant.
+The shorthand is the point of it — a model asked to subtract fifteen minutes and format
+ISO-8601 gets it wrong often enough to matter. `modifiedSince` filters on **file mtime**, so
+it selects files rather than lines; the README says so plainly and the tool descriptions warn
+that a still-appended file is read in full. Do not describe it as a line-level filter.
 
 ### DTOs
 
@@ -195,6 +225,9 @@ Any change ships with tests.
   the Java engine. Every test begins with `assumeTrue(available())`, so the class skips
   rather than fails on a host without grep. Do not make these tests mandatory; do not delete
   the injection ones.
+- `LineNormalizerTest` — the grouping rules, including that two occurrences of one event share
+  a key and two different events do not. Both directions matter.
+- `SinceParserTest` — every accepted spelling of `modifiedSince`, and the rejection message.
 - `FilemanMcpApplicationTests` — context starts and all three surfaces are wired, and
   `get_server_info` reflects the running configuration. It overrides
   `fileman.logs.directory=${java.io.tmpdir}` so the build does not depend on `./logs`
@@ -202,7 +235,9 @@ Any change ships with tests.
 
 `SystemService` has no unit tests: it is a thin mapping over OSHI, whose output depends on
 the host. If you add real logic there (aggregation, thresholds, derived values), extract it
-into a pure function and test that.
+into a pure function and test that. The one piece with real logic today is the longest-prefix
+mount matching behind `containsLogDirectory`, covered indirectly by
+`FilemanMcpApplicationTests`, which asserts exactly one file system claims the log directory.
 
 ## Where to add things
 
@@ -211,6 +246,8 @@ into a pure function and test that.
 | New log/file capability        | method on `LogService` → record in `log/model` → `@McpTool` in `LogTools` → endpoint in `LogController` → tests |
 | New metric                     | method on `SystemService` → record in `system/model` → `SystemTools` → `SystemController`                       |
 | New search behaviour           | `SearchSpec` → **both** `JavaLogSearcher` and `SystemGrepSearcher` → parity test                                |
+| New grouping rule              | `LineNormalizer` + a `LineNormalizerTest` case for both merge and non-merge                                     |
+| New aggregation                | its own `@Component` beside `LogLineSummarizer`, with an explicit memory bound                                  |
 | New field in server info       | `ServerInfoService` → `ServerInfo` record                                                                       |
 | New tunable                    | `LogsProperties` or `MetricsProperties` + default in `application.yml` + Javadoc                                |
 | Support another archive format | `LogReaders` (reading) **and** `SystemGrepSearcher.buildCommand` (which binary)                                 |
@@ -229,8 +266,9 @@ Each of these was a decision, not an oversight. Raise it before changing it.
   but not readable or searchable in place.
 - **Search is sequential**, one grep invocation per file. Parallelism would help a wide
   directory but complicates the match limit and result ordering.
-- **No time-range filter**, no multi-directory log sources, no history or aggregation of
-  metrics, no `/actuator`. All scoped out.
+- **No line-level time filter.** `modifiedSince` is per file, on purpose — see above.
+- **No multi-directory log sources**, no history or aggregation of metrics, no `/actuator`.
+  All scoped out. The ~500 ms sampling cost makes this a bad scrape target by construction.
 - **MCP resources, prompts and completions are disabled** in `application.yml` because none
   are implemented. If you implement one, flip the corresponding capability flag.
 - **All configuration lives in `application.yml`.** The Initializr's

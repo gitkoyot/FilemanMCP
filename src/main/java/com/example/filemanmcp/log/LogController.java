@@ -1,8 +1,6 @@
 package com.example.filemanmcp.log;
 
-import com.example.filemanmcp.log.model.LogContent;
-import com.example.filemanmcp.log.model.LogFileInfo;
-import com.example.filemanmcp.log.model.LogSearchResult;
+import com.example.filemanmcp.log.model.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -63,10 +61,17 @@ public class LogController {
                     + "`pattern` still applies.",
                     example = "false") @RequestParam(defaultValue = "false") boolean allFiles,
 
+            @Parameter(description = "Only files written at or after this time: a shorthand (`15m`, `2h`, "
+                    + "`3d`), an ISO-8601 duration (`PT15M`), or an absolute instant.",
+                    example = "2h") @RequestParam(required = false) String modifiedSince,
+
+            @Parameter(description = "Order applied before the limit: `MODIFIED`, `SIZE` or `NAME`.",
+                    example = "MODIFIED") @RequestParam(required = false) LogFileSortField sortBy,
+
             @Parameter(description = "Maximum number of files to return; capped by `fileman.logs.max-files`.",
                     example = "50") @RequestParam(required = false) Integer limit) {
 
-        return this.logService.listFiles(pattern, recursive, allFiles, limit);
+        return this.logService.listFiles(pattern, recursive, allFiles, modifiedSince, sortBy, limit);
     }
 
     @GetMapping("/tail")
@@ -133,6 +138,10 @@ public class LogController {
             @Parameter(description = "Optional file glob restricting which files are searched.",
                     example = "*.log") @RequestParam(required = false) String pattern,
 
+            @Parameter(description = "Only search files written at or after this time. Skips whole files, "
+                    + "not individual lines.",
+                    example = "2h") @RequestParam(required = false) String modifiedSince,
+
             @Parameter(description = "Lines of context on each side of a match; capped by "
                     + "`fileman.logs.max-context-lines`.",
                     example = "3") @RequestParam(required = false) Integer contextLines,
@@ -140,7 +149,40 @@ public class LogController {
             @Parameter(description = "Match limit; capped by `fileman.logs.max-matches`.",
                     example = "100") @RequestParam(required = false) Integer maxMatches) {
 
-        return this.logService.search(query, regex, ignoreCase, pattern, contextLines, maxMatches);
+        return this.logService.search(query, regex, ignoreCase, pattern, modifiedSince, contextLines, maxMatches);
+    }
+
+    @GetMapping("/summary")
+    @Operation(summary = "Frequency summary of log lines",
+            description = """
+                    Groups lines into normalised patterns and returns the most frequent, so a hundred \
+                    thousand error lines come back as a handful of counted patterns. Timestamps, UUIDs, IP \
+                    addresses and numbers are replaced with placeholders before grouping. Equivalent to the \
+                    `summarize_logs` MCP tool.""")
+    @ApiResponses({@ApiResponse(responseCode = "200", description = "Patterns, most frequent first."),
+            @ApiResponse(responseCode = "400",
+                    description = "Invalid regular expression or glob, or unreadable log directory.",
+                    content = @io.swagger.v3.oas.annotations.media.Content)})
+    public LogSummary summary(
+            @Parameter(description = "Only count lines containing this text; omit to count every line.",
+                    example = "ERROR") @RequestParam(required = false) String filter,
+
+            @Parameter(description = "Interpret `filter` as a Java regular expression.",
+                    example = "false") @RequestParam(defaultValue = "false") boolean regex,
+
+            @Parameter(description = "Case-insensitive filtering.",
+                    example = "true") @RequestParam(defaultValue = "true") boolean ignoreCase,
+
+            @Parameter(description = "Optional file glob restricting which files are read.",
+                    example = "*.log") @RequestParam(required = false) String pattern,
+
+            @Parameter(description = "Only read files written at or after this time.",
+                    example = "2h") @RequestParam(required = false) String modifiedSince,
+
+            @Parameter(description = "How many patterns to return; capped by `fileman.logs.max-patterns`.",
+                    example = "10") @RequestParam(required = false) Integer maxPatterns) {
+
+        return this.logService.summarize(filter, regex, ignoreCase, pattern, modifiedSince, maxPatterns);
     }
 
     @GetMapping("/download")

@@ -1,5 +1,6 @@
 package com.example.filemanmcp.system;
 
+import com.example.filemanmcp.config.LogsProperties;
 import com.example.filemanmcp.config.MetricsProperties;
 import com.example.filemanmcp.system.model.*;
 import lombok.RequiredArgsConstructor;
@@ -9,9 +10,11 @@ import oshi.hardware.CentralProcessor;
 import oshi.hardware.GlobalMemory;
 import oshi.hardware.HardwareAbstractionLayer;
 import oshi.hardware.VirtualMemory;
+import oshi.software.os.OSFileStore;
 import oshi.software.os.OSProcess;
 import oshi.software.os.OperatingSystem;
 
+import java.nio.file.Path;
 import java.time.Instant;
 import java.util.*;
 import java.util.function.Function;
@@ -37,6 +40,8 @@ public class SystemService {
     private final SystemInfo systemInfo;
 
     private final MetricsProperties properties;
+
+    private final LogsProperties logsProperties;
 
     private static boolean matches(ProcessInfo process, String needle) {
         return needle == null || process.name().toLowerCase(Locale.ROOT).contains(needle)
@@ -101,6 +106,54 @@ public class SystemService {
                 operatingSystem.getFamily(), operatingSystem.getVersionInfo().toString(),
                 operatingSystem.getSystemUptime(), operatingSystem.getProcessCount(),
                 operatingSystem.getThreadCount(), cpu, memoryMetrics);
+    }
+
+    /**
+     * @return the mount point of the file system the given path lives on, chosen as the
+     * longest mount that prefixes it, or null when nothing matches. Longest wins because
+     * {@code /var/log} must beat {@code /} for a file under it.
+     */
+    private static String mountHolding(Path path, List<OSFileStore> stores) {
+        String target = path.toString();
+        String best = null;
+        for (OSFileStore store : stores) {
+            String mount = store.getMount();
+            if (mount == null || mount.isEmpty() || !target.startsWith(mount)) {
+                continue;
+            }
+            if (best == null || mount.length() > best.length()) {
+                best = mount;
+            }
+        }
+        return best;
+    }
+
+    private static FileStoreInfo toFileStoreInfo(OSFileStore store, boolean holdsLogDirectory) {
+        long total = store.getTotalSpace();
+        long used = total - store.getFreeSpace();
+        long totalInodes = store.getTotalInodes();
+        long freeInodes = store.getFreeInodes();
+        return new FileStoreInfo(store.getName(), store.getMount(), store.getType(), total, store.getUsableSpace(),
+                used, percentage(used, total), totalInodes, freeInodes,
+                percentage(totalInodes - freeInodes, totalInodes), holdsLogDirectory);
+    }
+
+    /**
+     * Lists mounted file systems and how full they are, fullest first.
+     *
+     * <p>
+     * Unlike {@link #metrics()} this needs no sampling interval — space is a gauge, not a
+     * rate — so it is the cheapest tool in the server and safe to call first when a machine
+     * is misbehaving for no obvious reason.
+     */
+    public List<FileStoreInfo> fileStores() {
+        Path logDirectory = this.logsProperties.getDirectory().toAbsolutePath().normalize();
+        List<OSFileStore> stores = this.systemInfo.getOperatingSystem().getFileSystem().getFileStores();
+        String logMount = mountHolding(logDirectory, stores);
+        return stores.stream()
+                .map((store) -> toFileStoreInfo(store, store.getMount().equals(logMount)))
+                .sorted(Comparator.comparingDouble(FileStoreInfo::usedPercent).reversed())
+                .toList();
     }
 
     /**

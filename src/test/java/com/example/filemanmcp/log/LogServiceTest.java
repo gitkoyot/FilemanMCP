@@ -1,10 +1,7 @@
 package com.example.filemanmcp.log;
 
 import com.example.filemanmcp.config.LogsProperties;
-import com.example.filemanmcp.log.model.FileDownload;
-import com.example.filemanmcp.log.model.LogContent;
-import com.example.filemanmcp.log.model.LogFileInfo;
-import com.example.filemanmcp.log.model.LogSearchResult;
+import com.example.filemanmcp.log.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -14,6 +11,9 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Base64;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -51,7 +51,7 @@ class LogServiceTest {
         this.properties.setSystemGrepEnabled(false);
         LogPathResolver resolver = new LogPathResolver(this.properties);
         this.service = new LogService(resolver, this.properties, new JavaLogSearcher(resolver),
-                new SystemGrepSearcher(resolver, this.properties));
+                new SystemGrepSearcher(resolver, this.properties), new LogLineSummarizer(resolver));
     }
 
     private Path write(String relative, String content) throws IOException {
@@ -74,7 +74,7 @@ class LogServiceTest {
         write("app.log", "a\n");
         write("notes.md", "b\n");
 
-        assertThat(this.service.listFiles(null, true, false, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles(null, true, false, null, null, null)).extracting(LogFileInfo::path)
                 .containsExactly("app.log");
     }
 
@@ -84,7 +84,7 @@ class LogServiceTest {
         write("notes.md", "b\n");
         write("application.conf", "c\n");
 
-        assertThat(this.service.listFiles(null, true, true, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles(null, true, true, null, null, null)).extracting(LogFileInfo::path)
                 .containsExactlyInAnyOrder("app.log", "notes.md", "application.conf");
     }
 
@@ -93,7 +93,7 @@ class LogServiceTest {
         write("app.log", "a\n");
         write("notes.md", "b\n");
 
-        assertThat(this.service.listFiles("*.md", true, true, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles("*.md", true, true, null, null, null)).extracting(LogFileInfo::path)
                 .containsExactly("notes.md");
     }
 
@@ -101,7 +101,7 @@ class LogServiceTest {
     void listsRecursivelyAndReportsPathsWithForwardSlashes() throws IOException {
         write("nginx/error.log", "a\n");
 
-        assertThat(this.service.listFiles(null, true, false, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles(null, true, false, null, null, null)).extracting(LogFileInfo::path)
                 .containsExactly("nginx/error.log");
     }
 
@@ -110,7 +110,7 @@ class LogServiceTest {
         write("app.log", "a\n");
         write("nginx/error.log", "b\n");
 
-        assertThat(this.service.listFiles(null, false, false, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles(null, false, false, null, null, null)).extracting(LogFileInfo::path)
                 .containsExactly("app.log");
     }
 
@@ -119,7 +119,7 @@ class LogServiceTest {
         write("nginx/error.log", "a\n");
         write("nginx/access.log", "b\n");
 
-        assertThat(this.service.listFiles("error*", true, false, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles("error*", true, false, null, null, null)).extracting(LogFileInfo::path)
                 .containsExactly("nginx/error.log");
     }
 
@@ -128,7 +128,7 @@ class LogServiceTest {
         write("nginx/error.log", "a\n");
         write("app/error.log", "b\n");
 
-        assertThat(this.service.listFiles("nginx/*.log", true, false, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles("nginx/*.log", true, false, null, null, null)).extracting(LogFileInfo::path)
                 .containsExactly("nginx/error.log");
     }
 
@@ -139,7 +139,7 @@ class LogServiceTest {
         Files.setLastModifiedTime(older, java.nio.file.attribute.FileTime.fromMillis(1_000_000L));
         Files.setLastModifiedTime(newer, java.nio.file.attribute.FileTime.fromMillis(2_000_000L));
 
-        assertThat(this.service.listFiles(null, true, false, null)).extracting(LogFileInfo::path)
+        assertThat(this.service.listFiles(null, true, false, null, null, null)).extracting(LogFileInfo::path)
                 .containsExactly("new.log", "old.log");
     }
 
@@ -226,7 +226,7 @@ class LogServiceTest {
     void gzipFilesAreSearched() throws IOException {
         writeGzip("app.log.1.gz", "nothing\nOutOfMemoryError in rotated log\n");
 
-        LogSearchResult result = this.service.search("outofmemoryerror", false, null, null, 0, 10);
+        LogSearchResult result = this.service.search("outofmemoryerror", false, null, null, null, 0, 10);
 
         assertThat(result.matchCount()).isEqualTo(1);
         assertThat(result.matches().get(0).path()).isEqualTo("app.log.1.gz");
@@ -237,7 +237,7 @@ class LogServiceTest {
     void searchIsCaseInsensitiveByDefault() throws IOException {
         write("app.log", "nothing\nOutOfMemoryError here\n");
 
-        LogSearchResult result = this.service.search("outofmemoryerror", false, null, null, 0, 10);
+        LogSearchResult result = this.service.search("outofmemoryerror", false, null, null, null, 0, 10);
 
         assertThat(result.matchCount()).isEqualTo(1);
         assertThat(result.matches().get(0).lineNumber()).isEqualTo(2);
@@ -248,21 +248,21 @@ class LogServiceTest {
     void searchReportsWhichEngineRan() throws IOException {
         write("app.log", "boom\n");
 
-        assertThat(this.service.search("boom", false, null, null, 0, 10).engine()).isEqualTo("java");
+        assertThat(this.service.search("boom", false, null, null, null, 0, 10).engine()).isEqualTo("java");
     }
 
     @Test
     void searchCanBeCaseSensitive() throws IOException {
         write("app.log", "OutOfMemoryError\n");
 
-        assertThat(this.service.search("outofmemoryerror", false, false, null, 0, 10).matchCount()).isZero();
+        assertThat(this.service.search("outofmemoryerror", false, false, null, null, 0, 10).matchCount()).isZero();
     }
 
     @Test
     void literalQueryDoesNotBehaveLikeRegex() throws IOException {
         write("app.log", "a.c\nabc\n");
 
-        LogSearchResult result = this.service.search("a.c", false, null, null, 0, 10);
+        LogSearchResult result = this.service.search("a.c", false, null, null, null, 0, 10);
 
         assertThat(result.matchCount()).isEqualTo(1);
         assertThat(result.matches().get(0).line()).isEqualTo("a.c");
@@ -272,14 +272,14 @@ class LogServiceTest {
     void regexQueryMatchesPattern() throws IOException {
         write("app.log", "ERROR connect timeout\nINFO ok\n");
 
-        assertThat(this.service.search("ERROR.*timeout", true, null, null, 0, 10).matchCount()).isEqualTo(1);
+        assertThat(this.service.search("ERROR.*timeout", true, null, null, null, 0, 10).matchCount()).isEqualTo(1);
     }
 
     @Test
     void invalidRegexIsReportedAsCallerError() throws IOException {
         write("app.log", "x\n");
 
-        assertThatThrownBy(() -> this.service.search("[unclosed", true, null, null, 0, 10))
+        assertThatThrownBy(() -> this.service.search("[unclosed", true, null, null, null, 0, 10))
                 .isInstanceOf(LogAccessException.class)
                 .hasMessageContaining("invalid regular expression");
     }
@@ -288,7 +288,7 @@ class LogServiceTest {
     void searchReturnsSurroundingContext() throws IOException {
         write("app.log", numberedLines(10));
 
-        LogSearchResult result = this.service.search("line 5", false, null, null, 2, 10);
+        LogSearchResult result = this.service.search("line 5", false, null, null, null, 2, 10);
 
         assertThat(result.matches()).hasSize(1);
         assertThat(result.matches().get(0).before()).containsExactly("line 3", "line 4");
@@ -299,7 +299,7 @@ class LogServiceTest {
     void contextIsTruncatedAtFileBoundaries() throws IOException {
         write("app.log", numberedLines(3));
 
-        LogSearchResult result = this.service.search("line 3", false, null, null, 5, 10);
+        LogSearchResult result = this.service.search("line 3", false, null, null, null, 5, 10);
 
         assertThat(result.matches().get(0).before()).containsExactly("line 1", "line 2");
         assertThat(result.matches().get(0).after()).isEmpty();
@@ -309,7 +309,7 @@ class LogServiceTest {
     void searchStopsAtMatchLimitAndFlagsTruncation() throws IOException {
         write("app.log", numberedLines(10));
 
-        LogSearchResult result = this.service.search("line", false, null, null, 0, 3);
+        LogSearchResult result = this.service.search("line", false, null, null, null, 0, 3);
 
         assertThat(result.matchCount()).isEqualTo(3);
         assertThat(result.truncated()).isTrue();
@@ -319,7 +319,7 @@ class LogServiceTest {
     void searchKeepsMatchesInLineOrderWithContext() throws IOException {
         write("app.log", numberedLines(10));
 
-        LogSearchResult result = this.service.search("line", false, null, null, 1, 10);
+        LogSearchResult result = this.service.search("line", false, null, null, null, 1, 10);
 
         assertThat(result.matches()).extracting((match) -> match.lineNumber())
                 .containsExactly(1L, 2L, 3L, 4L, 5L, 6L, 7L, 8L, 9L, 10L);
@@ -330,7 +330,7 @@ class LogServiceTest {
         write("app.log", "boom\n");
         write("other.log", "boom\n");
 
-        LogSearchResult result = this.service.search("boom", false, null, "app.log", 0, 10);
+        LogSearchResult result = this.service.search("boom", false, null, "app.log", null, 0, 10);
 
         assertThat(result.filesScanned()).isEqualTo(1);
         assertThat(result.matches()).extracting((match) -> match.path()).containsExactly("app.log");
@@ -341,7 +341,7 @@ class LogServiceTest {
         this.properties.setMaxFileSizeBytes(4);
         write("app.log", "boom boom boom\n");
 
-        LogSearchResult result = this.service.search("boom", false, null, null, 0, 10);
+        LogSearchResult result = this.service.search("boom", false, null, null, null, 0, 10);
 
         assertThat(result.filesScanned()).isZero();
         assertThat(result.filesSkipped()).isEqualTo(1);
@@ -350,7 +350,7 @@ class LogServiceTest {
 
     @Test
     void emptyQueryIsRejected() {
-        assertThatThrownBy(() -> this.service.search("", false, null, null, 0, 10))
+        assertThatThrownBy(() -> this.service.search("", false, null, null, null, 0, 10))
                 .isInstanceOf(LogAccessException.class)
                 .hasMessageContaining("must not be empty");
     }
@@ -422,6 +422,162 @@ class LogServiceTest {
     @Test
     void searchEngineReportsTheJavaScannerWhenGrepIsDisabled() {
         assertThat(this.service.searchEngine()).isEqualTo("java");
+    }
+
+    @Test
+    void listingCanBeLimitedToRecentlyModifiedFiles() throws IOException {
+        Path stale = write("old.log", "a\n");
+        write("fresh.log", "b\n");
+        Files.setLastModifiedTime(stale, FileTime.from(Instant.now().minus(Duration.ofDays(2))));
+
+        assertThat(this.service.listFiles(null, true, false, "1h", null, null)).extracting(LogFileInfo::path)
+                .containsExactly("fresh.log");
+    }
+
+    @Test
+    void listingAcceptsAnAbsoluteInstantAsTheLowerBound() throws IOException {
+        Path stale = write("old.log", "a\n");
+        write("fresh.log", "b\n");
+        Files.setLastModifiedTime(stale, FileTime.fromMillis(1_000_000L));
+
+        assertThat(this.service.listFiles(null, true, false, "2000-01-01T00:00:00Z", null, null))
+                .extracting(LogFileInfo::path)
+                .containsExactly("fresh.log");
+    }
+
+    @Test
+    void listingRejectsAnUnparseableLowerBound() throws IOException {
+        write("app.log", "a\n");
+
+        assertThatThrownBy(() -> this.service.listFiles(null, true, false, "yesterday", null, null))
+                .isInstanceOf(LogAccessException.class)
+                .hasMessageContaining("cannot understand the time");
+    }
+
+    @Test
+    void listingCanBeSortedBySizeAndName() throws IOException {
+        write("small.log", "a\n");
+        write("big.log", numberedLines(50));
+
+        assertThat(this.service.listFiles(null, true, false, null, LogFileSortField.SIZE, null))
+                .extracting(LogFileInfo::path)
+                .containsExactly("big.log", "small.log");
+        assertThat(this.service.listFiles(null, true, false, null, LogFileSortField.NAME, null))
+                .extracting(LogFileInfo::path)
+                .containsExactly("big.log", "small.log");
+    }
+
+    @Test
+    void searchCanBeLimitedToRecentlyModifiedFiles() throws IOException {
+        Path stale = write("old.log", "boom\n");
+        write("fresh.log", "boom\n");
+        Files.setLastModifiedTime(stale, FileTime.from(Instant.now().minus(Duration.ofDays(2))));
+
+        LogSearchResult result = this.service.search("boom", false, null, null, "1h", 0, 10);
+
+        assertThat(result.filesScanned()).isEqualTo(1);
+        assertThat(result.matches()).extracting(LogSearchMatch::path).containsExactly("fresh.log");
+    }
+
+    @Test
+    void summaryGroupsLinesDifferingOnlyInTimestampsAndNumbers() throws IOException {
+        write("app.log", """
+                2026-07-26 09:14:02,113 ERROR order 4711 failed after 350ms
+                2026-07-26 09:14:07,882 ERROR order 4712 failed after 12ms
+                2026-07-26 09:15:01,004 ERROR order 4713 failed after 8ms
+                2026-07-26 09:15:02,004 INFO started fine
+                """);
+
+        LogSummary summary = this.service.summarize("ERROR", false, null, null, null, 10);
+
+        assertThat(summary.patterns()).hasSize(1);
+        LogPattern pattern = summary.patterns().get(0);
+        assertThat(pattern.count()).isEqualTo(3);
+        assertThat(pattern.pattern()).isEqualTo("<TS> ERROR order <N> failed after <N>ms");
+        assertThat(pattern.firstLine()).isEqualTo(1);
+        assertThat(pattern.lastLine()).isEqualTo(3);
+        assertThat(pattern.firstTimestamp()).isEqualTo("2026-07-26 09:14:02,113");
+        assertThat(pattern.lastTimestamp()).isEqualTo("2026-07-26 09:15:01,004");
+        assertThat(pattern.example()).isEqualTo("2026-07-26 09:14:02,113 ERROR order 4711 failed after 350ms");
+        assertThat(summary.matchedLines()).isEqualTo(3);
+        assertThat(summary.linesScanned()).isEqualTo(4);
+        assertThat(summary.filter()).isEqualTo("ERROR");
+        assertThat(summary.truncated()).isFalse();
+    }
+
+    @Test
+    void summaryWithoutFilterCountsEveryLine() throws IOException {
+        write("app.log", "alpha\nbeta\nalpha\n");
+
+        LogSummary summary = this.service.summarize(null, false, null, null, null, 10);
+
+        assertThat(summary.linesScanned()).isEqualTo(3);
+        assertThat(summary.matchedLines()).isEqualTo(3);
+        assertThat(summary.distinctPatterns()).isEqualTo(2);
+        assertThat(summary.patterns()).extracting(LogPattern::count).containsExactly(2L, 1L);
+    }
+
+    @Test
+    void summaryOrdersPatternsByFrequencyAndHonoursMaxPatterns() throws IOException {
+        write("app.log", "rare thing\ncommon thing\ncommon thing\ncommon thing\nmiddling\nmiddling\n");
+
+        LogSummary summary = this.service.summarize(null, false, null, null, null, 2);
+
+        assertThat(summary.patterns()).extracting(LogPattern::pattern)
+                .containsExactly("common thing", "middling");
+        assertThat(summary.distinctPatterns()).isEqualTo(3);
+    }
+
+    @Test
+    void summaryFlagsTruncationWhenTooManyDistinctPatterns() throws IOException {
+        this.properties.setMaxDistinctPatterns(1);
+        write("app.log", "alpha\nbeta\ngamma\n");
+
+        LogSummary summary = this.service.summarize(null, false, null, null, null, 10);
+
+        assertThat(summary.truncated()).isTrue();
+        assertThat(summary.distinctPatterns()).isEqualTo(1);
+        // Everything is still counted, so the totals do not lie about what was read.
+        assertThat(summary.matchedLines()).isEqualTo(3);
+    }
+
+    @Test
+    void summarySpansFilesAndReportsWhereAPatternWasLastSeen() throws IOException {
+        write("a.log", "boom happened\n");
+        write("b.log", "filler\nboom happened\n");
+
+        LogSummary summary = this.service.summarize("boom", false, null, null, null, 10);
+
+        LogPattern pattern = summary.patterns().get(0);
+        assertThat(pattern.count()).isEqualTo(2);
+        assertThat(pattern.firstPath()).isEqualTo("a.log");
+        assertThat(pattern.lastPath()).isEqualTo("b.log");
+        assertThat(pattern.lastLine()).isEqualTo(2);
+        assertThat(summary.filesScanned()).isEqualTo(2);
+    }
+
+    @Test
+    void summaryReadsGzipFiles() throws IOException {
+        writeGzip("app.log.1.gz", "boom\nboom\n");
+
+        assertThat(this.service.summarize("boom", false, null, null, null, 10).matchedLines()).isEqualTo(2);
+    }
+
+    @Test
+    void summaryRejectsAnInvalidRegexFilter() throws IOException {
+        write("app.log", "x\n");
+
+        assertThatThrownBy(() -> this.service.summarize("[unclosed", true, null, null, null, 10))
+                .isInstanceOf(LogAccessException.class)
+                .hasMessageContaining("invalid regular expression");
+    }
+
+    @Test
+    void summaryIsClampedToConfiguredMaxPatterns() throws IOException {
+        this.properties.setMaxPatterns(1);
+        write("app.log", "alpha\nbeta\n");
+
+        assertThat(this.service.summarize(null, false, null, null, null, 500).patterns()).hasSize(1);
     }
 
 }

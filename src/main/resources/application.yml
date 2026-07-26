@@ -15,7 +15,9 @@ spring:
         instructions: >
           Read-only introspection of the machine this server runs on.
           Call get_server_info to confirm which machine and which log directory you are looking at.
-          Use list_log_files / search_logs / read_log_file / tail_log_file to investigate
+          When something is wrong but you do not know what, start with summarize_logs and
+          get_disk_usage - both are cheap and often name the problem outright.
+          Then use list_log_files / search_logs / read_log_file / tail_log_file to investigate
           application logs under that directory, fetch_log_file to hand a copy of a file to the user,
           and get_system_metrics / list_processes to inspect CPU, memory and running processes.
           Nothing here modifies the machine.
@@ -47,6 +49,10 @@ fileman:
     max-files: 500
     max-matches: 500
     max-context-lines: 20
+    max-patterns: 100
+    # Memory guard for summarising: after this many distinct patterns, new ones stop being
+    # tracked and the summary says so. Counts for known patterns stay exact.
+    max-distinct-patterns: 50000
     max-file-size-bytes: 1073741824
     # Cap on the base64 fetch_log_file tool. Bigger files must go through
     # GET /api/logs/download, which streams and has no limit.

@@ -8,12 +8,14 @@ client (GitHub Copilot, Claude, …) can investigate the machine directly.
 | Tool                     | What it does                                                                                                                                                                                                        |
 |--------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **`get_server_info`**    | Returns the **server name**, host, the one log directory it can read, whether that directory is readable, the MCP endpoint, the active search engine and uptime. Ask this first when several agents are registered. |
-| **`list_log_files`**     | **Lists files** in the log directory, newest first. Log-like extensions by default; `allFiles=true` lists everything. Optional glob and recursion.                                                                  |
+| **`summarize_logs`**     | **Counts how often each kind of line occurs** instead of returning lines. Turns a hundred thousand errors into a handful of counted patterns. The tool to reach for when you do not yet know what is wrong.         |
+| **`list_log_files`**     | **Lists files** in the log directory. Log-like extensions by default; `allFiles=true` lists everything. Optional glob, recursion, `modifiedSince` window, and sort by date / size / name.                           |
 | **`search_logs`**        | **Searches inside files** — via the system **`grep`** / **`zgrep`** binaries, falling back to a built-in Java scanner. Literal or regex, case-insensitive by default, N lines of context, rotated `*.gz` included.  |
 | **`read_log_file`**      | Reads a window of lines from a given line number, for paging.                                                                                                                                                       |
 | **`tail_log_file`**      | Reads the last N lines — what a service is doing right now.                                                                                                                                                         |
 | **`fetch_log_file`**     | **Downloads a file to disk**, returned base64-encoded and byte-identical. Small files only; larger ones stream from the REST endpoint below.                                                                        |
 | **`get_system_metrics`** | CPU usage (total, per core, load averages), memory and swap, OS version, uptime, process/thread counts.                                                                                                             |
+| **`get_disk_usage`**     | **Free and used space, and inodes, per mounted file system**, fullest first. Needs no sampling, so it is the cheapest check here. Flags which file system holds the log directory.                                  |
 | **`list_processes`**     | Running processes with CPU share, resident memory, owner, start time and command line. Filterable and sortable.                                                                                                     |
 
 Nothing here modifies the machine. Every tool is marked `readOnlyHint = true`.
@@ -92,7 +94,9 @@ Smoke-test it without an MCP client:
 
 ```bash
 curl 'http://localhost:8080/api/server/info'
-curl 'http://localhost:8080/api/logs/files?allFiles=true'
+curl 'http://localhost:8080/api/logs/files?allFiles=true&sortBy=SIZE'
+curl 'http://localhost:8080/api/logs/summary?filter=ERROR&modifiedSince=2h'
+curl 'http://localhost:8080/api/system/disk'
 curl 'http://localhost:8080/api/logs/search?query=ERROR&contextLines=3'
 curl -OJ 'http://localhost:8080/api/logs/download?path=app/application.log'
 curl 'http://localhost:8080/api/system/metrics'
@@ -137,10 +141,11 @@ Name the entry after the machine. The name is what the model sees, and
 
 ## MCP tools in detail
 
-The intended workflow is **`get_server_info`** to confirm the target →
-**`list_log_files`** to discover → **`search_logs`** to locate → **`read_log_file`** to read
-around the hit; and **`get_system_metrics`** to spot pressure → **`list_processes`** to
-attribute it.
+The intended workflow, when you know nothing yet: **`get_server_info`** to confirm the target
+→ **`get_disk_usage`** and **`summarize_logs`** (both cheap, and between them they name the
+problem surprisingly often) → **`search_logs`** to locate specific hits →
+**`read_log_file`** to read around one. When the symptom is load rather than errors:
+**`get_system_metrics`** to spot pressure → **`list_processes`** to attribute it.
 
 ### `get_server_info`
 
@@ -155,31 +160,48 @@ unexpectedly returns nothing.
 
 ### `list_log_files`
 
-Lists files under the configured directory, newest first.
+Lists files under the configured directory.
 
-| Parameter   | Type    | Required | Default                      | Description                                                                                                                                              |
-|-------------|---------|----------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `pattern`   | string  | no       | `fileman.logs.include-globs` | File glob. Without a `/` it filters on the file **name** (`*.log`, `nginx-error*`); with a `/` on the **path** relative to the log root (`nginx/*.log`). |
-| `recursive` | boolean | no       | `true`                       | Descend into sub-directories.                                                                                                                            |
-| `allFiles`  | boolean | no       | `false`                      | Ignore the log-extension filter and list every file — config files, archives, anything. An explicit `pattern` always wins over this flag.                |
-| `limit`     | integer | no       | server max                   | Maximum number of files.                                                                                                                                 |
+| Parameter       | Type    | Required | Default                      | Description                                                                                                                                              |
+|-----------------|---------|----------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `pattern`       | string  | no       | `fileman.logs.include-globs` | File glob. Without a `/` it filters on the file **name** (`*.log`, `nginx-error*`); with a `/` on the **path** relative to the log root (`nginx/*.log`). |
+| `recursive`     | boolean | no       | `true`                       | Descend into sub-directories.                                                                                                                            |
+| `allFiles`      | boolean | no       | `false`                      | Ignore the log-extension filter and list every file — config files, archives, anything. An explicit `pattern` always wins over this flag.                |
+| `modifiedSince` | string  | no       | no bound                     | Only files written at or after this time. See the format table below.                                                                                    |
+| `sortBy`        | enum    | no       | `MODIFIED`                   | `MODIFIED` (newest first), `SIZE` (largest first — how you find what filled the disk) or `NAME`. Applied **before** the limit.                           |
+| `limit`         | integer | no       | server max                   | Maximum number of files.                                                                                                                                 |
 
 Returns `path` (relative, always `/`-separated), `sizeBytes`, `lastModifiedEpochMillis`,
 `lastModified` (ISO-8601). Feed `path` into the other tools.
+
+#### The `modifiedSince` format
+
+Three spellings, accepted anywhere the parameter appears:
+
+| Form              | Examples                                            | Meaning                 |
+|-------------------|-----------------------------------------------------|-------------------------|
+| shorthand         | `30s`, `15m`, `2h`, `3d`                            | within the last …       |
+| ISO-8601 duration | `PT15M`, `P1D`                                      | within the last …       |
+| absolute instant  | `2026-07-26T09:00:00Z`, `2026-07-26T11:00:00+02:00` | at or after that moment |
+
+The shorthand exists because it is what a model reaches for unprompted, and asking an LLM to
+subtract fifteen minutes from the current time and format the result as ISO-8601 is a
+reliable way to get a wrong answer.
 
 ### `search_logs`
 
 The main diagnostic tool: find a stack trace, error code, request id or timestamp without
 knowing which file it is in.
 
-| Parameter      | Type    | Required | Default       | Description                                                        |
-|----------------|---------|----------|---------------|--------------------------------------------------------------------|
-| `query`        | string  | **yes**  | —             | Literal text unless `regex` is true.                               |
-| `regex`        | boolean | no       | `false`       | Interpret `query` as a regular expression.                         |
-| `ignoreCase`   | boolean | no       | `true`        | Case-insensitive matching.                                         |
-| `pattern`      | string  | no       | all log files | File glob, same semantics as `list_log_files`.                     |
-| `contextLines` | integer | no       | `0`           | Lines returned on each side of a match. Use 3–10 for stack traces. |
-| `maxMatches`   | integer | no       | `100`         | Match limit, capped by `fileman.logs.max-matches`.                 |
+| Parameter       | Type    | Required | Default       | Description                                                        |
+|-----------------|---------|----------|---------------|--------------------------------------------------------------------|
+| `query`         | string  | **yes**  | —             | Literal text unless `regex` is true.                               |
+| `regex`         | boolean | no       | `false`       | Interpret `query` as a regular expression.                         |
+| `ignoreCase`    | boolean | no       | `true`        | Case-insensitive matching.                                         |
+| `pattern`       | string  | no       | all log files | File glob, same semantics as `list_log_files`.                     |
+| `modifiedSince` | string  | no       | no bound      | Only search files written at or after this time.                   |
+| `contextLines`  | integer | no       | `0`           | Lines returned on each side of a match. Use 3–10 for stack traces. |
+| `maxMatches`    | integer | no       | `100`         | Match limit, capped by `fileman.logs.max-matches`.                 |
 
 Returns `{ query, regex, engine, filesScanned, filesSkipped, matchCount, truncated, matches[] }`,
 each match carrying `path`, `lineNumber`, `line`, `before[]`, `after[]`.
@@ -188,6 +210,11 @@ each match carrying `path`, `lineNumber`, `line`, `before[]`, `after[]`.
 - `truncated = true` means the limit was hit and more matches exist; narrow the query.
 - `filesSkipped` counts files skipped for exceeding `fileman.logs.max-file-size-bytes`.
 - `*.gz` files are searched with `zgrep`, or decompressed on the fly by the Java engine.
+- `modifiedSince` filters **whole files** by mtime, not individual lines. That is what makes
+  a search fast in a directory holding months of rotated logs, but note the consequence: a
+  file that is still being appended to is read in full, so matches older than the window can
+  still come back. Line-level time filtering would need a configured timestamp format per
+  deployment, and is deliberately not implemented.
 
 **How the two engines relate.** With `fileman.logs.system-grep-enabled` (the default) the
 server shells out to `grep` — and `zgrep` for `*.gz` — because on a multi-gigabyte log that
@@ -249,6 +276,28 @@ and the swap equivalents).
 > `fileman.metrics.sample-interval` apart. Every call therefore blocks for ~500 ms by
 > default. Load averages are `-1` on Windows, which does not report them.
 
+### `get_disk_usage`
+
+No parameters. Returns one entry per mounted file system, fullest first, each with `name`,
+`mount`, `type`, `totalBytes`, `usableBytes`, `usedBytes`, `usedPercent`, `totalInodes`,
+`freeInodes`, `inodeUsedPercent` and `containsLogDirectory`.
+
+Space is a gauge, not a rate, so unlike `get_system_metrics` this needs no sampling interval
+and returns immediately — which makes it the cheapest check in the server and a good first
+call when a machine is misbehaving for no obvious reason.
+
+Three fields repay attention:
+
+- **`usableBytes`** is what an unprivileged process can actually write, and it is smaller than
+  `totalBytes - usedBytes` because most file systems reserve a slice for root. A disk that
+  looks 95% full with zero usable bytes behaves very differently from one that does not.
+- **`inodeUsedPercent`** — a file system with free space but no free inodes fails writes with
+  the same `ENOSPC` as a full one, and a log directory full of tiny rotated files is a classic
+  way to get there.
+- **`containsLogDirectory`** flags the file system holding this agent's log root, chosen by
+  longest matching mount point. It is the one line connecting a full disk to the logs you came
+  to read.
+
 ### `list_processes`
 
 | Parameter    | Type    | Required | Default | Description                                                                      |
@@ -269,12 +318,14 @@ Full request/response schemas live in Swagger UI.
 | Method | Path                    | MCP equivalent                                                    |
 |--------|-------------------------|-------------------------------------------------------------------|
 | `GET`  | `/api/server/info`      | `get_server_info`                                                 |
+| `GET`  | `/api/logs/summary`     | `summarize_logs`                                                  |
 | `GET`  | `/api/logs/files`       | `list_log_files`                                                  |
 | `GET`  | `/api/logs/search`      | `search_logs`                                                     |
 | `GET`  | `/api/logs/content`     | `read_log_file`                                                   |
 | `GET`  | `/api/logs/tail`        | `tail_log_file`                                                   |
 | `GET`  | `/api/logs/download`    | `fetch_log_file` (streams instead of inlining; **no size limit**) |
 | `GET`  | `/api/system/metrics`   | `get_system_metrics`                                              |
+| `GET`  | `/api/system/disk`      | `get_disk_usage`                                                  |
 | `GET`  | `/api/system/processes` | `list_processes`                                                  |
 
 Query-parameter names match the tool parameter names exactly. A rejected path, an invalid
@@ -302,6 +353,8 @@ usual Spring Boot mechanisms (`--key=value`, `KEY_WITH_UNDERSCORES`, external
 | `max-files`                 | `500`                             | Ceiling on files per listing.                                                                                                                                      |
 | `max-matches`               | `500`                             | Ceiling on matches per search.                                                                                                                                     |
 | `max-context-lines`         | `20`                              | Ceiling on context lines per match.                                                                                                                                |
+| `max-patterns`              | `100`                             | Ceiling on patterns per summary.                                                                                                                                   |
+| `max-distinct-patterns`     | `50000`                           | Memory guard for summarising. After this many distinct patterns, new ones stop being tracked and the summary is flagged `truncated`. Known counts stay exact.      |
 | `max-file-size-bytes`       | `1073741824` (1 GiB)              | Files larger than this are skipped during search, to keep call latency bounded.                                                                                    |
 | `max-inline-download-bytes` | `5242880` (5 MiB)                 | Ceiling on `fetch_log_file`. Does **not** apply to `/api/logs/download`.                                                                                           |
 | `system-grep-enabled`       | `true`                            | Use `grep`/`zgrep` for searching. Falls back to the Java scanner automatically when absent, so this can stay true on Windows. Set false to force the Java scanner. |
@@ -395,21 +448,27 @@ com.example.filemanmcp
 │   └── OpenApiConfig          OpenAPI document metadata
 ├── log
 │   ├── LogPathResolver        the security gate — all file access goes through it
-│   ├── LogService             list / tail / read / download / search orchestration
+│   ├── LogService             list / tail / read / download / search / summarize orchestration
 │   ├── LogSearcher            engine interface …
 │   ├── JavaLogSearcher        … streaming scan in pure Java, always available
 │   ├── SystemGrepSearcher     … grep / zgrep, the only process this project starts
+│   ├── LogLineSummarizer      pattern counting, one streaming pass, bounded memory
+│   ├── LineNormalizer         what makes two lines "the same event"
+│   ├── SinceParser            15m / PT15M / absolute instant → Instant
 │   ├── SearchSpec             validated, clamped search parameters
+│   ├── SummarySpec            validated, clamped summary parameters
 │   ├── LogReaders             opening a file: transparent gzip, lenient decoding
 │   ├── LogAccessException     caller error → MCP tool error, or HTTP 400
 │   ├── LogTools               @McpTool surface
 │   ├── LogController          REST surface, including the streaming download
-│   └── model/                 LogFileInfo, LogContent, LogSearchMatch, LogSearchResult, FileDownload
+│   └── model/                 LogFileInfo, LogFileSortField, LogContent, LogSearchMatch,
+│                              LogSearchResult, LogPattern, LogSummary, FileDownload
 ├── system
-│   ├── SystemService          OSHI-backed metrics and process listing
+│   ├── SystemService          OSHI-backed metrics, disk usage and process listing
 │   ├── SystemTools            @McpTool surface
 │   ├── SystemController       REST surface
-│   └── model/                 CpuMetrics, MemoryMetrics, SystemMetrics, ProcessInfo, ProcessSortField
+│   └── model/                 CpuMetrics, MemoryMetrics, SystemMetrics, FileStoreInfo,
+│                              ProcessInfo, ProcessSortField
 ├── info
 │   ├── ServerInfoService      server identity and effective configuration
 │   ├── ServerInfoTools        @McpTool surface
@@ -429,8 +488,9 @@ Three rules hold throughout:
 
 Reading is deliberately forgiving about encoding: log files routinely contain bytes that are
 not valid UTF-8, and a single corrupt line must not fail an investigation, so malformed input
-is replaced rather than rejected. Listing, reading and searching all stream, so memory use is
-bounded by the requested result size, not by file size — the one exception is
+is replaced rather than rejected. Listing, reading, searching and summarising all stream, so
+memory use is bounded by the requested result size, not by file size — summarising is bounded
+by the number of *distinct* patterns instead, and that too is capped. The one exception is
 `fetch_log_file`, which must materialise the file to encode it, and is capped for exactly
 that reason.
 
@@ -446,12 +506,14 @@ happens to use.
 ./gradlew bootRun --args='--fileman.logs.directory=/var/log'
 ```
 
-| Suite                        | Covers                                                                                                                                                                                                                                                                                                        |
-|------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `LogPathResolverTest`        | Traversal, absolute paths, symlink escape, blank/missing/directory paths, unreadable root.                                                                                                                                                                                                                    |
-| `LogServiceTest`             | Glob semantics, `allFiles`, recursion, ordering, tail/read boundaries and clamping, gzip reading and searching, literal vs regex search, case sensitivity, context windows, truncation, size skipping, malformed bytes, download encoding and limits. Pins the **Java** engine, which is what every host has. |
-| `SystemGrepSearcherTest`     | The **grep** engine: literal and regex matching, case sensitivity, limits, `zgrep` on `*.gz`, shell-injection and option-injection safety, and **parity with the Java engine** on isolated, adjacent and gap-separated matches. Skips itself when `grep` is absent.                                           |
-| `FilemanMcpApplicationTests` | Context starts with MCP auto-configuration; all three surfaces are wired; `get_server_info` reflects the running configuration.                                                                                                                                                                               |
+| Suite                        | Covers                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `LogPathResolverTest`        | Traversal, absolute paths, symlink escape, blank/missing/directory paths, unreadable root.                                                                                                                                                                                                                                                                                                                                     |
+| `LogServiceTest`             | Glob semantics, `allFiles`, recursion, ordering and `sortBy`, `modifiedSince` filtering, tail/read boundaries and clamping, gzip reading and searching, literal vs regex search, case sensitivity, context windows, truncation, size skipping, malformed bytes, download encoding and limits, and summary grouping, ordering, clamping and the distinct-pattern guard. Pins the **Java** engine, which is what every host has. |
+| `LineNormalizerTest`         | The grouping rules behind `summarize_logs`: each timestamp format, UUIDs, IPs, hex, numbers, whitespace, and that two occurrences of one event share a key while two different events do not.                                                                                                                                                                                                                                  |
+| `SinceParserTest`            | Every accepted `modifiedSince` spelling and the rejection message. These are what a model actually sends, and getting them wrong silently changes which files are read.                                                                                                                                                                                                                                                        |
+| `SystemGrepSearcherTest`     | The **grep** engine: literal and regex matching, case sensitivity, limits, `zgrep` on `*.gz`, shell-injection and option-injection safety, and **parity with the Java engine** on isolated, adjacent and gap-separated matches. Skips itself when `grep` is absent.                                                                                                                                                            |
+| `FilemanMcpApplicationTests` | Context starts with MCP auto-configuration; all three surfaces are wired; `get_server_info` reflects the running configuration; `get_disk_usage` reports real file systems and finds the log directory on exactly one of them.                                                                                                                                                                                                 |
 
 The service tests use `@TempDir` and construct the services directly — no Spring context —
 so they run in well under a second.
@@ -488,8 +550,10 @@ AI to 1.1.x as well.
   searches fail with its own error message; set `system-grep-enabled: false` to fall back.
 - **Only `.gz` is decompressed.** `.zip`, `.bz2`, `.xz` and `.zst` archives are listed and
   can be downloaded, but not read or searched in place.
-- **No time-range filter.** Narrowing to "the last hour" means matching the timestamp format
-  in the query. A `since`/`until` parameter would need per-deployment timestamp parsing.
+- **Time filtering is per file, not per line.** `modifiedSince` compares file mtime, so it
+  narrows *which files* are read, not which lines come back. A true line-level `since`/`until`
+  would need a configured timestamp format per deployment; the display-only timestamps in
+  `summarize_logs` deliberately stop short of that.
 - **Metrics are point-in-time.** There is no history, no aggregation and no `/actuator`
   exposure. The ~500 ms sampling cost makes this a poor scrape target — it is built for a
   human or a model asking a question, not for a polling loop.

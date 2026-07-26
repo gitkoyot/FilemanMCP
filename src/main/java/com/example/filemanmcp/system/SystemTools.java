@@ -1,5 +1,6 @@
 package com.example.filemanmcp.system;
 
+import com.example.filemanmcp.system.model.FileStoreInfo;
 import com.example.filemanmcp.system.model.ProcessInfo;
 import com.example.filemanmcp.system.model.ProcessSortField;
 import com.example.filemanmcp.system.model.SystemMetrics;
@@ -34,6 +35,23 @@ public class SystemTools {
                     destructiveHint = false, idempotentHint = false, openWorldHint = false))
     public SystemMetrics getSystemMetrics() {
         return this.systemService.metrics();
+    }
+
+    @McpTool(name = "get_disk_usage",
+            description = """
+                    Get free and used space, and inode usage, for every mounted file system, fullest first. \
+                    A full disk is one of the most common reasons a healthy-looking machine stops working, \
+                    and unlike CPU and memory this needs no sampling, so it is the cheapest check here - \
+                    worth calling early when a service is failing for no obvious reason. Watch two things \
+                    besides usedPercent: usableBytes, which is what an unprivileged process can actually \
+                    write and is smaller than the free space because of reserved blocks, and \
+                    inodeUsedPercent, because a file system with free space but no free inodes fails writes \
+                    exactly like a full one. The file system holding this server's log directory is flagged \
+                    with containsLogDirectory.""",
+            annotations = @McpTool.McpAnnotations(title = "Get disk usage", readOnlyHint = true,
+                    destructiveHint = false, idempotentHint = false, openWorldHint = false))
+    public List<FileStoreInfo> getDiskUsage() {
+        return this.systemService.fileStores();
     }
 
     @McpTool(name = "list_processes",

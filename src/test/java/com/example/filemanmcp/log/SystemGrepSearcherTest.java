@@ -212,9 +212,10 @@ class SystemGrepSearcherTest {
     @Test
     void logServiceReportsGrepAsTheActiveEngine() throws IOException {
         write("app.log", "boom\n");
-        LogService service = new LogService(this.resolver, this.properties, this.javaSearcher, this.grepSearcher);
+        LogService service = new LogService(this.resolver, this.properties, this.javaSearcher, this.grepSearcher,
+                new LogLineSummarizer(this.resolver));
 
-        LogSearchResult result = service.search("boom", false, null, null, 0, 10);
+        LogSearchResult result = service.search("boom", false, null, null, null, 0, 10);
 
         assertThat(service.searchEngine()).isEqualTo("grep");
         assertThat(result.engine()).isEqualTo("grep");
@@ -225,9 +226,10 @@ class SystemGrepSearcherTest {
     void disablingSystemGrepFallsBackToTheJavaEngine() throws IOException {
         write("app.log", "boom\n");
         this.properties.setSystemGrepEnabled(false);
-        LogService service = new LogService(this.resolver, this.properties, this.javaSearcher, this.grepSearcher);
+        LogService service = new LogService(this.resolver, this.properties, this.javaSearcher, this.grepSearcher,
+                new LogLineSummarizer(this.resolver));
 
-        assertThat(service.search("boom", false, null, null, 0, 10).engine()).isEqualTo("java");
+        assertThat(service.search("boom", false, null, null, null, 0, 10).engine()).isEqualTo("java");
     }
 
 }

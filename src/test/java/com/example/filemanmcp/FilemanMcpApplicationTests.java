@@ -7,6 +7,7 @@ import com.example.filemanmcp.log.LogController;
 import com.example.filemanmcp.log.LogTools;
 import com.example.filemanmcp.system.SystemController;
 import com.example.filemanmcp.system.SystemTools;
+import com.example.filemanmcp.system.model.FileStoreInfo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -42,6 +43,20 @@ class FilemanMcpApplicationTests {
                 this.context.getBean(ServerInfoTools.class), this.context.getBean(LogController.class),
                 this.context.getBean(SystemController.class), this.context.getBean(ServerInfoController.class)))
                 .doesNotContainNull();
+    }
+
+    @Test
+    void diskUsageReportsRealFileSystemsAndLocatesTheLogDirectory() {
+        List<FileStoreInfo> stores = this.context.getBean(SystemTools.class).getDiskUsage();
+
+        assertThat(stores).isNotEmpty();
+        assertThat(stores).allSatisfy((store) -> {
+            assertThat(store.mount()).isNotBlank();
+            assertThat(store.usedPercent()).isBetween(0.0, 100.0);
+        });
+        // The log directory lives on exactly one file system, and this test points it at the
+        // temp directory, so it must be found.
+        assertThat(stores.stream().filter(FileStoreInfo::containsLogDirectory)).hasSize(1);
     }
 
     @Test

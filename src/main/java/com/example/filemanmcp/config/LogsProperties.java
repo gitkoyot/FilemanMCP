@@ -61,6 +61,18 @@ public class LogsProperties {
     private int maxContextLines = 20;
 
     /**
+     * Hard upper bound on the number of patterns a single summary may return.
+     */
+    private int maxPatterns = 100;
+
+    /**
+     * Memory guard for summarising: once this many distinct patterns have been seen, new
+     * ones stop being tracked and the summary is flagged as truncated. Counts for patterns
+     * already known stay exact, so a flooding pattern is never the one that gets dropped.
+     */
+    private int maxDistinctPatterns = 50_000;
+
+    /**
      * Files larger than this are skipped during search to keep call latency bounded.
      */
     private long maxFileSizeBytes = 1024L * 1024L * 1024L;

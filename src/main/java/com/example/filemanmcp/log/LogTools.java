@@ -1,9 +1,6 @@
 package com.example.filemanmcp.log;
 
-import com.example.filemanmcp.log.model.FileDownload;
-import com.example.filemanmcp.log.model.LogContent;
-import com.example.filemanmcp.log.model.LogFileInfo;
-import com.example.filemanmcp.log.model.LogSearchResult;
+import com.example.filemanmcp.log.model.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
@@ -21,10 +18,11 @@ import java.util.List;
  * others, because that is what determines whether the model picks the right one.
  *
  * <p>
- * The intended workflow is {@code list_log_files} to discover, {@code search_logs} to
- * locate, {@code read_log_file} to read around the hit, and {@code tail_log_file} for
- * "what is happening right now". {@code fetch_log_file} is the odd one out: it hands the
- * raw bytes back so the client can save a copy.
+ * The intended workflow is {@code list_log_files} to discover, {@code summarize_logs} to see
+ * what the log is full of, {@code search_logs} to locate specific hits, {@code read_log_file}
+ * to read around one, and {@code tail_log_file} for "what is happening right now".
+ * {@code fetch_log_file} is the odd one out: it hands the raw bytes back so the client can
+ * save a copy.
  */
 @RequiredArgsConstructor
 @Component
@@ -60,9 +58,23 @@ public class LogTools {
                             this flag.""") Boolean allFiles,
 
             @McpToolParam(required = false,
+                    description = """
+                            Only files written at or after this time. Easiest form is a shorthand like \
+                            "15m", "2h" or "3d" meaning "within the last ...". Also accepts an ISO-8601 \
+                            duration ("PT15M") or an absolute instant ("2026-07-26T09:00:00Z"). Omit for \
+                            no time limit.""") String modifiedSince,
+
+            @McpToolParam(required = false,
+                    description = """
+                            Order applied before the limit, so the limit keeps the interesting files: \
+                            MODIFIED (default, newest first), SIZE (largest first - use this to find what \
+                            filled the disk) or NAME.""") LogFileSortField sortBy,
+
+            @McpToolParam(required = false,
                     description = "Maximum number of files to return. Defaults to the server limit.") Integer limit) {
 
-        return this.logService.listFiles(pattern, recursive == null || recursive, Boolean.TRUE.equals(allFiles), limit);
+        return this.logService.listFiles(pattern, recursive == null || recursive, Boolean.TRUE.equals(allFiles),
+                modifiedSince, sortBy, limit);
     }
 
     @McpTool(name = "tail_log_file",
@@ -137,6 +149,14 @@ public class LogTools {
 
             @McpToolParam(required = false,
                     description = """
+                            Only search files written at or after this time, e.g. "15m", "2h", "3d", or an \
+                            absolute instant. This skips whole files rather than individual lines, which is \
+                            what makes a search fast in a directory holding months of rotated logs. Note \
+                            the consequence: an old file that is still being appended to is included in \
+                            full, so matches older than the window can still come back.""") String modifiedSince,
+
+            @McpToolParam(required = false,
+                    description = """
                             Number of lines of context to return on each side of a match. Defaults to 0. \
                             Use 3-10 when reading stack traces.""") Integer contextLines,
 
@@ -145,7 +165,50 @@ public class LogTools {
                             Maximum number of matches. Defaults to 100. When the response has truncated=true, \
                             narrow the query or the pattern.""") Integer maxMatches) {
 
-        return this.logService.search(query, regex, ignoreCase, pattern, contextLines, maxMatches);
+        return this.logService.search(query, regex, ignoreCase, pattern, modifiedSince, contextLines, maxMatches);
+    }
+
+    @McpTool(name = "summarize_logs",
+            description = """
+                    Count how often each kind of line occurs, instead of returning the lines. Reach for this \
+                    before search_logs whenever you do not yet know what is wrong, or when a search came \
+                    back truncated: it turns a hundred thousand error lines into a handful of patterns with \
+                    counts, so you can see that one exception happened 4312 times and another twice. Lines \
+                    are grouped by replacing timestamps, UUIDs, IP addresses and numbers with placeholders, \
+                    so occurrences differing only in those details collapse together. Pass filter="ERROR" \
+                    or filter="Exception" to summarise only failures; omit it to see what the log is mostly \
+                    made of. Each pattern reports the file and line number of its first and last \
+                    occurrence - feed those to read_log_file to see the real lines.""",
+            annotations = @McpTool.McpAnnotations(title = "Summarize logs", readOnlyHint = true,
+                    destructiveHint = false, idempotentHint = true, openWorldHint = false))
+    public LogSummary summarizeLogs(
+            @McpToolParam(required = false,
+                    description = """
+                            Only count lines containing this text, e.g. "ERROR", "Exception", "timeout". \
+                            Omit to count every line.""") String filter,
+
+            @McpToolParam(required = false,
+                    description = "Interpret filter as a Java regular expression. Defaults to false.") Boolean regex,
+
+            @McpToolParam(required = false,
+                    description = "Case-insensitive filtering. Defaults to true.") Boolean ignoreCase,
+
+            @McpToolParam(required = false,
+                    description = """
+                            Optional file glob restricting which files are read; same semantics as the \
+                            pattern of list_log_files.""") String pattern,
+
+            @McpToolParam(required = false,
+                    description = """
+                            Only read files written at or after this time, e.g. "15m", "2h", "3d". Use this \
+                            to answer "what started going wrong recently".""") String modifiedSince,
+
+            @McpToolParam(required = false,
+                    description = """
+                            How many of the most frequent patterns to return. Defaults to 10, which is \
+                            usually enough to see the shape of the problem.""") Integer maxPatterns) {
+
+        return this.logService.summarize(filter, regex, ignoreCase, pattern, modifiedSince, maxPatterns);
     }
 
     @McpTool(name = "fetch_log_file",
