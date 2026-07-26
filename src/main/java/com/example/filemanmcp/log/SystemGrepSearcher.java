@@ -2,8 +2,8 @@ package com.example.filemanmcp.log;
 
 import com.example.filemanmcp.config.LogsProperties;
 import com.example.filemanmcp.log.model.LogSearchMatch;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
@@ -43,10 +43,10 @@ import java.util.concurrent.TimeUnit;
  * {@link #available()} reports false and {@code LogService} silently uses
  * {@link JavaLogSearcher} instead. Nothing fails; the search is just slower.
  */
+@Slf4j
+@RequiredArgsConstructor
 @Component
 class SystemGrepSearcher implements LogSearcher {
-
-    private static final Logger logger = LoggerFactory.getLogger(SystemGrepSearcher.class);
 
     /**
      * grep's own separator between non-adjacent context groups.
@@ -58,14 +58,10 @@ class SystemGrepSearcher implements LogSearcher {
     private final LogsProperties properties;
 
     /**
-     * Result of probing for the binary; computed once, on first use.
+     * Result of probing for the binary; computed once, on first use. Not final, so it is
+     * not part of the {@code @RequiredArgsConstructor} signature.
      */
     private volatile Boolean binaryPresent;
-
-    SystemGrepSearcher(LogPathResolver resolver, LogsProperties properties) {
-        this.resolver = resolver;
-        this.properties = properties;
-    }
 
     /**
      * Reads the merged stdout/stderr of the process until it closes. stderr is merged in on
@@ -81,7 +77,7 @@ class SystemGrepSearcher implements LogSearcher {
             }
         } catch (IOException ex) {
             // The stream is closed when the process is killed; nothing useful is left to read.
-            logger.debug("stopped reading grep output: {}", ex.getMessage());
+            log.debug("stopped reading grep output: {}", ex.getMessage());
         }
     }
 
@@ -137,15 +133,15 @@ class SystemGrepSearcher implements LogSearcher {
             boolean finished = process.waitFor(5, TimeUnit.SECONDS);
             if (!finished) {
                 process.destroyForcibly();
-                logger.info("'{} --version' did not finish; falling back to the Java log searcher", command);
+                log.info("'{} --version' did not finish; falling back to the Java log searcher", command);
                 return false;
             }
             boolean ok = process.exitValue() == 0;
-            logger.info(ok ? "using system '{}' for log search" : "'{}' returned a non-zero exit code; "
+            log.info(ok ? "using system '{}' for log search" : "'{}' returned a non-zero exit code; "
                                                                   + "falling back to the Java log searcher", command);
             return ok;
         } catch (IOException ex) {
-            logger.info("'{}' is not available ({}); using the Java log searcher", command, ex.getMessage());
+            log.info("'{}' is not available ({}); using the Java log searcher", command, ex.getMessage());
             return false;
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
@@ -251,7 +247,7 @@ class SystemGrepSearcher implements LogSearcher {
             }
             ParsedLine parsed = ParsedLine.of(raw);
             if (parsed == null) {
-                logger.debug("ignoring unparseable grep output line for {}: {}", relative, raw);
+                log.debug("ignoring unparseable grep output line for {}: {}", relative, raw);
                 continue;
             }
             for (Iterator<PendingMatch> iterator = pending.iterator(); iterator.hasNext(); ) {
@@ -315,6 +311,7 @@ class SystemGrepSearcher implements LogSearcher {
     /**
      * A match whose trailing context has not been seen yet.
      */
+    @RequiredArgsConstructor
     private static final class PendingMatch {
 
         private final long lineNumber;
@@ -324,12 +321,6 @@ class SystemGrepSearcher implements LogSearcher {
         private final List<String> before;
 
         private final List<String> after = new ArrayList<>();
-
-        private PendingMatch(long lineNumber, String line, List<String> before) {
-            this.lineNumber = lineNumber;
-            this.line = line;
-            this.before = before;
-        }
 
         private LogSearchMatch toMatch(String path) {
             return new LogSearchMatch(path, this.lineNumber, this.line, this.before, List.copyOf(this.after));

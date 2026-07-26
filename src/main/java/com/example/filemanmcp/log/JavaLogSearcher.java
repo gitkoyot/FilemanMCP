@@ -1,8 +1,8 @@
 package com.example.filemanmcp.log;
 
 import com.example.filemanmcp.log.model.LogSearchMatch;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
@@ -26,16 +26,12 @@ import java.util.regex.Pattern;
  * machine a log can be rotated out from under the scan, and that is not a reason to lose
  * the matches already found.
  */
+@Slf4j
+@RequiredArgsConstructor
 @Component
 class JavaLogSearcher implements LogSearcher {
 
-    private static final Logger logger = LoggerFactory.getLogger(JavaLogSearcher.class);
-
     private final LogPathResolver resolver;
-
-    JavaLogSearcher(LogPathResolver resolver) {
-        this.resolver = resolver;
-    }
 
     private static Pattern compile(SearchSpec spec) {
         int flags = spec.ignoreCase() ? Pattern.CASE_INSENSITIVE : 0;
@@ -107,7 +103,7 @@ class JavaLogSearcher implements LogSearcher {
                 }
             }
         } catch (IOException ex) {
-            logger.warn("skipping unreadable log file {}: {}", relative, ex.getMessage());
+            log.warn("skipping unreadable log file {}: {}", relative, ex.getMessage());
         }
         // Matches close to the end of the file never got their full trailing context.
         for (PendingMatch match : pending) {
@@ -118,6 +114,7 @@ class JavaLogSearcher implements LogSearcher {
     /**
      * A match whose trailing context has not been read yet.
      */
+    @RequiredArgsConstructor
     private static final class PendingMatch {
 
         private final long lineNumber;
@@ -127,12 +124,6 @@ class JavaLogSearcher implements LogSearcher {
         private final List<String> before;
 
         private final List<String> after = new ArrayList<>();
-
-        private PendingMatch(long lineNumber, String line, List<String> before) {
-            this.lineNumber = lineNumber;
-            this.line = line;
-            this.before = before;
-        }
 
         private LogSearchMatch toMatch(String path) {
             return new LogSearchMatch(path, this.lineNumber, this.line, this.before, List.copyOf(this.after));

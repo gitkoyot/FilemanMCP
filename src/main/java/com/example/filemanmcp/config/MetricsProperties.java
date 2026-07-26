@@ -1,12 +1,20 @@
 package com.example.filemanmcp.config;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;
 
 /**
  * Configuration of the system metrics collection, bound from {@code fileman.metrics.*}.
+ *
+ * <p>
+ * Mutable for the same reasons as {@link LogsProperties}: partial binding and easy
+ * construction in tests.
  */
+@Getter
+@Setter
 @ConfigurationProperties(prefix = "fileman.metrics")
 public class MetricsProperties {
 
@@ -21,21 +29,5 @@ public class MetricsProperties {
      * Hard upper bound on the number of processes a single listing may return.
      */
     private int maxProcesses = 200;
-
-    public Duration getSampleInterval() {
-        return this.sampleInterval;
-    }
-
-    public void setSampleInterval(Duration sampleInterval) {
-        this.sampleInterval = sampleInterval;
-    }
-
-    public int getMaxProcesses() {
-        return this.maxProcesses;
-    }
-
-    public void setMaxProcesses(int maxProcesses) {
-        this.maxProcesses = maxProcesses;
-    }
 
 }

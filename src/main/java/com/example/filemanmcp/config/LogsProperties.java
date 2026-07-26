@@ -1,5 +1,7 @@
 package com.example.filemanmcp.config;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.nio.file.Path;
@@ -14,7 +16,15 @@ import java.util.List;
  * {@link #getDirectory() directory} is the single root the server may touch; every path
  * accepted by a tool or endpoint is resolved relative to it and rejected if it escapes
  * (see {@code LogPathResolver}).
+ *
+ * <p>
+ * This is a mutable class rather than a record on purpose: a partial {@code application.yml}
+ * still binds, leaving the defaults below in place, and tests can construct it with
+ * {@code new} and override a single value. Keep the Javadoc on each field — the
+ * configuration-processor turns it into IDE autocompletion metadata.
  */
+@Getter
+@Setter
 @ConfigurationProperties(prefix = "fileman.logs")
 public class LogsProperties {
 
@@ -83,101 +93,5 @@ public class LogsProperties {
      * How long a single grep invocation may run before it is killed and the search fails.
      */
     private Duration grepTimeout = Duration.ofSeconds(30);
-
-    public Path getDirectory() {
-        return this.directory;
-    }
-
-    public void setDirectory(Path directory) {
-        this.directory = directory;
-    }
-
-    public List<String> getIncludeGlobs() {
-        return this.includeGlobs;
-    }
-
-    public void setIncludeGlobs(List<String> includeGlobs) {
-        this.includeGlobs = includeGlobs;
-    }
-
-    public int getMaxLines() {
-        return this.maxLines;
-    }
-
-    public void setMaxLines(int maxLines) {
-        this.maxLines = maxLines;
-    }
-
-    public int getMaxFiles() {
-        return this.maxFiles;
-    }
-
-    public void setMaxFiles(int maxFiles) {
-        this.maxFiles = maxFiles;
-    }
-
-    public int getMaxMatches() {
-        return this.maxMatches;
-    }
-
-    public void setMaxMatches(int maxMatches) {
-        this.maxMatches = maxMatches;
-    }
-
-    public int getMaxContextLines() {
-        return this.maxContextLines;
-    }
-
-    public void setMaxContextLines(int maxContextLines) {
-        this.maxContextLines = maxContextLines;
-    }
-
-    public long getMaxFileSizeBytes() {
-        return this.maxFileSizeBytes;
-    }
-
-    public void setMaxFileSizeBytes(long maxFileSizeBytes) {
-        this.maxFileSizeBytes = maxFileSizeBytes;
-    }
-
-    public long getMaxInlineDownloadBytes() {
-        return this.maxInlineDownloadBytes;
-    }
-
-    public void setMaxInlineDownloadBytes(long maxInlineDownloadBytes) {
-        this.maxInlineDownloadBytes = maxInlineDownloadBytes;
-    }
-
-    public boolean isSystemGrepEnabled() {
-        return this.systemGrepEnabled;
-    }
-
-    public void setSystemGrepEnabled(boolean systemGrepEnabled) {
-        this.systemGrepEnabled = systemGrepEnabled;
-    }
-
-    public String getGrepCommand() {
-        return this.grepCommand;
-    }
-
-    public void setGrepCommand(String grepCommand) {
-        this.grepCommand = grepCommand;
-    }
-
-    public String getZgrepCommand() {
-        return this.zgrepCommand;
-    }
-
-    public void setZgrepCommand(String zgrepCommand) {
-        this.zgrepCommand = zgrepCommand;
-    }
-
-    public Duration getGrepTimeout() {
-        return this.grepTimeout;
-    }
-
-    public void setGrepTimeout(Duration grepTimeout) {
-        this.grepTimeout = grepTimeout;
-    }
 
 }

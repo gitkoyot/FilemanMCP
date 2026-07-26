@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -18,16 +19,13 @@ import java.util.List;
  * REST mirror of the system MCP tools. Delegates to {@link SystemService} and adds no
  * behaviour of its own.
  */
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/system")
 @Tag(name = "System", description = "CPU, memory and process information for the host. Mirrors the MCP system tools.")
 public class SystemController {
 
     private final SystemService systemService;
-
-    public SystemController(SystemService systemService) {
-        this.systemService = systemService;
-    }
 
     @GetMapping("/metrics")
     @Operation(summary = "Current CPU and memory usage",

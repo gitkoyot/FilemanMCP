@@ -3,6 +3,7 @@ package com.example.filemanmcp.system;
 import com.example.filemanmcp.system.model.ProcessInfo;
 import com.example.filemanmcp.system.model.ProcessSortField;
 import com.example.filemanmcp.system.model.SystemMetrics;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
@@ -16,14 +17,11 @@ import java.util.List;
  * Both tools are read-only. Neither is idempotent in the MCP sense: every call samples the
  * machine afresh, so two calls a second apart legitimately return different numbers.
  */
+@RequiredArgsConstructor
 @Component
 public class SystemTools {
 
     private final SystemService systemService;
-
-    public SystemTools(SystemService systemService) {
-        this.systemService = systemService;
-    }
 
     @McpTool(name = "get_system_metrics",
             description = """

@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.ContentDisposition;
@@ -30,16 +31,13 @@ import java.util.List;
  * or Swagger UI without an MCP client. It delegates to {@link LogService} and adds no
  * behaviour of its own.
  */
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/logs")
 @Tag(name = "Logs", description = "Read-only access to the configured log directory. Mirrors the MCP log tools.")
 public class LogController {
 
     private final LogService logService;
-
-    public LogController(LogService logService) {
-        this.logService = logService;
-    }
 
     @GetMapping("/files")
     @Operation(summary = "List files",

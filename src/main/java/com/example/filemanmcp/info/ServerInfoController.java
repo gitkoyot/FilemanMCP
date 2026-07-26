@@ -4,6 +4,7 @@ import com.example.filemanmcp.info.model.ServerInfo;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,16 +13,13 @@ import org.springframework.web.bind.annotation.RestController;
  * REST mirror of the server info MCP tool. Delegates to {@link ServerInfoService} and adds
  * no behaviour of its own.
  */
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/server")
 @Tag(name = "Server", description = "Identity and configuration of this agent instance. Mirrors get_server_info.")
 public class ServerInfoController {
 
     private final ServerInfoService serverInfoService;
-
-    public ServerInfoController(ServerInfoService serverInfoService) {
-        this.serverInfoService = serverInfoService;
-    }
 
     @GetMapping("/info")
     @Operation(summary = "Server name and configuration",

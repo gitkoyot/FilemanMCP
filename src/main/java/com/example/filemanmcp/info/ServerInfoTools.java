@@ -1,20 +1,18 @@
 package com.example.filemanmcp.info;
 
 import com.example.filemanmcp.info.model.ServerInfo;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.stereotype.Component;
 
 /**
  * MCP tool answering "which machine am I talking to?".
  */
+@RequiredArgsConstructor
 @Component
 public class ServerInfoTools {
 
     private final ServerInfoService serverInfoService;
-
-    public ServerInfoTools(ServerInfoService serverInfoService) {
-        this.serverInfoService = serverInfoService;
-    }
 
     @McpTool(name = "get_server_info",
             description = """

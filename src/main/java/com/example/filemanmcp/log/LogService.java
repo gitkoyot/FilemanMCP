@@ -2,8 +2,7 @@ package com.example.filemanmcp.log;
 
 import com.example.filemanmcp.config.LogsProperties;
 import com.example.filemanmcp.log.model.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.io.BufferedReader;
@@ -36,6 +35,7 @@ import java.util.stream.Stream;
  * Every caller-supplied path goes through {@link LogPathResolver}; this class never touches
  * the file system with an unvalidated path.
  */
+@Slf4j
 @Service
 public class LogService {
 
@@ -44,8 +44,6 @@ public class LogService {
      * responses so a client that hits the inline size limit is told where to go instead.
      */
     private static final String DOWNLOAD_PATH = "/api/logs/download";
-
-    private static final Logger logger = LoggerFactory.getLogger(LogService.class);
 
     private final LogPathResolver resolver;
 
@@ -57,6 +55,8 @@ public class LogService {
 
     private final List<PathMatcher> includeMatchers;
 
+    // Not @RequiredArgsConstructor: the include globs are compiled once here rather than on
+    // every listing, so this constructor does real work.
     public LogService(LogPathResolver resolver, LogsProperties properties, JavaLogSearcher javaSearcher,
                       SystemGrepSearcher grepSearcher) {
         this.resolver = resolver;
@@ -322,7 +322,7 @@ public class LogService {
             return new LogFileInfo(this.resolver.relativize(path), attributes.size(), modified,
                     Instant.ofEpochMilli(modified).toString());
         } catch (IOException | UncheckedIOException ex) {
-            logger.debug("skipping unreadable entry {}: {}", path, ex.getMessage());
+            log.debug("skipping unreadable entry {}: {}", path, ex.getMessage());
             return null;
         }
     }

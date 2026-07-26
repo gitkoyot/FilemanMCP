@@ -3,6 +3,7 @@ package com.example.filemanmcp.info;
 import com.example.filemanmcp.config.LogsProperties;
 import com.example.filemanmcp.info.model.ServerInfo;
 import com.example.filemanmcp.log.LogService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 import oshi.SystemInfo;
@@ -19,6 +20,7 @@ import java.time.Instant;
  * MCP handshake advertises, rather than duplicated into our own configuration — one source
  * of truth, so the name a client sees in its server list is the name this tool returns.
  */
+@RequiredArgsConstructor
 @Service
 public class ServerInfoService {
 
@@ -30,15 +32,11 @@ public class ServerInfoService {
 
     private final SystemInfo systemInfo;
 
+    /**
+     * Initialised inline, so {@code @RequiredArgsConstructor} leaves it out of the
+     * constructor signature and it records when this bean was created.
+     */
     private final Instant startedAt = Instant.now();
-
-    public ServerInfoService(Environment environment, LogsProperties logsProperties, LogService logService,
-                             SystemInfo systemInfo) {
-        this.environment = environment;
-        this.logsProperties = logsProperties;
-        this.logService = logService;
-        this.systemInfo = systemInfo;
-    }
 
     public ServerInfo info() {
         java.nio.file.Path root = this.logsProperties.getDirectory().toAbsolutePath().normalize();

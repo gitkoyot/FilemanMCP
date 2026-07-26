@@ -1,5 +1,7 @@
 package com.example.filemanmcp.log;
 
+import lombok.experimental.UtilityClass;
+
 import java.io.*;
 import java.nio.charset.CharsetDecoder;
 import java.nio.charset.CodingErrorAction;
@@ -23,10 +25,8 @@ import java.util.zip.GZIPInputStream;
  * single corrupt line must not fail an entire investigation.</li>
  * </ul>
  */
-final class LogReaders {
-
-    private LogReaders() {
-    }
+@UtilityClass
+class LogReaders {
 
     /**
      * @return true when the file name marks it as gzip-compressed

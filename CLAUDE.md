@@ -26,6 +26,30 @@ There is no linter or formatter configured. Match the surrounding style: tabs fo
 indentation in `build.gradle`, four spaces in Java, `this.` on field access, fields and
 constructor injection (never `@Autowired` on fields in `main`).
 
+## Lombok
+
+Lombok is on the classpath (`compileOnly` + `annotationProcessor`, version managed by the
+Boot BOM) and is the default way to avoid boilerplate. Use it:
+
+- **`@Slf4j`** instead of a hand-written `LoggerFactory.getLogger(...)` field. The field is
+  called `log`, so do not name a local variable or parameter `log`.
+- **`@RequiredArgsConstructor`** on any `@Service` / `@Component` / `@RestController` whose
+  constructor only assigns final fields. Constructor argument order follows **field
+  declaration order** — reordering fields silently reorders a positional `new` call in the
+  tests, so check `LogServiceTest` and `SystemGrepSearcherTest` if you move one.
+- **`@Getter` / `@Setter`** on the `@ConfigurationProperties` classes. Keep the field
+  Javadoc: the configuration-processor still reads it for IDE metadata.
+- **`@UtilityClass`** for static helpers (`LogReaders`).
+
+Where it is deliberately *not* used, and why — do not "finish the job" here:
+
+- `LogPathResolver` and `LogService` keep hand-written constructors, because both do real
+  work (deriving the root and warning about it; compiling the include globs once).
+- `LogPathResolver.root()` stays hand-written rather than `@Getter`, which would rename it
+  to `getRoot()` across every call site for nothing.
+- DTOs are **records**, not `@Data` classes. Records give equality and immutability for
+  free, and Spring AI's schema generator is happiest with them.
+
 ## Non-negotiable invariants
 
 Break one of these and the change is wrong regardless of whether it compiles.
@@ -76,6 +100,7 @@ Break one of these and the change is wrong regardless of whether it compiles.
 | springdoc-openapi | 3.0.3   | 3.x is the Boot 4 line; 2.x is for Boot 3.x. |
 | Java              | 21      | Toolchain in `build.gradle`.                 |
 | OSHI              | 7.3.0   | 7.x removed `getResidentSetSize()`.          |
+| Lombok            | managed | Version comes from the Boot BOM (1.18.46).   |
 | Gradle wrapper    | 9.6.1   | —                                            |
 
 Two API details that are easy to get wrong from memory:

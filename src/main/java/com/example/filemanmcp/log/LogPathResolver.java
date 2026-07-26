@@ -1,8 +1,7 @@
 package com.example.filemanmcp.log;
 
 import com.example.filemanmcp.config.LogsProperties;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -23,23 +22,26 @@ import java.nio.file.Path;
  * a symlink inside the log directory pointing outside of it.</li>
  * </ol>
  */
+@Slf4j
 @Component
 public class LogPathResolver {
 
-    private static final Logger logger = LoggerFactory.getLogger(LogPathResolver.class);
-
     private final Path root;
 
+    // Not @RequiredArgsConstructor: the root is derived from the properties rather than
+    // stored as given, and a misconfigured directory is worth warning about at startup.
     public LogPathResolver(LogsProperties properties) {
         this.root = properties.getDirectory().toAbsolutePath().normalize();
         if (!Files.isDirectory(this.root)) {
-            logger.warn("Configured log directory {} does not exist or is not a directory; "
+            log.warn("Configured log directory {} does not exist or is not a directory; "
                     + "log tools will fail until fileman.logs.directory points at a readable directory", this.root);
         }
     }
 
     /**
-     * @return the absolute, normalised log root; never escaped by any operation
+     * @return the absolute, normalised log root; never escaped by any operation. Kept as a
+     * hand-written fluent accessor rather than {@code @Getter}, which would rename it to
+     * {@code getRoot()} across every call site for no benefit.
      */
     public Path root() {
         return this.root;

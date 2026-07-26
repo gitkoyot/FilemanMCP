@@ -4,6 +4,7 @@ import com.example.filemanmcp.log.model.FileDownload;
 import com.example.filemanmcp.log.model.LogContent;
 import com.example.filemanmcp.log.model.LogFileInfo;
 import com.example.filemanmcp.log.model.LogSearchResult;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
@@ -25,14 +26,11 @@ import java.util.List;
  * "what is happening right now". {@code fetch_log_file} is the odd one out: it hands the
  * raw bytes back so the client can save a copy.
  */
+@RequiredArgsConstructor
 @Component
 public class LogTools {
 
     private final LogService logService;
-
-    public LogTools(LogService logService) {
-        this.logService = logService;
-    }
 
     @McpTool(name = "list_log_files",
             description = """

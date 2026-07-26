@@ -2,6 +2,7 @@ package com.example.filemanmcp.system;
 
 import com.example.filemanmcp.config.MetricsProperties;
 import com.example.filemanmcp.system.model.*;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import oshi.SystemInfo;
 import oshi.hardware.CentralProcessor;
@@ -27,6 +28,7 @@ import java.util.stream.Collectors;
  * agent is a poor fit for high-frequency polling — it is built for a human or an LLM
  * asking a question, not for a scrape loop.
  */
+@RequiredArgsConstructor
 @Service
 public class SystemService {
 
@@ -35,11 +37,6 @@ public class SystemService {
     private final SystemInfo systemInfo;
 
     private final MetricsProperties properties;
-
-    public SystemService(SystemInfo systemInfo, MetricsProperties properties) {
-        this.systemInfo = systemInfo;
-        this.properties = properties;
-    }
 
     private static boolean matches(ProcessInfo process, String needle) {
         return needle == null || process.name().toLowerCase(Locale.ROOT).contains(needle)
