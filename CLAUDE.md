@@ -24,7 +24,9 @@ return something a model can act on rather than a wall of text it has to summari
 ./gradlew build                                              # compile + test + jar
 ./gradlew test                                               # tests only
 ./gradlew test --tests 'com.example.filemanmcp.log.*'        # one package
-./gradlew bootRun --args='--fileman.logs.directory=/var/log' # run locally
+./gradlew bootRun                                            # runs against sample_logs/
+./gradlew bootRun --args='--fileman.logs.directory=/var/log' # or a real directory
+python3 sample_logs/generate.py sample_logs                  # refresh the fixture's mtimes
 ```
 
 There is no linter or formatter configured. Match the surrounding style: tabs for
@@ -232,6 +234,16 @@ Any change ships with tests.
   `get_server_info` reflects the running configuration. It overrides
   `fileman.logs.directory=${java.io.tmpdir}` so the build does not depend on `./logs`
   existing.
+
+**`sample_logs/` is a fixture, not a test dependency.** It is the default
+`fileman.logs.directory` and exists so a fresh checkout is explorable and so the end-to-end
+walkthrough in `sample_logs/README.md` has something to run against. No unit test may read it
+— they all use `@TempDir`, which is what keeps them fast and independent of whatever someone
+left in that directory. If you change a log format there, update `sample_logs/README.md`,
+which quotes concrete expected counts.
+
+`sample_logs/generate.py` rebuilds it from a fixed seed and stamps explicit mtimes. Regenerate
+rather than hand-editing, and re-verify the counts in the walkthrough afterwards.
 
 `SystemService` has no unit tests: it is a thin mapping over OSHI, whose output depends on
 the host. If you add real logic there (aggregation, thresholds, derived values), extract it

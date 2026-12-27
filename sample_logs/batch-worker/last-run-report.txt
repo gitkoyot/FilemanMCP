@@ -1,0 +1,8 @@
+Batch run report
+================
+started   : 2026-07-28T10:44:22+00:00
+finished  : 2026-07-28T12:44:22+00:00
+batches   : 500
+succeeded : 441
+failed    : 59
+note      : ERROR disk write failed: No space left on device (/var/lib/batch)

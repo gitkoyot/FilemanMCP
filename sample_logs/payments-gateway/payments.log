@@ -1,0 +1,900 @@
+2026-07-28T16:29:25.352Z INFO  payments.StripeClient - Captured charge ch_ec96ff4825878c8b for 261.04 EUR
+2026-07-28T16:29:26.241Z INFO  payments.StripeClient - Captured charge ch_3b2140bb3fb19053 for 402.88 EUR
+2026-07-28T16:29:30.805Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_7efc84cc241ffd56 after 752ms
+2026-07-28T16:29:33.709Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_989ccd93ef9fc2fd after 806ms
+2026-07-28T16:29:37.414Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_e88357d95b867a4b after 2443ms
+2026-07-28T16:29:42.691Z INFO  payments.StripeClient - Captured charge ch_9bfd7b3d28b46d4e for 51.49 EUR
+2026-07-28T16:29:46.882Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_95b27d95da74dc18 after 2467ms
+2026-07-28T16:29:51.100Z INFO  payments.StripeClient - Captured charge ch_856c8dae46f176b9 for 633.90 EUR
+2026-07-28T16:29:55.750Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_e840ec2061878a4f after 539ms
+2026-07-28T16:29:58.903Z INFO  payments.StripeClient - Captured charge ch_ab2d6aa46dfff67f for 433.97 EUR
+2026-07-28T16:30:00.660Z INFO  payments.StripeClient - Captured charge ch_b713fe5001145815 for 873.79 EUR
+2026-07-28T16:30:04.136Z INFO  payments.StripeClient - Captured charge ch_b5841690ad733cbe for 572.13 EUR
+2026-07-28T16:30:10.534Z INFO  payments.StripeClient - Captured charge ch_b03cb3bd37bae0ab for 838.45 EUR
+2026-07-28T16:30:16.755Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_c4a50e0e31fe7fb2 after 2886ms
+2026-07-28T16:30:22.673Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_3af6a810b7ff8491 after 1134ms
+2026-07-28T16:30:26.488Z ERROR payments.StripeClient - Gateway timeout for charge ch_4cdc3e38050da5d3 after 7519ms
+2026-07-28T16:30:32.271Z INFO  payments.StripeClient - Captured charge ch_5b8d24d00285fd18 for 180.88 EUR
+2026-07-28T16:30:35.096Z INFO  payments.StripeClient - Captured charge ch_154c7662274b5731 for 243.54 EUR
+2026-07-28T16:30:39.548Z INFO  payments.StripeClient - Captured charge ch_8518324ded494d17 for 679.06 EUR
+2026-07-28T16:30:44.428Z INFO  payments.StripeClient - Captured charge ch_fc919ab68f367a1f for 69.81 EUR
+2026-07-28T16:30:45.230Z INFO  payments.StripeClient - Captured charge ch_9af3fd0e4b5c993e for 396.79 EUR
+2026-07-28T16:30:50.337Z INFO  payments.StripeClient - Captured charge ch_eac8b41fcbcffa74 for 549.10 EUR
+2026-07-28T16:30:52.046Z INFO  payments.StripeClient - Captured charge ch_8cf9ab3c898c02e9 for 454.00 EUR
+2026-07-28T16:30:54.590Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_97b4db49397d8588 after 1221ms
+2026-07-28T16:30:59.956Z INFO  payments.StripeClient - Captured charge ch_a50712e61be1cd01 for 750.07 EUR
+2026-07-28T16:31:02.301Z ERROR payments.StripeClient - Gateway timeout for charge ch_0cf4582871ba30dd after 7779ms
+2026-07-28T16:31:05.254Z INFO  payments.StripeClient - Captured charge ch_fc903bde7f2ea5f5 for 615.01 EUR
+2026-07-28T16:31:11.777Z INFO  payments.StripeClient - Captured charge ch_a59369fce2fa50f4 for 343.52 EUR
+2026-07-28T16:31:12.625Z INFO  payments.StripeClient - Captured charge ch_1e8f8c7b95d87dd1 for 600.16 EUR
+2026-07-28T16:31:13.152Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_23dccc8b85ba9864 after 374ms
+2026-07-28T16:31:16.293Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_b108c22af13f8a1f, ignoring
+2026-07-28T16:31:18.001Z INFO  payments.StripeClient - Captured charge ch_11258064611fbe46 for 35.71 EUR
+2026-07-28T16:31:21.742Z INFO  payments.StripeClient - Captured charge ch_b7cc9828a5ae496d for 366.94 EUR
+2026-07-28T16:31:27.685Z INFO  payments.StripeClient - Captured charge ch_a31d7c5b2765f9f1 for 481.78 EUR
+2026-07-28T16:31:28.984Z INFO  payments.StripeClient - Captured charge ch_300c96ca465566dd for 18.78 EUR
+2026-07-28T16:31:34.421Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_dd6a00b7e031986f after 984ms
+2026-07-28T16:31:35.409Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_79fcd5766baa2e9c after 2177ms
+2026-07-28T16:31:39.608Z INFO  payments.StripeClient - Captured charge ch_200db96f648a4220 for 818.73 EUR
+2026-07-28T16:31:41.155Z INFO  payments.StripeClient - Captured charge ch_833a3b5ade235034 for 753.63 EUR
+2026-07-28T16:31:46.998Z INFO  payments.StripeClient - Captured charge ch_3e9a911e91404167 for 754.42 EUR
+2026-07-28T16:31:48.772Z INFO  payments.StripeClient - Captured charge ch_f5c48a7809fc6ca1 for 395.50 EUR
+2026-07-28T16:31:51.561Z INFO  payments.StripeClient - Captured charge ch_4a036f0044e7b919 for 312.50 EUR
+2026-07-28T16:31:56.872Z INFO  payments.StripeClient - Captured charge ch_44b7d2fcfcc02b95 for 353.63 EUR
+2026-07-28T16:31:57.272Z INFO  payments.StripeClient - Captured charge ch_dbe84be3fd8202b6 for 59.22 EUR
+2026-07-28T16:32:03.524Z INFO  payments.StripeClient - Captured charge ch_c608e22eb96115e5 for 801.44 EUR
+2026-07-28T16:32:07.403Z ERROR payments.StripeClient - Gateway timeout for charge ch_4374b8c8a6b36f5e after 4902ms
+2026-07-28T16:32:09.445Z INFO  payments.StripeClient - Captured charge ch_abe689f15761d4fd for 113.34 EUR
+2026-07-28T16:32:15.434Z INFO  payments.StripeClient - Captured charge ch_c7fb66a996c359e9 for 108.93 EUR
+2026-07-28T16:32:20.630Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_c99b905d7aae4131 after 247ms
+2026-07-28T16:32:21.441Z INFO  payments.StripeClient - Captured charge ch_e22c63b1cd39e36a for 243.92 EUR
+2026-07-28T16:32:25.030Z INFO  payments.StripeClient - Captured charge ch_d080f706de20dc7e for 623.79 EUR
+2026-07-28T16:32:30.135Z INFO  payments.StripeClient - Captured charge ch_f2922551690a50ad for 340.09 EUR
+2026-07-28T16:32:31.591Z INFO  payments.StripeClient - Captured charge ch_681d58b9c451e18c for 84.74 EUR
+2026-07-28T16:32:35.946Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_4620d4e4ca960b68 after 1804ms
+2026-07-28T16:32:36.172Z INFO  payments.StripeClient - Captured charge ch_ac815c341c166f89 for 664.09 EUR
+2026-07-28T16:32:41.146Z INFO  payments.StripeClient - Captured charge ch_58658a1d7dc50c53 for 176.93 EUR
+2026-07-28T16:32:42.455Z INFO  payments.StripeClient - Captured charge ch_65d0446881c0fe88 for 36.46 EUR
+2026-07-28T16:32:44.169Z INFO  payments.StripeClient - Captured charge ch_4a44dd5f69f1ce3f for 97.24 EUR
+2026-07-28T16:32:45.816Z INFO  payments.StripeClient - Captured charge ch_ca6cf38108c32941 for 868.27 EUR
+2026-07-28T16:32:48.503Z INFO  payments.StripeClient - Captured charge ch_3443a7dcd0cccc16 for 232.04 EUR
+2026-07-28T16:32:50.678Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_7dbf6d290182c7e2 after 440ms
+2026-07-28T16:32:54.950Z INFO  payments.StripeClient - Captured charge ch_2efa8d684f1a1281 for 570.26 EUR
+2026-07-28T16:32:57.208Z INFO  payments.StripeClient - Captured charge ch_c1b58fbc26eacb77 for 821.74 EUR
+2026-07-28T16:33:03.375Z INFO  payments.StripeClient - Captured charge ch_790be33341e2fd8a for 125.19 EUR
+2026-07-28T16:33:08.194Z INFO  payments.StripeClient - Captured charge ch_35c7f358e12da206 for 733.93 EUR
+2026-07-28T16:33:13.127Z INFO  payments.StripeClient - Captured charge ch_0498362ffbb121c2 for 64.82 EUR
+2026-07-28T16:33:19.784Z INFO  payments.StripeClient - Captured charge ch_baabecc0a1487bfc for 273.85 EUR
+2026-07-28T16:33:20.619Z INFO  payments.StripeClient - Captured charge ch_06ef794269f1dc95 for 466.45 EUR
+2026-07-28T16:33:26.510Z INFO  payments.StripeClient - Captured charge ch_7370bf7ff1f6364d for 322.85 EUR
+2026-07-28T16:33:29.099Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_c4d09a7d8a129c5c after 2688ms
+2026-07-28T16:33:34.056Z INFO  payments.StripeClient - Captured charge ch_77599e33248cc9f0 for 184.35 EUR
+2026-07-28T16:33:40.824Z INFO  payments.StripeClient - Captured charge ch_488e17378d2ece92 for 668.86 EUR
+2026-07-28T16:33:43.888Z INFO  payments.StripeClient - Captured charge ch_83d9125ab5994d34 for 767.47 EUR
+2026-07-28T16:33:44.528Z INFO  payments.StripeClient - Captured charge ch_ce0e545ef59463ab for 731.39 EUR
+2026-07-28T16:33:47.502Z INFO  payments.StripeClient - Captured charge ch_9c0f04f355d33de7 for 420.32 EUR
+2026-07-28T16:33:49.047Z INFO  payments.StripeClient - Captured charge ch_ab1a33ddb8bd8919 for 547.24 EUR
+2026-07-28T16:33:50.564Z INFO  payments.StripeClient - Captured charge ch_379f306630453be6 for 232.22 EUR
+2026-07-28T16:33:55.987Z INFO  payments.StripeClient - Captured charge ch_296eed3c9aeeea0b for 444.19 EUR
+2026-07-28T16:33:58.130Z INFO  payments.StripeClient - Captured charge ch_5e9ff6cc005fdd09 for 436.25 EUR
+2026-07-28T16:34:00.766Z INFO  payments.StripeClient - Captured charge ch_de5f7ab871c498b1 for 354.32 EUR
+2026-07-28T16:34:01.186Z INFO  payments.StripeClient - Captured charge ch_fecddcf196e0bdd6 for 237.63 EUR
+2026-07-28T16:34:07.375Z INFO  payments.StripeClient - Captured charge ch_6893534a3b665ca8 for 740.54 EUR
+2026-07-28T16:34:11.314Z INFO  payments.StripeClient - Captured charge ch_ed17a538c38d154f for 381.43 EUR
+2026-07-28T16:34:16.422Z INFO  payments.StripeClient - Captured charge ch_1f1d386130948259 for 11.68 EUR
+2026-07-28T16:34:18.928Z INFO  payments.StripeClient - Captured charge ch_6669d582d942b988 for 403.95 EUR
+2026-07-28T16:34:20.287Z INFO  payments.StripeClient - Captured charge ch_cf9d82e31eb38af3 for 223.09 EUR
+2026-07-28T16:34:25.504Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_b26364b90f3cd893, ignoring
+2026-07-28T16:34:29.953Z ERROR payments.StripeClient - Gateway timeout for charge ch_f493397051af2fb3 after 4300ms
+2026-07-28T16:34:34.459Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_901ccd78eb0f9e77 after 967ms
+2026-07-28T16:34:36.641Z INFO  payments.StripeClient - Captured charge ch_b9dfaaaa9103e9ea for 284.56 EUR
+2026-07-28T16:34:41.429Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_20a5a6cde73b32f1 after 921ms
+2026-07-28T16:34:42.133Z INFO  payments.StripeClient - Captured charge ch_60e732b21442cc95 for 354.32 EUR
+2026-07-28T16:34:43.573Z INFO  payments.StripeClient - Captured charge ch_1c9ef9ba6abece28 for 419.65 EUR
+2026-07-28T16:34:45.409Z INFO  payments.StripeClient - Captured charge ch_291fbdca80076db3 for 774.95 EUR
+2026-07-28T16:34:51.938Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_0ac54a71a5475304 after 478ms
+2026-07-28T16:34:54.850Z ERROR payments.StripeClient - Gateway timeout for charge ch_d343646cd23d78f5 after 7766ms
+2026-07-28T16:34:58.356Z INFO  payments.StripeClient - Captured charge ch_be13ec4bdfae403e for 27.35 EUR
+2026-07-28T16:35:03.078Z INFO  payments.StripeClient - Captured charge ch_34b43ac0cf0fd49e for 318.95 EUR
+2026-07-28T16:35:07.741Z ERROR payments.StripeClient - Gateway timeout for charge ch_c441b9632a8c2107 after 3272ms
+2026-07-28T16:35:13.463Z INFO  payments.StripeClient - Captured charge ch_d186b7e5bf53e89e for 890.45 EUR
+2026-07-28T16:35:18.149Z INFO  payments.StripeClient - Captured charge ch_cd8cb9ea8b406968 for 75.25 EUR
+2026-07-28T16:35:20.055Z INFO  payments.StripeClient - Captured charge ch_8ba0279bbb0472b9 for 74.05 EUR
+2026-07-28T16:35:22.754Z INFO  payments.StripeClient - Captured charge ch_df9c3d63cea0a909 for 426.28 EUR
+2026-07-28T16:35:23.150Z INFO  payments.StripeClient - Captured charge ch_8a9208df00df0399 for 561.59 EUR
+2026-07-28T16:35:25.319Z INFO  payments.StripeClient - Captured charge ch_239e46cc2342f439 for 180.85 EUR
+2026-07-28T16:35:28.862Z ERROR payments.StripeClient - Gateway timeout for charge ch_47390c3ed0879fb6 after 7750ms
+2026-07-28T16:35:33.141Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_88d303a21b1ddec3 after 2028ms
+2026-07-28T16:35:36.376Z INFO  payments.StripeClient - Captured charge ch_5722fee72b5fb85d for 824.61 EUR
+2026-07-28T16:35:38.908Z INFO  payments.StripeClient - Captured charge ch_1a0bbd324eb908db for 760.17 EUR
+2026-07-28T16:35:44.747Z INFO  payments.StripeClient - Captured charge ch_0ea867cc966c89fb for 755.65 EUR
+2026-07-28T16:35:48.215Z INFO  payments.StripeClient - Captured charge ch_fdd98b0756af3b7b for 358.73 EUR
+2026-07-28T16:35:54.813Z INFO  payments.StripeClient - Captured charge ch_e9d28a0035e44a33 for 71.25 EUR
+2026-07-28T16:35:56.426Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_5eaea192bcf7062f, ignoring
+2026-07-28T16:36:00.975Z INFO  payments.StripeClient - Captured charge ch_0195f1f7a0864166 for 167.35 EUR
+2026-07-28T16:36:05.837Z INFO  payments.StripeClient - Captured charge ch_7598f61c76952492 for 65.08 EUR
+2026-07-28T16:36:06.108Z ERROR payments.StripeClient - Gateway timeout for charge ch_d7a84cfb79ab745d after 3415ms
+2026-07-28T16:36:11.544Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_dd9ac08a7fc10852 after 926ms
+2026-07-28T16:36:13.246Z INFO  payments.StripeClient - Captured charge ch_46a8d3811c08f30c for 348.92 EUR
+2026-07-28T16:36:15.760Z INFO  payments.StripeClient - Captured charge ch_b09b53f83ba821ab for 604.47 EUR
+2026-07-28T16:36:20.045Z INFO  payments.StripeClient - Captured charge ch_9812f090f11c1329 for 480.42 EUR
+2026-07-28T16:36:26.705Z INFO  payments.StripeClient - Captured charge ch_50beccea4fc7527b for 511.36 EUR
+2026-07-28T16:36:27.906Z INFO  payments.StripeClient - Captured charge ch_437cbed30f2ceaf5 for 744.31 EUR
+2026-07-28T16:36:32.514Z INFO  payments.StripeClient - Captured charge ch_bfeac1cc06321009 for 610.56 EUR
+2026-07-28T16:36:38.629Z ERROR payments.StripeClient - Gateway timeout for charge ch_626a770e5cf87677 after 7948ms
+2026-07-28T16:36:39.098Z INFO  payments.StripeClient - Captured charge ch_b07a1d5eacfd7ec4 for 744.23 EUR
+2026-07-28T16:36:41.293Z INFO  payments.StripeClient - Captured charge ch_9ebd1a253ac71b5f for 657.49 EUR
+2026-07-28T16:36:42.040Z INFO  payments.StripeClient - Captured charge ch_bdb669175a012b97 for 274.27 EUR
+2026-07-28T16:36:47.486Z INFO  payments.StripeClient - Captured charge ch_8c0f5f5016f00556 for 709.69 EUR
+2026-07-28T16:36:50.205Z INFO  payments.StripeClient - Captured charge ch_1f16d896493ddfc8 for 145.77 EUR
+2026-07-28T16:36:53.329Z INFO  payments.StripeClient - Captured charge ch_8f39d3bd52993710 for 436.55 EUR
+2026-07-28T16:36:57.221Z INFO  payments.StripeClient - Captured charge ch_b29c7afccac5c00e for 371.14 EUR
+2026-07-28T16:37:00.768Z INFO  payments.StripeClient - Captured charge ch_7912155a86a0a5c4 for 275.65 EUR
+2026-07-28T16:37:03.267Z INFO  payments.StripeClient - Captured charge ch_a7dd8a67910bf082 for 849.29 EUR
+2026-07-28T16:37:06.917Z INFO  payments.StripeClient - Captured charge ch_761e9ad1f18c8e03 for 821.97 EUR
+2026-07-28T16:37:07.962Z INFO  payments.StripeClient - Captured charge ch_077b20195338a4c5 for 89.18 EUR
+2026-07-28T16:37:13.081Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_26764b45f059d5e7 after 700ms
+2026-07-28T16:37:16.781Z INFO  payments.StripeClient - Captured charge ch_7ec453ee9dd01561 for 326.92 EUR
+2026-07-28T16:37:17.320Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_df100308d6686f9d after 2440ms
+2026-07-28T16:37:23.626Z INFO  payments.StripeClient - Captured charge ch_c2bf8603f9ecdf9a for 171.25 EUR
+2026-07-28T16:37:27.834Z INFO  payments.StripeClient - Captured charge ch_5efd6f41359892a5 for 256.93 EUR
+2026-07-28T16:37:32.975Z INFO  payments.StripeClient - Captured charge ch_a2a32f004efa21d3 for 164.83 EUR
+2026-07-28T16:37:33.088Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_a2ddd0e3267e5e61, ignoring
+2026-07-28T16:37:36.567Z INFO  payments.StripeClient - Captured charge ch_27ad8e44b3880f95 for 140.26 EUR
+2026-07-28T16:37:38.154Z INFO  payments.StripeClient - Captured charge ch_faa1713431dee1d7 for 22.32 EUR
+2026-07-28T16:37:41.180Z INFO  payments.StripeClient - Captured charge ch_f5038f93613918e7 for 334.37 EUR
+2026-07-28T16:37:43.936Z INFO  payments.StripeClient - Captured charge ch_3371bd0f3add1dd3 for 576.81 EUR
+2026-07-28T16:37:47.913Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_8120d832a0f40674 after 1270ms
+2026-07-28T16:37:50.619Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_73aecdd4c52fc9ce, ignoring
+2026-07-28T16:37:55.844Z INFO  payments.StripeClient - Captured charge ch_a2bdd38bb8de37eb for 220.55 EUR
+2026-07-28T16:37:56.086Z INFO  payments.StripeClient - Captured charge ch_ff1c06bed72198a3 for 155.32 EUR
+2026-07-28T16:38:00.913Z INFO  payments.StripeClient - Captured charge ch_df618c708400ee00 for 23.84 EUR
+2026-07-28T16:38:06.394Z INFO  payments.StripeClient - Captured charge ch_6e8e3c8338633771 for 168.17 EUR
+2026-07-28T16:38:12.865Z INFO  payments.StripeClient - Captured charge ch_87f9fba16c4732f0 for 496.37 EUR
+2026-07-28T16:38:13.224Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_ff0988d7839aff67 after 977ms
+2026-07-28T16:38:16.213Z INFO  payments.StripeClient - Captured charge ch_1c124614d5235ef2 for 395.46 EUR
+2026-07-28T16:38:21.964Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_b57dd82b11578c3a after 2010ms
+2026-07-28T16:38:24.166Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_dc1b84b6e7d7ae0e after 2043ms
+2026-07-28T16:38:26.727Z INFO  payments.StripeClient - Captured charge ch_146c5c453cea899c for 183.38 EUR
+2026-07-28T16:38:32.694Z INFO  payments.StripeClient - Captured charge ch_f628a6819840d478 for 91.00 EUR
+2026-07-28T16:38:33.354Z INFO  payments.StripeClient - Captured charge ch_f0286f3a22026495 for 840.81 EUR
+2026-07-28T16:38:37.630Z INFO  payments.StripeClient - Captured charge ch_88117b7ddec3fc2e for 52.70 EUR
+2026-07-28T16:38:42.838Z INFO  payments.StripeClient - Captured charge ch_08a6a4626a993d63 for 502.41 EUR
+2026-07-28T16:38:46.295Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_82fdd975b2306c71 after 1728ms
+2026-07-28T16:38:52.261Z INFO  payments.StripeClient - Captured charge ch_c3cfc30ff09dc611 for 367.01 EUR
+2026-07-28T16:38:53.299Z INFO  payments.StripeClient - Captured charge ch_62cb0dfe72a8012d for 655.99 EUR
+2026-07-28T16:38:54.061Z INFO  payments.StripeClient - Captured charge ch_2d818c570587030b for 818.57 EUR
+2026-07-28T16:38:59.616Z INFO  payments.StripeClient - Captured charge ch_e55bd1e3d466b55f for 724.04 EUR
+2026-07-28T16:39:03.207Z INFO  payments.StripeClient - Captured charge ch_e7ca2d426ac33001 for 200.48 EUR
+2026-07-28T16:39:09.628Z INFO  payments.StripeClient - Captured charge ch_8ae98957598beee1 for 365.99 EUR
+2026-07-28T16:39:13.760Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_f53566c61bf854ff after 1659ms
+2026-07-28T16:39:18.178Z INFO  payments.StripeClient - Captured charge ch_c1913ef0f1a87e48 for 420.15 EUR
+2026-07-28T16:39:24.505Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_71c7b5777d3bfb92, ignoring
+2026-07-28T16:39:29.311Z INFO  payments.StripeClient - Captured charge ch_2465ff883e3f69c5 for 356.71 EUR
+2026-07-28T16:39:31.851Z INFO  payments.StripeClient - Captured charge ch_b8ea18414afcb0de for 208.38 EUR
+2026-07-28T16:39:36.876Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_b2bd41c4c83c2f3a, ignoring
+2026-07-28T16:39:38.927Z INFO  payments.StripeClient - Captured charge ch_0be2ca92c404392e for 411.85 EUR
+2026-07-28T16:39:44.262Z INFO  payments.StripeClient - Captured charge ch_5dbfd3f41683b131 for 10.03 EUR
+2026-07-28T16:39:49.486Z INFO  payments.StripeClient - Captured charge ch_413042b3dd717630 for 155.89 EUR
+2026-07-28T16:39:50.101Z INFO  payments.StripeClient - Captured charge ch_0e9aed699ddb85c1 for 691.47 EUR
+2026-07-28T16:39:56.014Z INFO  payments.StripeClient - Captured charge ch_a2ae22ee34030bc0 for 865.57 EUR
+2026-07-28T16:40:02.718Z INFO  payments.StripeClient - Captured charge ch_0e484161a65c5724 for 641.46 EUR
+2026-07-28T16:40:05.544Z INFO  payments.StripeClient - Captured charge ch_69b2fbfeaaa6846d for 242.52 EUR
+2026-07-28T16:40:09.692Z ERROR payments.StripeClient - Gateway timeout for charge ch_ad7498a509bb56bc after 8100ms
+2026-07-28T16:40:13.634Z INFO  payments.StripeClient - Captured charge ch_1d538b0f00d37892 for 239.29 EUR
+2026-07-28T16:40:18.667Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_4e883be1f30e8e8f, ignoring
+2026-07-28T16:40:21.433Z INFO  payments.StripeClient - Captured charge ch_e1bbfee64ea2e4e2 for 638.63 EUR
+2026-07-28T16:40:24.250Z INFO  payments.StripeClient - Captured charge ch_8f67dc3260783ff7 for 537.28 EUR
+2026-07-28T16:40:30.753Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_3c1ee0a06ef9a74f, ignoring
+2026-07-28T16:40:32.771Z INFO  payments.StripeClient - Captured charge ch_f7caef06d9af0260 for 526.97 EUR
+2026-07-28T16:40:37.955Z INFO  payments.StripeClient - Captured charge ch_a88a9e767333174f for 47.71 EUR
+2026-07-28T16:40:38.790Z INFO  payments.StripeClient - Captured charge ch_60e5469c38e0ef91 for 323.05 EUR
+2026-07-28T16:40:43.900Z INFO  payments.StripeClient - Captured charge ch_ad260d1e75331fcd for 298.31 EUR
+2026-07-28T16:40:45.673Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_9a8ca51f535a39ce after 2716ms
+2026-07-28T16:40:49.887Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_139619c829de2c0a, ignoring
+2026-07-28T16:40:50.198Z INFO  payments.StripeClient - Captured charge ch_64269435d9598c3f for 505.24 EUR
+2026-07-28T16:40:51.609Z INFO  payments.StripeClient - Captured charge ch_289261dcb6058c43 for 586.63 EUR
+2026-07-28T16:40:56.531Z INFO  payments.StripeClient - Captured charge ch_29d45fdc9d85eb7f for 65.34 EUR
+2026-07-28T16:41:00.756Z INFO  payments.StripeClient - Captured charge ch_7494e1c9b666f70b for 858.33 EUR
+2026-07-28T16:41:02.984Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_e78b868febbb7d99, ignoring
+2026-07-28T16:41:04.562Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_426635ba7b82de94 after 1329ms
+2026-07-28T16:41:10.294Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_6bf5b42e6c088bf1, ignoring
+2026-07-28T16:41:14.628Z INFO  payments.StripeClient - Captured charge ch_57f316e6c6da377b for 426.75 EUR
+2026-07-28T16:41:15.642Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_c62d47c85bf06c9c after 808ms
+2026-07-28T16:41:16.327Z INFO  payments.StripeClient - Captured charge ch_5ea26daacdcbc3d7 for 351.20 EUR
+2026-07-28T16:41:22.305Z INFO  payments.StripeClient - Captured charge ch_fd5c3bd78af08ba5 for 701.29 EUR
+2026-07-28T16:41:28.436Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_f7ca780511a13e65, ignoring
+2026-07-28T16:41:31.655Z INFO  payments.StripeClient - Captured charge ch_dc7c6163824c5e25 for 628.25 EUR
+2026-07-28T16:41:34.070Z INFO  payments.StripeClient - Captured charge ch_f685d4253e94a488 for 618.80 EUR
+2026-07-28T16:41:36.466Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_438c19604d3e67b0 after 1472ms
+2026-07-28T16:41:38.799Z INFO  payments.StripeClient - Captured charge ch_efdb88d98ac02fde for 315.05 EUR
+2026-07-28T16:41:40.738Z INFO  payments.StripeClient - Captured charge ch_3bba51a7c1d26bed for 506.77 EUR
+2026-07-28T16:41:43.777Z INFO  payments.StripeClient - Captured charge ch_ed2bfa353fc1f780 for 829.95 EUR
+2026-07-28T16:41:48.154Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_bbc9aa3c3f4fef40 after 1923ms
+2026-07-28T16:41:53.732Z INFO  payments.StripeClient - Captured charge ch_937abf40c2a1391f for 709.03 EUR
+2026-07-28T16:41:58.628Z INFO  payments.StripeClient - Captured charge ch_4f46749ac13ff54c for 115.95 EUR
+2026-07-28T16:42:04.946Z INFO  payments.StripeClient - Captured charge ch_e3f486505273a3d8 for 753.75 EUR
+2026-07-28T16:42:09.340Z INFO  payments.StripeClient - Captured charge ch_51c39efc38be1760 for 264.87 EUR
+2026-07-28T16:42:14.068Z INFO  payments.StripeClient - Captured charge ch_1d4e94feb1cec612 for 53.27 EUR
+2026-07-28T16:42:16.804Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_801d8094e158fea6, ignoring
+2026-07-28T16:42:22.577Z INFO  payments.StripeClient - Captured charge ch_e24472c0d845dd16 for 361.10 EUR
+2026-07-28T16:42:26.973Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_d79b014658adc48f after 223ms
+2026-07-28T16:42:31.239Z INFO  payments.StripeClient - Captured charge ch_6b939c557a3e6f8e for 873.18 EUR
+2026-07-28T16:42:37.361Z INFO  payments.StripeClient - Captured charge ch_546ba6b52544a463 for 242.07 EUR
+2026-07-28T16:42:41.187Z INFO  payments.StripeClient - Captured charge ch_c05404d7ae5a9060 for 51.48 EUR
+2026-07-28T16:42:44.079Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_0126f4bfc6cc2881 after 2386ms
+2026-07-28T16:42:50.888Z INFO  payments.StripeClient - Captured charge ch_7eb2b3d9b254577a for 868.88 EUR
+2026-07-28T16:42:51.369Z INFO  payments.StripeClient - Captured charge ch_98220ff5e3bf88c6 for 739.63 EUR
+2026-07-28T16:42:55.729Z INFO  payments.StripeClient - Captured charge ch_21505acff71aef98 for 76.35 EUR
+2026-07-28T16:42:56.252Z INFO  payments.StripeClient - Captured charge ch_b1dccfcc63b0e7c8 for 872.45 EUR
+2026-07-28T16:43:01.643Z INFO  payments.StripeClient - Captured charge ch_65661a5ae045dbca for 142.18 EUR
+2026-07-28T16:43:05.284Z INFO  payments.StripeClient - Captured charge ch_7ce787c89e93ba31 for 287.87 EUR
+2026-07-28T16:43:07.396Z INFO  payments.StripeClient - Captured charge ch_a1b7edffc1accf47 for 475.72 EUR
+2026-07-28T16:43:13.662Z INFO  payments.StripeClient - Captured charge ch_6b4bcfa4d20cac58 for 488.43 EUR
+2026-07-28T16:43:18.485Z INFO  payments.StripeClient - Captured charge ch_936f1dcb6746a6ed for 817.45 EUR
+2026-07-28T16:43:23.596Z INFO  payments.StripeClient - Captured charge ch_f4c9e098d04b4030 for 635.52 EUR
+2026-07-28T16:43:24.776Z ERROR payments.StripeClient - Gateway timeout for charge ch_e919d70bdf23265d after 8096ms
+2026-07-28T16:43:29.969Z ERROR payments.StripeClient - Gateway timeout for charge ch_4ea44c1c9d90325a after 5505ms
+2026-07-28T16:43:35.401Z INFO  payments.StripeClient - Captured charge ch_d39a35929dd7dab5 for 223.48 EUR
+2026-07-28T16:43:41.529Z ERROR payments.StripeClient - Gateway timeout for charge ch_0f93f2781bc11145 after 3042ms
+2026-07-28T16:43:42.260Z INFO  payments.StripeClient - Captured charge ch_86265576c2835905 for 867.98 EUR
+2026-07-28T16:43:44.424Z INFO  payments.StripeClient - Captured charge ch_f4fe6848f088d9d5 for 359.57 EUR
+2026-07-28T16:43:46.429Z INFO  payments.StripeClient - Captured charge ch_0aeee68952ddd120 for 438.16 EUR
+2026-07-28T16:43:50.338Z ERROR payments.StripeClient - Gateway timeout for charge ch_be337c3ff58a3463 after 4890ms
+2026-07-28T16:43:55.818Z INFO  payments.StripeClient - Captured charge ch_e0aa18c096eccc71 for 57.58 EUR
+2026-07-28T16:43:56.514Z INFO  payments.StripeClient - Captured charge ch_e29dd78065c5cd1c for 893.03 EUR
+2026-07-28T16:44:00.717Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_7f06112efeafe094 after 1192ms
+2026-07-28T16:44:01.557Z INFO  payments.StripeClient - Captured charge ch_70c29de18eea416e for 335.64 EUR
+2026-07-28T16:44:03.892Z INFO  payments.StripeClient - Captured charge ch_c7c6e0dc898f4499 for 274.16 EUR
+2026-07-28T16:44:04.169Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_f6feb7ee9fae9db1 after 2210ms
+2026-07-28T16:44:07.332Z INFO  payments.StripeClient - Captured charge ch_6de265d857f3042e for 325.42 EUR
+2026-07-28T16:44:11.181Z INFO  payments.StripeClient - Captured charge ch_47c0c1c583d9d211 for 566.98 EUR
+2026-07-28T16:44:12.019Z INFO  payments.StripeClient - Captured charge ch_60e4c496525764f4 for 744.76 EUR
+2026-07-28T16:44:15.917Z INFO  payments.StripeClient - Captured charge ch_b87877b248ecd2e4 for 81.27 EUR
+2026-07-28T16:44:19.484Z ERROR payments.StripeClient - Gateway timeout for charge ch_c396538abc4fc202 after 8467ms
+2026-07-28T16:44:21.707Z INFO  payments.StripeClient - Captured charge ch_d687dfd5c1896790 for 882.54 EUR
+2026-07-28T16:44:23.359Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_a09a200d84539a6a after 1718ms
+2026-07-28T16:44:27.304Z INFO  payments.StripeClient - Captured charge ch_2b0d2b39484ac5ac for 385.29 EUR
+2026-07-28T16:44:28.379Z INFO  payments.StripeClient - Captured charge ch_9dbe8f9753558b4f for 653.12 EUR
+2026-07-28T16:44:29.205Z INFO  payments.StripeClient - Captured charge ch_deb9881e4a6b8488 for 874.63 EUR
+2026-07-28T16:44:34.534Z INFO  payments.StripeClient - Captured charge ch_b04e5c11ab1cfd47 for 838.32 EUR
+2026-07-28T16:44:38.641Z INFO  payments.StripeClient - Captured charge ch_8b229234d05cb05f for 329.23 EUR
+2026-07-28T16:44:44.183Z INFO  payments.StripeClient - Captured charge ch_e526f0fc54db8e04 for 246.03 EUR
+2026-07-28T16:44:48.290Z ERROR payments.StripeClient - Gateway timeout for charge ch_3bb943e74f26b2a8 after 4362ms
+2026-07-28T16:44:53.296Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_0902d65ac5d4507d after 958ms
+2026-07-28T16:44:54.395Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_f78bccce3cac42a4 after 1746ms
+2026-07-28T16:44:59.756Z INFO  payments.StripeClient - Captured charge ch_fdd6426802db0252 for 459.67 EUR
+2026-07-28T16:45:01.583Z INFO  payments.StripeClient - Captured charge ch_45ce70e49a593087 for 780.30 EUR
+2026-07-28T16:45:03.901Z INFO  payments.StripeClient - Captured charge ch_0f9d87008310cf7d for 230.84 EUR
+2026-07-28T16:45:07.998Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_ca3607f1b1f599b7, ignoring
+2026-07-28T16:45:12.292Z INFO  payments.StripeClient - Captured charge ch_aa8855b8e1447a8b for 608.69 EUR
+2026-07-28T16:45:17.209Z INFO  payments.StripeClient - Captured charge ch_47dde4cc9d81b696 for 153.64 EUR
+2026-07-28T16:45:18.807Z INFO  payments.StripeClient - Captured charge ch_11f2ecf499dcb978 for 888.98 EUR
+2026-07-28T16:45:20.279Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_c532faa5fe34db5a, ignoring
+2026-07-28T16:45:24.769Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_0daf600c9a5baa09, ignoring
+2026-07-28T16:45:25.085Z INFO  payments.StripeClient - Captured charge ch_716078c332f306d3 for 243.82 EUR
+2026-07-28T16:45:28.283Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_ac9742edab523796 after 1963ms
+2026-07-28T16:45:33.965Z INFO  payments.StripeClient - Captured charge ch_0a11a36a8c942c27 for 646.19 EUR
+2026-07-28T16:45:36.121Z INFO  payments.StripeClient - Captured charge ch_c56a5cf799f3ca16 for 164.36 EUR
+2026-07-28T16:45:38.224Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_9aed5b837301d4f3 after 2509ms
+2026-07-28T16:45:41.738Z INFO  payments.StripeClient - Captured charge ch_00d71310a38d6c2b for 600.47 EUR
+2026-07-28T16:45:44.521Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_0dd1e9223efd8875 after 2258ms
+2026-07-28T16:45:47.825Z ERROR payments.StripeClient - Gateway timeout for charge ch_16bca7df9ef35cce after 7450ms
+2026-07-28T16:45:50.412Z INFO  payments.StripeClient - Captured charge ch_08c13e1cec88efd8 for 464.73 EUR
+2026-07-28T16:45:56.640Z INFO  payments.StripeClient - Captured charge ch_525437ee34e91091 for 816.25 EUR
+2026-07-28T16:46:00.116Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_1c32798aef5237e1 after 2396ms
+2026-07-28T16:46:06.930Z INFO  payments.StripeClient - Captured charge ch_02cdf3bfd9f96ba1 for 57.92 EUR
+2026-07-28T16:46:08.224Z INFO  payments.StripeClient - Captured charge ch_3d6b75465f6b47ad for 204.53 EUR
+2026-07-28T16:46:09.212Z INFO  payments.StripeClient - Captured charge ch_84258a9b6d08fb5d for 836.94 EUR
+2026-07-28T16:46:11.319Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_baf17df343da931d after 1389ms
+2026-07-28T16:46:14.336Z INFO  payments.StripeClient - Captured charge ch_d72a9deea3994273 for 661.32 EUR
+2026-07-28T16:46:16.106Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_3a099976c14fae15, ignoring
+2026-07-28T16:46:17.365Z INFO  payments.StripeClient - Captured charge ch_5406cfc6244f300d for 488.13 EUR
+2026-07-28T16:46:22.171Z INFO  payments.StripeClient - Captured charge ch_6b8ea72fbef82508 for 881.57 EUR
+2026-07-28T16:46:23.336Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_01730809e54e5b45 after 2825ms
+2026-07-28T16:46:28.331Z INFO  payments.StripeClient - Captured charge ch_083e96691be94306 for 672.92 EUR
+2026-07-28T16:46:33.593Z INFO  payments.StripeClient - Captured charge ch_693f5e26cdac391b for 768.93 EUR
+2026-07-28T16:46:35.055Z INFO  payments.StripeClient - Captured charge ch_9fb07ddeebc72b56 for 490.21 EUR
+2026-07-28T16:46:37.571Z INFO  payments.StripeClient - Captured charge ch_91dfbae6e5e1e4d8 for 66.90 EUR
+2026-07-28T16:46:41.098Z INFO  payments.StripeClient - Captured charge ch_e9e0746ad1b15347 for 415.46 EUR
+2026-07-28T16:46:47.539Z INFO  payments.StripeClient - Captured charge ch_852cc1f228cb0fe3 for 384.06 EUR
+2026-07-28T16:46:50.501Z INFO  payments.StripeClient - Captured charge ch_c6747b2da712c604 for 361.85 EUR
+2026-07-28T16:46:54.387Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_d14d83a70aafeae2, ignoring
+2026-07-28T16:46:58.588Z ERROR payments.StripeClient - Gateway timeout for charge ch_6a827b0442b04440 after 3181ms
+2026-07-28T16:47:01.915Z INFO  payments.StripeClient - Captured charge ch_5b566c933c66f723 for 584.36 EUR
+2026-07-28T16:47:02.939Z INFO  payments.StripeClient - Captured charge ch_fa4cc58704791d1a for 478.09 EUR
+2026-07-28T16:47:03.522Z INFO  payments.StripeClient - Captured charge ch_fb1eb2c90157cdc9 for 155.93 EUR
+2026-07-28T16:47:05.221Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_43a1b5a76276190b after 2972ms
+2026-07-28T16:47:10.299Z INFO  payments.StripeClient - Captured charge ch_137bf53e52e3e722 for 579.46 EUR
+2026-07-28T16:47:12.229Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_4482348d7442a683 after 407ms
+2026-07-28T16:47:17.593Z ERROR payments.StripeClient - Gateway timeout for charge ch_725aa2d3aa6a3aa1 after 4045ms
+2026-07-28T16:47:18.777Z INFO  payments.StripeClient - Captured charge ch_0a647f3c61689421 for 752.20 EUR
+2026-07-28T16:47:20.218Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_34e3b4f3058224a2 after 1315ms
+2026-07-28T16:47:21.814Z INFO  payments.StripeClient - Captured charge ch_5b1121202d7a93c9 for 474.07 EUR
+2026-07-28T16:47:22.153Z INFO  payments.StripeClient - Captured charge ch_d623a3a0eef69375 for 333.68 EUR
+2026-07-28T16:47:26.145Z INFO  payments.StripeClient - Captured charge ch_bfd198b2a537cde9 for 776.95 EUR
+2026-07-28T16:47:32.816Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_c82cda19fc9bea60 after 1236ms
+2026-07-28T16:47:35.254Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_21b140aaf0a759d5 after 430ms
+2026-07-28T16:47:38.378Z INFO  payments.StripeClient - Captured charge ch_b8c733d27b30d3e4 for 215.52 EUR
+2026-07-28T16:47:42.416Z ERROR payments.StripeClient - Gateway timeout for charge ch_a8d603530ada23b8 after 7612ms
+2026-07-28T16:47:43.937Z INFO  payments.StripeClient - Captured charge ch_e3686313c780d642 for 818.93 EUR
+2026-07-28T16:47:44.197Z INFO  payments.StripeClient - Captured charge ch_e391dc46a533f62c for 883.32 EUR
+2026-07-28T16:47:47.974Z INFO  payments.StripeClient - Captured charge ch_1aaa22bccec25853 for 769.44 EUR
+2026-07-28T16:47:52.951Z INFO  payments.StripeClient - Captured charge ch_7c1617875a79a766 for 685.12 EUR
+2026-07-28T16:47:58.055Z INFO  payments.StripeClient - Captured charge ch_2ffb1ac021f8ad74 for 45.18 EUR
+2026-07-28T16:48:04.111Z INFO  payments.StripeClient - Captured charge ch_06b4ede3ede4042e for 173.79 EUR
+2026-07-28T16:48:05.500Z INFO  payments.StripeClient - Captured charge ch_649b9da3c92d996c for 102.05 EUR
+2026-07-28T16:48:07.059Z INFO  payments.StripeClient - Captured charge ch_b57041c7a1d5d6e3 for 247.35 EUR
+2026-07-28T16:48:13.115Z INFO  payments.StripeClient - Captured charge ch_4483b5f3abefbb1f for 541.94 EUR
+2026-07-28T16:48:19.974Z ERROR payments.StripeClient - Gateway timeout for charge ch_daa359963e55f2ab after 7271ms
+2026-07-28T16:48:20.883Z INFO  payments.StripeClient - Captured charge ch_793d642ff4721c72 for 596.21 EUR
+2026-07-28T16:48:22.220Z ERROR payments.StripeClient - Gateway timeout for charge ch_30b8ad1810924981 after 6495ms
+2026-07-28T16:48:24.052Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_aecaff3bf40ec3fe after 2432ms
+2026-07-28T16:48:25.321Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_f0992e0a3f1dfc5d after 2872ms
+2026-07-28T16:48:27.033Z ERROR payments.StripeClient - Gateway timeout for charge ch_a65570b5a0a53f06 after 8905ms
+2026-07-28T16:48:33.612Z INFO  payments.StripeClient - Captured charge ch_486d903e3e25a2ed for 644.46 EUR
+2026-07-28T16:48:34.176Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_6d82dedbe116654e after 1033ms
+2026-07-28T16:48:39.326Z INFO  payments.StripeClient - Captured charge ch_fa2825d1fb58fda8 for 573.50 EUR
+2026-07-28T16:48:43.327Z INFO  payments.StripeClient - Captured charge ch_925fe2b747b20047 for 380.51 EUR
+2026-07-28T16:48:46.960Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_6e62805092e89ed9 after 836ms
+2026-07-28T16:48:52.920Z INFO  payments.StripeClient - Captured charge ch_1f55972685167e81 for 13.55 EUR
+2026-07-28T16:48:58.755Z ERROR payments.StripeClient - Gateway timeout for charge ch_a8421ea2a2a4cbff after 8043ms
+2026-07-28T16:49:01.099Z ERROR payments.StripeClient - Gateway timeout for charge ch_d8bf0dfb39bc33bc after 7868ms
+2026-07-28T16:49:02.292Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_e823c30979df8be7, ignoring
+2026-07-28T16:49:04.446Z INFO  payments.StripeClient - Captured charge ch_6029738f3217dfdf for 320.51 EUR
+2026-07-28T16:49:07.458Z INFO  payments.StripeClient - Captured charge ch_bcd10cf6e785d059 for 825.84 EUR
+2026-07-28T16:49:11.011Z INFO  payments.StripeClient - Captured charge ch_bbf9b312e7fbe089 for 769.31 EUR
+2026-07-28T16:49:16.924Z INFO  payments.StripeClient - Captured charge ch_5b7edb26680f6ea0 for 61.87 EUR
+2026-07-28T16:49:21.905Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_875951411931735c after 2317ms
+2026-07-28T16:49:24.949Z INFO  payments.StripeClient - Captured charge ch_082bd7ef8a0260d2 for 488.99 EUR
+2026-07-28T16:49:30.767Z ERROR payments.StripeClient - Gateway timeout for charge ch_d08738f595b80dd7 after 3338ms
+2026-07-28T16:49:34.931Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_d82659ffe450c80d after 2533ms
+2026-07-28T16:49:39.813Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_379c9318c69fbc17 after 912ms
+2026-07-28T16:49:40.637Z INFO  payments.StripeClient - Captured charge ch_2af91a1fa557afdf for 385.30 EUR
+2026-07-28T16:49:44.015Z INFO  payments.StripeClient - Captured charge ch_4583fb96019b262b for 883.81 EUR
+2026-07-28T16:49:49.433Z INFO  payments.StripeClient - Captured charge ch_ff01d36ce39dd877 for 568.67 EUR
+2026-07-28T16:49:51.379Z INFO  payments.StripeClient - Captured charge ch_a621af791e1745ce for 159.67 EUR
+2026-07-28T16:49:54.230Z INFO  payments.StripeClient - Captured charge ch_4584db8801a077b5 for 492.59 EUR
+2026-07-28T16:49:55.374Z INFO  payments.StripeClient - Captured charge ch_b9020b549fefca5a for 601.66 EUR
+2026-07-28T16:49:58.861Z INFO  payments.StripeClient - Captured charge ch_fd624ac5cbb0b733 for 378.63 EUR
+2026-07-28T16:50:01.557Z INFO  payments.StripeClient - Captured charge ch_adfcb757b32a6ca6 for 128.17 EUR
+2026-07-28T16:50:04.216Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_bec680d735dc4882 after 252ms
+2026-07-28T16:50:08.211Z INFO  payments.StripeClient - Captured charge ch_ff665011a09e8909 for 470.55 EUR
+2026-07-28T16:50:14.456Z INFO  payments.StripeClient - Captured charge ch_f008c94a1da44491 for 415.44 EUR
+2026-07-28T16:50:15.732Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_583bede96c8fb25d, ignoring
+2026-07-28T16:50:16.026Z INFO  payments.StripeClient - Captured charge ch_36653ef837e0aa19 for 46.13 EUR
+2026-07-28T16:50:18.831Z INFO  payments.StripeClient - Captured charge ch_1017c94556d50289 for 243.53 EUR
+2026-07-28T16:50:21.945Z INFO  payments.StripeClient - Captured charge ch_c73ef3526b21cec7 for 51.46 EUR
+2026-07-28T16:50:23.488Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_387b773567198c24 after 2913ms
+2026-07-28T16:50:24.274Z INFO  payments.StripeClient - Captured charge ch_dd5a1c8df4cb4899 for 469.68 EUR
+2026-07-28T16:50:25.942Z INFO  payments.StripeClient - Captured charge ch_e9363d517bba88ce for 558.92 EUR
+2026-07-28T16:50:27.624Z ERROR payments.StripeClient - Gateway timeout for charge ch_987be326bf934178 after 5795ms
+2026-07-28T16:50:30.649Z ERROR payments.StripeClient - Gateway timeout for charge ch_6e8dd0b90cfb7c71 after 5107ms
+2026-07-28T16:50:34.629Z INFO  payments.StripeClient - Captured charge ch_970bc20f51359b82 for 211.19 EUR
+2026-07-28T16:50:40.587Z INFO  payments.StripeClient - Captured charge ch_c44e45ff969a506c for 217.10 EUR
+2026-07-28T16:50:46.916Z INFO  payments.StripeClient - Captured charge ch_580b00321cfa9f6d for 808.87 EUR
+2026-07-28T16:50:50.005Z INFO  payments.StripeClient - Captured charge ch_dcd605a8371016bd for 817.09 EUR
+2026-07-28T16:50:53.594Z INFO  payments.StripeClient - Captured charge ch_9b8b1ee7d5bfd562 for 537.28 EUR
+2026-07-28T16:50:54.465Z INFO  payments.StripeClient - Captured charge ch_5c08c99abafae7c4 for 192.49 EUR
+2026-07-28T16:50:55.978Z INFO  payments.StripeClient - Captured charge ch_12494098166ddaec for 11.12 EUR
+2026-07-28T16:50:57.243Z INFO  payments.StripeClient - Captured charge ch_339185198322feab for 7.97 EUR
+2026-07-28T16:51:02.644Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_e57236877988de77, ignoring
+2026-07-28T16:51:06.982Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_6decfd8e7c385fcf after 1300ms
+2026-07-28T16:51:09.118Z INFO  payments.StripeClient - Captured charge ch_e3737a563cc0b7ac for 691.51 EUR
+2026-07-28T16:51:14.962Z INFO  payments.StripeClient - Captured charge ch_50d7ef2f3842e190 for 406.28 EUR
+2026-07-28T16:51:17.003Z INFO  payments.StripeClient - Captured charge ch_32fd8f53c04e6b7f for 387.79 EUR
+2026-07-28T16:51:22.070Z INFO  payments.StripeClient - Captured charge ch_d8c4d158bc45036c for 131.34 EUR
+2026-07-28T16:51:26.318Z INFO  payments.StripeClient - Captured charge ch_d8ab4c1f1ad7f7c1 for 637.04 EUR
+2026-07-28T16:51:30.841Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_11c364ccff9355a2 after 2459ms
+2026-07-28T16:51:32.978Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_6f91cf4609895e8b after 2174ms
+2026-07-28T16:51:38.465Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_a590a6b59464c39f, ignoring
+2026-07-28T16:51:41.684Z INFO  payments.StripeClient - Captured charge ch_2b40e8ae5356fa59 for 136.46 EUR
+2026-07-28T16:51:45.742Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_fcaae24587897192 after 2065ms
+2026-07-28T16:51:49.771Z INFO  payments.StripeClient - Captured charge ch_96d4a4343c688aaa for 721.72 EUR
+2026-07-28T16:51:51.784Z INFO  payments.StripeClient - Captured charge ch_23b000b1c569f6fa for 273.81 EUR
+2026-07-28T16:51:56.067Z INFO  payments.StripeClient - Captured charge ch_602b384f146a250c for 207.02 EUR
+2026-07-28T16:52:01.249Z INFO  payments.StripeClient - Captured charge ch_3c198cba02bd7c75 for 336.44 EUR
+2026-07-28T16:52:03.026Z INFO  payments.StripeClient - Captured charge ch_cc5e4d6ac97c7f23 for 848.30 EUR
+2026-07-28T16:52:08.437Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_7dd22dc516692123 after 2287ms
+2026-07-28T16:52:10.180Z INFO  payments.StripeClient - Captured charge ch_a732aaca428c5ae1 for 499.27 EUR
+2026-07-28T16:52:16.625Z INFO  payments.StripeClient - Captured charge ch_9d44b0e6d5668d42 for 487.57 EUR
+2026-07-28T16:52:17.901Z INFO  payments.StripeClient - Captured charge ch_4ac73b6a3fa13b59 for 217.84 EUR
+2026-07-28T16:52:21.114Z INFO  payments.StripeClient - Captured charge ch_ea7d315d53d329d9 for 438.97 EUR
+2026-07-28T16:52:23.987Z INFO  payments.StripeClient - Captured charge ch_141ef61476a0b94f for 338.95 EUR
+2026-07-28T16:52:27.167Z INFO  payments.StripeClient - Captured charge ch_c80fb09108dcc375 for 343.06 EUR
+2026-07-28T16:52:31.071Z INFO  payments.StripeClient - Captured charge ch_957228b45f4989e7 for 157.68 EUR
+2026-07-28T16:52:36.130Z ERROR payments.StripeClient - Gateway timeout for charge ch_40f160b0744131f6 after 3029ms
+2026-07-28T16:52:37.282Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_9afb0183dcbeda63 after 460ms
+2026-07-28T16:52:42.848Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_ce39eb18940c660a after 1098ms
+2026-07-28T16:52:43.442Z INFO  payments.StripeClient - Captured charge ch_bd520dbc37806fe0 for 125.86 EUR
+2026-07-28T16:52:44.394Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_52ccd438cdd55f6f, ignoring
+2026-07-28T16:52:46.107Z INFO  payments.StripeClient - Captured charge ch_d8deeaec280c0120 for 329.74 EUR
+2026-07-28T16:52:47.930Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_a4f648350cbca68d after 2617ms
+2026-07-28T16:52:52.195Z INFO  payments.StripeClient - Captured charge ch_532454fbc3a60c2f for 94.89 EUR
+2026-07-28T16:52:57.006Z INFO  payments.StripeClient - Captured charge ch_718d555a79cb981e for 765.32 EUR
+2026-07-28T16:53:00.875Z INFO  payments.StripeClient - Captured charge ch_3850c3fd51f43384 for 250.20 EUR
+2026-07-28T16:53:04.474Z INFO  payments.StripeClient - Captured charge ch_89e7bde63136fc9a for 491.14 EUR
+2026-07-28T16:53:05.574Z INFO  payments.StripeClient - Captured charge ch_72c83b60066a7453 for 602.35 EUR
+2026-07-28T16:53:11.869Z INFO  payments.StripeClient - Captured charge ch_2b1d67392aaa74a6 for 790.82 EUR
+2026-07-28T16:53:16.678Z INFO  payments.StripeClient - Captured charge ch_648cc37a6cd7eb4a for 27.73 EUR
+2026-07-28T16:53:17.608Z ERROR payments.StripeClient - Gateway timeout for charge ch_3fe5a9b5011b2c17 after 4436ms
+2026-07-28T16:53:19.372Z INFO  payments.StripeClient - Captured charge ch_8533ab7ff90dda57 for 448.58 EUR
+2026-07-28T16:53:20.851Z ERROR payments.StripeClient - Gateway timeout for charge ch_b9cab5c06575c70d after 5388ms
+2026-07-28T16:53:21.283Z INFO  payments.StripeClient - Captured charge ch_24d1569b241872b6 for 384.24 EUR
+2026-07-28T16:53:24.353Z INFO  payments.StripeClient - Captured charge ch_2ba3abf13fe0859b for 128.46 EUR
+2026-07-28T16:53:28.543Z ERROR payments.StripeClient - Gateway timeout for charge ch_cfbd752a45062b72 after 6935ms
+2026-07-28T16:53:30.202Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_363316c90197556d after 2888ms
+2026-07-28T16:53:31.153Z INFO  payments.StripeClient - Captured charge ch_dc24381beeb34f3f for 605.53 EUR
+2026-07-28T16:53:32.498Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_8f260490a479f8ae, ignoring
+2026-07-28T16:53:35.531Z INFO  payments.StripeClient - Captured charge ch_6dcd94fc45eafaa9 for 433.25 EUR
+2026-07-28T16:53:37.384Z INFO  payments.StripeClient - Captured charge ch_b8abea5c5154a04d for 713.44 EUR
+2026-07-28T16:53:41.378Z INFO  payments.StripeClient - Captured charge ch_a38167c935aa6eed for 654.66 EUR
+2026-07-28T16:53:44.213Z INFO  payments.StripeClient - Captured charge ch_0d3c31a6d9012a4a for 165.26 EUR
+2026-07-28T16:53:50.508Z INFO  payments.StripeClient - Captured charge ch_c419d8cef24c108b for 298.47 EUR
+2026-07-28T16:53:56.597Z INFO  payments.StripeClient - Captured charge ch_953e3dd3d463523a for 812.03 EUR
+2026-07-28T16:54:01.834Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_25700e03ce52a349 after 2712ms
+2026-07-28T16:54:03.033Z INFO  payments.StripeClient - Captured charge ch_e2128c5d5714037a for 315.38 EUR
+2026-07-28T16:54:08.089Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_3ae73f2cade3d262 after 2592ms
+2026-07-28T16:54:14.997Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_524dc46369bea2f1 after 345ms
+2026-07-28T16:54:20.333Z INFO  payments.StripeClient - Captured charge ch_e306161e367fbf2e for 824.99 EUR
+2026-07-28T16:54:26.458Z INFO  payments.StripeClient - Captured charge ch_0f007656b5cef425 for 129.28 EUR
+2026-07-28T16:54:27.583Z INFO  payments.StripeClient - Captured charge ch_e04e512d9d8bb5e6 for 90.77 EUR
+2026-07-28T16:54:31.313Z ERROR payments.StripeClient - Gateway timeout for charge ch_78535faaac3eb457 after 4489ms
+2026-07-28T16:54:35.854Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_e24a06dc97b7e5f6 after 2147ms
+2026-07-28T16:54:36.187Z INFO  payments.StripeClient - Captured charge ch_45ef3ccd1551fe9f for 564.56 EUR
+2026-07-28T16:54:37.881Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_5b54e037773413bd, ignoring
+2026-07-28T16:54:43.516Z INFO  payments.StripeClient - Captured charge ch_b00379695bb97337 for 621.48 EUR
+2026-07-28T16:54:44.506Z INFO  payments.StripeClient - Captured charge ch_be3c9d4427da5b65 for 496.22 EUR
+2026-07-28T16:54:46.921Z INFO  payments.StripeClient - Captured charge ch_45091be63bcef791 for 881.77 EUR
+2026-07-28T16:54:51.484Z INFO  payments.StripeClient - Captured charge ch_f46283907d32e217 for 165.19 EUR
+2026-07-28T16:54:54.939Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_76e8e6858fa0222b after 1593ms
+2026-07-28T16:54:59.973Z INFO  payments.StripeClient - Captured charge ch_a9c70964b3864b28 for 448.25 EUR
+2026-07-28T16:55:01.137Z INFO  payments.StripeClient - Captured charge ch_f9a892cea597ae19 for 270.44 EUR
+2026-07-28T16:55:05.989Z ERROR payments.StripeClient - Gateway timeout for charge ch_fc15503d5d5faba5 after 5465ms
+2026-07-28T16:55:06.428Z INFO  payments.StripeClient - Captured charge ch_499879ecd5af6b87 for 412.77 EUR
+2026-07-28T16:55:09.111Z INFO  payments.StripeClient - Captured charge ch_4fb7cee06af36ff4 for 825.71 EUR
+2026-07-28T16:55:14.557Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_e45144e9efe1bcd6, ignoring
+2026-07-28T16:55:18.882Z INFO  payments.StripeClient - Captured charge ch_a5f94b073175a3c9 for 473.37 EUR
+2026-07-28T16:55:20.460Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_c037f21ce2a36821 after 815ms
+2026-07-28T16:55:21.883Z INFO  payments.StripeClient - Captured charge ch_e7e8de09a6cbf24a for 498.81 EUR
+2026-07-28T16:55:23.626Z INFO  payments.StripeClient - Captured charge ch_38b3b930fe3a1fbf for 860.79 EUR
+2026-07-28T16:55:25.539Z INFO  payments.StripeClient - Captured charge ch_b6c968dcb134874f for 7.13 EUR
+2026-07-28T16:55:31.459Z INFO  payments.StripeClient - Captured charge ch_5c5923ab7a61480c for 621.97 EUR
+2026-07-28T16:55:34.463Z INFO  payments.StripeClient - Captured charge ch_5347781edd98f114 for 604.68 EUR
+2026-07-28T16:55:38.200Z INFO  payments.StripeClient - Captured charge ch_657e638bab70b448 for 445.82 EUR
+2026-07-28T16:55:42.242Z INFO  payments.StripeClient - Captured charge ch_8b3ec1544880d6c4 for 268.48 EUR
+2026-07-28T16:55:43.723Z INFO  payments.StripeClient - Captured charge ch_22c6434897ddb318 for 32.67 EUR
+2026-07-28T16:55:49.661Z INFO  payments.StripeClient - Captured charge ch_4a7cd9c8fdfc3aca for 164.73 EUR
+2026-07-28T16:55:50.072Z ERROR payments.StripeClient - Gateway timeout for charge ch_0d8b86a33489553e after 3160ms
+2026-07-28T16:55:55.103Z INFO  payments.StripeClient - Captured charge ch_a8fa8acd1f04ff68 for 346.99 EUR
+2026-07-28T16:55:59.508Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_0cdffa54d9c2077e after 1571ms
+2026-07-28T16:56:05.323Z INFO  payments.StripeClient - Captured charge ch_8a76c8f57c3f0d37 for 445.56 EUR
+2026-07-28T16:56:07.121Z INFO  payments.StripeClient - Captured charge ch_1dcb8ac5dcc73813 for 307.13 EUR
+2026-07-28T16:56:09.958Z INFO  payments.StripeClient - Captured charge ch_f74c723b4cbd48d3 for 35.52 EUR
+2026-07-28T16:56:12.933Z INFO  payments.StripeClient - Captured charge ch_ef7a6a2bcbd4f35c for 787.83 EUR
+2026-07-28T16:56:18.476Z ERROR payments.StripeClient - Gateway timeout for charge ch_1fa651bb502408a5 after 3132ms
+2026-07-28T16:56:24.958Z INFO  payments.StripeClient - Captured charge ch_f3081eb8d7192616 for 773.96 EUR
+2026-07-28T16:56:26.182Z INFO  payments.StripeClient - Captured charge ch_74e02772d8e481ab for 704.69 EUR
+2026-07-28T16:56:31.483Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_ff8b2a40dc3169af after 1316ms
+2026-07-28T16:56:34.124Z INFO  payments.StripeClient - Captured charge ch_b6216f4fcf9d4029 for 513.99 EUR
+2026-07-28T16:56:39.755Z INFO  payments.StripeClient - Captured charge ch_225f4556ce689946 for 10.38 EUR
+2026-07-28T16:56:41.555Z ERROR payments.StripeClient - Gateway timeout for charge ch_2a72f87dee70ea29 after 4660ms
+2026-07-28T16:56:44.188Z INFO  payments.StripeClient - Captured charge ch_0922b915cfd315db for 643.62 EUR
+2026-07-28T16:56:48.580Z INFO  payments.StripeClient - Captured charge ch_2066224e16b182b9 for 853.70 EUR
+2026-07-28T16:56:51.937Z INFO  payments.StripeClient - Captured charge ch_556953e86bcbb1e8 for 662.15 EUR
+2026-07-28T16:56:54.270Z ERROR payments.StripeClient - Gateway timeout for charge ch_2a2e92525000ab07 after 6679ms
+2026-07-28T16:56:58.703Z ERROR payments.StripeClient - Gateway timeout for charge ch_f8ea3eb4935c6d95 after 8125ms
+2026-07-28T16:56:59.564Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_8d2953d7c0c5f92a, ignoring
+2026-07-28T16:57:01.451Z INFO  payments.StripeClient - Captured charge ch_68dcd4a62035377f for 327.91 EUR
+2026-07-28T16:57:05.004Z INFO  payments.StripeClient - Captured charge ch_358a19be2df8bf25 for 637.31 EUR
+2026-07-28T16:57:07.857Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_2c7923057cd0e74e, ignoring
+2026-07-28T16:57:09.132Z INFO  payments.StripeClient - Captured charge ch_195a7ebc8666c4f9 for 436.99 EUR
+2026-07-28T16:57:14.873Z INFO  payments.StripeClient - Captured charge ch_797d3e7cd2bda0f5 for 681.12 EUR
+2026-07-28T16:57:17.758Z INFO  payments.StripeClient - Captured charge ch_492c753edef68250 for 361.46 EUR
+2026-07-28T16:57:21.941Z INFO  payments.StripeClient - Captured charge ch_584caccdbe83e9fb for 810.14 EUR
+2026-07-28T16:57:27.019Z INFO  payments.StripeClient - Captured charge ch_5db80f8e1c13eb9a for 342.35 EUR
+2026-07-28T16:57:31.219Z INFO  payments.StripeClient - Captured charge ch_a22cc74e2b88e7f2 for 774.49 EUR
+2026-07-28T16:57:36.937Z ERROR payments.StripeClient - Gateway timeout for charge ch_af4f61c5826f9bef after 8077ms
+2026-07-28T16:57:38.840Z INFO  payments.StripeClient - Captured charge ch_9daa5fba1f98b265 for 283.47 EUR
+2026-07-28T16:57:40.834Z ERROR payments.StripeClient - Gateway timeout for charge ch_9c115142cf1a16ad after 4797ms
+2026-07-28T16:57:45.620Z INFO  payments.StripeClient - Captured charge ch_56aa216d1d8ce15b for 604.67 EUR
+2026-07-28T16:57:51.634Z INFO  payments.StripeClient - Captured charge ch_f59220c86e2a72d8 for 6.02 EUR
+2026-07-28T16:57:56.867Z INFO  payments.StripeClient - Captured charge ch_0b8308e2b380e1d8 for 40.32 EUR
+2026-07-28T16:57:59.417Z INFO  payments.StripeClient - Captured charge ch_4e6269929629c4d2 for 721.35 EUR
+2026-07-28T16:58:01.810Z INFO  payments.StripeClient - Captured charge ch_2d371e4b5437490e for 677.17 EUR
+2026-07-28T16:58:04.685Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_b7388f50588cece5, ignoring
+2026-07-28T16:58:07.813Z ERROR payments.StripeClient - Gateway timeout for charge ch_49d7fa35bed41804 after 8418ms
+2026-07-28T16:58:09.751Z INFO  payments.StripeClient - Captured charge ch_cc4dd293f92a8764 for 35.27 EUR
+2026-07-28T16:58:11.812Z INFO  payments.StripeClient - Captured charge ch_2289e58305adaecf for 553.09 EUR
+2026-07-28T16:58:13.914Z INFO  payments.StripeClient - Captured charge ch_14f6af30c3a0f5c2 for 759.37 EUR
+2026-07-28T16:58:16.241Z INFO  payments.StripeClient - Captured charge ch_ade6f739f6d6bd66 for 566.15 EUR
+2026-07-28T16:58:21.470Z ERROR payments.StripeClient - Gateway timeout for charge ch_18bccec2a7b07ab4 after 3757ms
+2026-07-28T16:58:23.893Z INFO  payments.StripeClient - Captured charge ch_56f08b5ee607aebd for 195.55 EUR
+2026-07-28T16:58:26.167Z INFO  payments.StripeClient - Captured charge ch_919000fb07037a56 for 229.64 EUR
+2026-07-28T16:58:29.603Z INFO  payments.StripeClient - Captured charge ch_e88800539cd08a11 for 349.87 EUR
+2026-07-28T16:58:35.777Z ERROR payments.StripeClient - Gateway timeout for charge ch_ff70ea51f9dd274d after 3226ms
+2026-07-28T16:58:41.502Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_202f59bee60801cb, ignoring
+2026-07-28T16:58:42.589Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_18c814670e7515e3 after 272ms
+2026-07-28T16:58:43.640Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_c37698e46620765e after 1524ms
+2026-07-28T16:58:49.931Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_e0c59240a2af5f81 after 1209ms
+2026-07-28T16:58:52.049Z INFO  payments.StripeClient - Captured charge ch_4586a27d96d46ed8 for 629.33 EUR
+2026-07-28T16:58:58.663Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_12a7fd72ec8301c5 after 2485ms
+2026-07-28T16:59:01.213Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_83dc902743af457b, ignoring
+2026-07-28T16:59:04.446Z INFO  payments.StripeClient - Captured charge ch_cc681d694b10d712 for 633.54 EUR
+2026-07-28T16:59:06.473Z INFO  payments.StripeClient - Captured charge ch_6ac1001b31e26a0a for 721.44 EUR
+2026-07-28T16:59:07.067Z INFO  payments.StripeClient - Captured charge ch_d7e5ea5f009ab30c for 524.18 EUR
+2026-07-28T16:59:08.240Z INFO  payments.StripeClient - Captured charge ch_7ea2827f7aa7b673 for 815.24 EUR
+2026-07-28T16:59:14.485Z INFO  payments.StripeClient - Captured charge ch_9506544389f8704d for 404.70 EUR
+2026-07-28T16:59:19.526Z INFO  payments.StripeClient - Captured charge ch_a03dbe3e74b7707b for 122.29 EUR
+2026-07-28T16:59:21.871Z INFO  payments.StripeClient - Captured charge ch_ea3d09f36d07c72e for 237.35 EUR
+2026-07-28T16:59:25.407Z INFO  payments.StripeClient - Captured charge ch_5ebb56db649b82cd for 250.42 EUR
+2026-07-28T16:59:26.558Z INFO  payments.StripeClient - Captured charge ch_5924a59067d5379a for 139.21 EUR
+2026-07-28T16:59:27.584Z ERROR payments.StripeClient - Gateway timeout for charge ch_b8a36d4060ce8bac after 5351ms
+2026-07-28T16:59:33.891Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_a7f11f662bd314ea after 1318ms
+2026-07-28T16:59:34.800Z INFO  payments.StripeClient - Captured charge ch_cd8a4f5c0d5a58a9 for 207.75 EUR
+2026-07-28T16:59:38.692Z ERROR payments.StripeClient - Gateway timeout for charge ch_9429cb03bce67b41 after 4228ms
+2026-07-28T16:59:40.355Z INFO  payments.StripeClient - Captured charge ch_d803993ff14361e7 for 190.79 EUR
+2026-07-28T16:59:46.523Z INFO  payments.StripeClient - Captured charge ch_58cd7ee3a9a2ee89 for 815.16 EUR
+2026-07-28T16:59:52.076Z INFO  payments.StripeClient - Captured charge ch_15f10b69c44cc38a for 379.75 EUR
+2026-07-28T16:59:54.825Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_09eefcf354b20ecb after 1162ms
+2026-07-28T16:59:57.486Z INFO  payments.StripeClient - Captured charge ch_8138c6dd87ce8d3b for 799.20 EUR
+2026-07-28T17:00:03.065Z INFO  payments.StripeClient - Captured charge ch_5e8e44bf1fed3847 for 287.22 EUR
+2026-07-28T17:00:06.884Z ERROR payments.StripeClient - Gateway timeout for charge ch_c314b4aaafec7314 after 6713ms
+2026-07-28T17:00:09.430Z ERROR payments.StripeClient - Gateway timeout for charge ch_3cf40342c108456f after 6329ms
+2026-07-28T17:00:12.480Z INFO  payments.StripeClient - Captured charge ch_d7670bc7b010b16b for 645.47 EUR
+2026-07-28T17:00:14.339Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_e64b15e4d3aac01a after 736ms
+2026-07-28T17:00:15.549Z INFO  payments.StripeClient - Captured charge ch_a41e52a654c06d13 for 145.37 EUR
+2026-07-28T17:00:21.836Z INFO  payments.StripeClient - Captured charge ch_bdf7129a8aa6d130 for 563.34 EUR
+2026-07-28T17:00:24.509Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_d605de945026dc42, ignoring
+2026-07-28T17:00:30.266Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_42bd73c94f80cdfa after 2481ms
+2026-07-28T17:00:32.335Z ERROR payments.StripeClient - Gateway timeout for charge ch_6b9bb1e53fe1292d after 4922ms
+2026-07-28T17:00:38.605Z INFO  payments.StripeClient - Captured charge ch_ca51b8d967464669 for 704.69 EUR
+2026-07-28T17:00:41.735Z INFO  payments.StripeClient - Captured charge ch_b6cdd2f3bcb11774 for 551.02 EUR
+2026-07-28T17:00:45.638Z INFO  payments.StripeClient - Captured charge ch_063fdda522adeb49 for 634.55 EUR
+2026-07-28T17:00:49.629Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_f85bf91f00e2a158 after 1103ms
+2026-07-28T17:00:55.403Z INFO  payments.StripeClient - Captured charge ch_a9e132a950571bbc for 693.93 EUR
+2026-07-28T17:00:59.748Z INFO  payments.StripeClient - Captured charge ch_6f55ed4bc3852814 for 836.79 EUR
+2026-07-28T17:01:00.345Z ERROR payments.StripeClient - Gateway timeout for charge ch_f8ae29a9d6e429a8 after 4504ms
+2026-07-28T17:01:05.723Z INFO  payments.StripeClient - Captured charge ch_3e7566809c000454 for 297.40 EUR
+2026-07-28T17:01:09.047Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_32d304875c6970de after 408ms
+2026-07-28T17:01:15.747Z INFO  payments.StripeClient - Captured charge ch_569c3bad7fa17904 for 64.28 EUR
+2026-07-28T17:01:19.274Z INFO  payments.StripeClient - Captured charge ch_161e21ff41a236cb for 360.23 EUR
+2026-07-28T17:01:25.972Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_a11da2129beaa813 after 1539ms
+2026-07-28T17:01:27.426Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_0132926fda8c737a, ignoring
+2026-07-28T17:01:32.352Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_f8ae37271bcbc4b6 after 2521ms
+2026-07-28T17:01:37.852Z INFO  payments.StripeClient - Captured charge ch_84d5447678a9789d for 29.08 EUR
+2026-07-28T17:01:43.675Z INFO  payments.StripeClient - Captured charge ch_382fd8acefbfc492 for 55.59 EUR
+2026-07-28T17:01:44.465Z INFO  payments.StripeClient - Captured charge ch_b4ed5d02d8658bb3 for 704.59 EUR
+2026-07-28T17:01:45.519Z INFO  payments.StripeClient - Captured charge ch_35e37af14254a9ea for 677.97 EUR
+2026-07-28T17:01:48.900Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_de5c0945d61a2163, ignoring
+2026-07-28T17:01:49.421Z INFO  payments.StripeClient - Captured charge ch_45a8cd4e99843e07 for 299.32 EUR
+2026-07-28T17:01:54.068Z INFO  payments.StripeClient - Captured charge ch_3be610d46f832d33 for 352.48 EUR
+2026-07-28T17:01:58.922Z ERROR payments.StripeClient - Gateway timeout for charge ch_33a931abbba77e1a after 3695ms
+2026-07-28T17:02:00.327Z INFO  payments.StripeClient - Captured charge ch_b7884d522923fc0b for 44.40 EUR
+2026-07-28T17:02:06.145Z INFO  payments.StripeClient - Captured charge ch_062b2bdab41e0d6d for 44.70 EUR
+2026-07-28T17:02:07.233Z INFO  payments.StripeClient - Captured charge ch_603ff463f3c9bfdf for 897.43 EUR
+2026-07-28T17:02:08.448Z INFO  payments.StripeClient - Captured charge ch_d77a1d82a3d9f6d8 for 396.72 EUR
+2026-07-28T17:02:14.392Z INFO  payments.StripeClient - Captured charge ch_da8c5e2202f6465c for 197.99 EUR
+2026-07-28T17:02:20.748Z INFO  payments.StripeClient - Captured charge ch_29819989c3302704 for 120.38 EUR
+2026-07-28T17:02:26.814Z INFO  payments.StripeClient - Captured charge ch_3f4ce7deba9f1f97 for 297.60 EUR
+2026-07-28T17:02:31.290Z INFO  payments.StripeClient - Captured charge ch_e4f50469d0277fb8 for 599.57 EUR
+2026-07-28T17:02:32.462Z INFO  payments.StripeClient - Captured charge ch_f0543d34d68233ce for 363.75 EUR
+2026-07-28T17:02:37.016Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_d50841d3246a9422 after 1167ms
+2026-07-28T17:02:41.628Z INFO  payments.StripeClient - Captured charge ch_9cfa5654f477b641 for 604.24 EUR
+2026-07-28T17:02:46.487Z INFO  payments.StripeClient - Captured charge ch_621d7d31756ef003 for 636.68 EUR
+2026-07-28T17:02:52.068Z INFO  payments.StripeClient - Captured charge ch_f0a2eaf4db5ad157 for 62.80 EUR
+2026-07-28T17:02:56.482Z INFO  payments.StripeClient - Captured charge ch_b6be05ab85e9cf71 for 893.16 EUR
+2026-07-28T17:02:57.438Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_c70d02e1dd819bac after 745ms
+2026-07-28T17:03:02.199Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_7acc58dfad08347b after 1811ms
+2026-07-28T17:03:03.956Z INFO  payments.StripeClient - Captured charge ch_b4aa9f06fb67a854 for 12.84 EUR
+2026-07-28T17:03:08.578Z INFO  payments.StripeClient - Captured charge ch_5609df7b7953b073 for 675.78 EUR
+2026-07-28T17:03:14.025Z INFO  payments.StripeClient - Captured charge ch_b754a2ceed6c8420 for 153.67 EUR
+2026-07-28T17:03:18.644Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_974cc2e4f496919f after 688ms
+2026-07-28T17:03:20.850Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_35dff7d82d083913 after 2875ms
+2026-07-28T17:03:21.371Z INFO  payments.StripeClient - Captured charge ch_e145fef534c7e8c9 for 295.97 EUR
+2026-07-28T17:03:23.168Z INFO  payments.StripeClient - Captured charge ch_eae27cd4c6660683 for 531.39 EUR
+2026-07-28T17:03:27.079Z INFO  payments.StripeClient - Captured charge ch_3f5fe71291e074b2 for 538.06 EUR
+2026-07-28T17:03:28.334Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_3f79968f040dd477, ignoring
+2026-07-28T17:03:34.207Z INFO  payments.StripeClient - Captured charge ch_bf5931e5387b4130 for 855.76 EUR
+2026-07-28T17:03:39.122Z INFO  payments.StripeClient - Captured charge ch_4d427a1dca80f23b for 108.20 EUR
+2026-07-28T17:03:40.262Z INFO  payments.StripeClient - Captured charge ch_4a89f0e32bb1a941 for 47.59 EUR
+2026-07-28T17:03:44.740Z INFO  payments.StripeClient - Captured charge ch_b08ee3501d486a76 for 651.90 EUR
+2026-07-28T17:03:45.608Z INFO  payments.StripeClient - Captured charge ch_f3ab6dab1a29271c for 54.47 EUR
+2026-07-28T17:03:50.337Z INFO  payments.StripeClient - Captured charge ch_1e16916a0b05615b for 437.31 EUR
+2026-07-28T17:03:52.386Z INFO  payments.StripeClient - Captured charge ch_0b7b9f36837e2c2e for 598.30 EUR
+2026-07-28T17:03:54.863Z INFO  payments.StripeClient - Captured charge ch_cddd00041fa364a5 for 305.47 EUR
+2026-07-28T17:03:56.535Z ERROR payments.StripeClient - Gateway timeout for charge ch_c55938b41b2851b1 after 6902ms
+2026-07-28T17:03:58.616Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_b4c3cdcb1d6a255b after 923ms
+2026-07-28T17:04:00.792Z INFO  payments.StripeClient - Captured charge ch_b1282df2d25b4616 for 249.76 EUR
+2026-07-28T17:04:03.312Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_9ab1ec8ef24af915 after 1459ms
+2026-07-28T17:04:05.049Z INFO  payments.StripeClient - Captured charge ch_52ac21070e596641 for 140.19 EUR
+2026-07-28T17:04:07.225Z INFO  payments.StripeClient - Captured charge ch_8857fae85ae20b90 for 857.34 EUR
+2026-07-28T17:04:10.621Z INFO  payments.StripeClient - Captured charge ch_7fadecdbf5949fb8 for 568.96 EUR
+2026-07-28T17:04:11.597Z INFO  payments.StripeClient - Captured charge ch_bf2c2f4e1d864497 for 110.47 EUR
+2026-07-28T17:04:12.463Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_b30277131263b5e5, ignoring
+2026-07-28T17:04:14.299Z ERROR payments.StripeClient - Gateway timeout for charge ch_efb44efe04069321 after 4036ms
+2026-07-28T17:04:16.683Z INFO  payments.StripeClient - Captured charge ch_f606f1b8484ae4f8 for 116.74 EUR
+2026-07-28T17:04:20.495Z INFO  payments.StripeClient - Captured charge ch_0487791b67859bdd for 781.57 EUR
+2026-07-28T17:04:25.650Z INFO  payments.StripeClient - Captured charge ch_84541cca910fc0c3 for 886.70 EUR
+2026-07-28T17:04:30.670Z INFO  payments.StripeClient - Captured charge ch_828f20f6b3eacda9 for 831.62 EUR
+2026-07-28T17:04:35.465Z INFO  payments.StripeClient - Captured charge ch_c3eafc69b960048f for 900.37 EUR
+2026-07-28T17:04:40.368Z INFO  payments.StripeClient - Captured charge ch_7bc1e88866782453 for 817.23 EUR
+2026-07-28T17:04:42.576Z INFO  payments.StripeClient - Captured charge ch_3ce998a9e114e5a8 for 306.42 EUR
+2026-07-28T17:04:47.789Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_1d2dec5e62923e26 after 891ms
+2026-07-28T17:04:50.092Z INFO  payments.StripeClient - Captured charge ch_a35126c63e00a7a4 for 6.11 EUR
+2026-07-28T17:04:51.297Z INFO  payments.StripeClient - Captured charge ch_a5e532d21c7e1fa6 for 807.73 EUR
+2026-07-28T17:04:54.441Z INFO  payments.StripeClient - Captured charge ch_fa49935dee4c173f for 183.83 EUR
+2026-07-28T17:04:58.906Z INFO  payments.StripeClient - Captured charge ch_4f61cd6548427885 for 322.79 EUR
+2026-07-28T17:05:03.718Z INFO  payments.StripeClient - Captured charge ch_45ea4809d59ed498 for 609.92 EUR
+2026-07-28T17:05:05.132Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_a69b0517079cc798 after 2120ms
+2026-07-28T17:05:10.113Z INFO  payments.StripeClient - Captured charge ch_1ec1f560c03925dc for 199.24 EUR
+2026-07-28T17:05:14.456Z INFO  payments.StripeClient - Captured charge ch_b46525fbdf9db6b7 for 638.30 EUR
+2026-07-28T17:05:16.535Z INFO  payments.StripeClient - Captured charge ch_08926ab47f3d9442 for 389.35 EUR
+2026-07-28T17:05:21.119Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_932a9f6748d5e018 after 1919ms
+2026-07-28T17:05:22.527Z INFO  payments.StripeClient - Captured charge ch_f98623cd7a49204d for 76.34 EUR
+2026-07-28T17:05:27.845Z INFO  payments.StripeClient - Captured charge ch_98db2ce55aca989e for 67.24 EUR
+2026-07-28T17:05:32.469Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_0532e145a53651e3 after 1598ms
+2026-07-28T17:05:37.166Z INFO  payments.StripeClient - Captured charge ch_04a1123f7ab43562 for 179.33 EUR
+2026-07-28T17:05:40.229Z INFO  payments.StripeClient - Captured charge ch_3d78f259724329ee for 669.12 EUR
+2026-07-28T17:05:41.139Z ERROR payments.StripeClient - Gateway timeout for charge ch_e89a66d4b4d5d778 after 8045ms
+2026-07-28T17:05:42.892Z INFO  payments.StripeClient - Captured charge ch_449111f1de78a6e1 for 711.41 EUR
+2026-07-28T17:05:45.960Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_bfc254bf2d04d0d8 after 671ms
+2026-07-28T17:05:49.345Z INFO  payments.StripeClient - Captured charge ch_24ade77b2dd7e6df for 645.56 EUR
+2026-07-28T17:05:53.202Z INFO  payments.StripeClient - Captured charge ch_049e6087c70dd3e5 for 421.18 EUR
+2026-07-28T17:05:57.068Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_fb5dc6bf604af85f after 2102ms
+2026-07-28T17:06:02.684Z INFO  payments.StripeClient - Captured charge ch_d38dd976c3fcc0e3 for 814.21 EUR
+2026-07-28T17:06:06.180Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_8cdd5c36134782fa, ignoring
+2026-07-28T17:06:11.564Z INFO  payments.StripeClient - Captured charge ch_aa6aba1cbb19fb7b for 841.02 EUR
+2026-07-28T17:06:14.395Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_ce255caca5deb0a9 after 2806ms
+2026-07-28T17:06:19.222Z INFO  payments.StripeClient - Captured charge ch_5afc94ce93c9f0af for 54.89 EUR
+2026-07-28T17:06:21.738Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_d21f16d9517252d5 after 2232ms
+2026-07-28T17:06:26.136Z ERROR payments.StripeClient - Gateway timeout for charge ch_5240d967b8a2cc37 after 6200ms
+2026-07-28T17:06:27.834Z INFO  payments.StripeClient - Captured charge ch_d349dda230801a99 for 644.60 EUR
+2026-07-28T17:06:33.363Z INFO  payments.StripeClient - Captured charge ch_258d81bceb376fb5 for 262.27 EUR
+2026-07-28T17:06:36.147Z INFO  payments.StripeClient - Captured charge ch_3b03147c38d0d8e9 for 110.90 EUR
+2026-07-28T17:06:40.914Z INFO  payments.StripeClient - Captured charge ch_7631c142171b2f95 for 412.99 EUR
+2026-07-28T17:06:43.892Z INFO  payments.StripeClient - Captured charge ch_b6507faa097e573d for 263.69 EUR
+2026-07-28T17:06:46.163Z INFO  payments.StripeClient - Captured charge ch_ca6586360b163df9 for 115.84 EUR
+2026-07-28T17:06:49.241Z INFO  payments.StripeClient - Captured charge ch_b911ef024fa087b3 for 355.21 EUR
+2026-07-28T17:06:55.829Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_432435d29159e8ce after 1947ms
+2026-07-28T17:06:59.672Z INFO  payments.StripeClient - Captured charge ch_6ce6d56bda7a0d00 for 182.78 EUR
+2026-07-28T17:07:05.243Z ERROR payments.StripeClient - Gateway timeout for charge ch_4ecf8bd552e941aa after 3092ms
+2026-07-28T17:07:07.120Z INFO  payments.StripeClient - Captured charge ch_9c3482e5c22d28eb for 75.50 EUR
+2026-07-28T17:07:10.259Z INFO  payments.StripeClient - Captured charge ch_67894fac4256e741 for 659.44 EUR
+2026-07-28T17:07:14.403Z INFO  payments.StripeClient - Captured charge ch_2517ae0138fa7cf1 for 628.79 EUR
+2026-07-28T17:07:15.034Z INFO  payments.StripeClient - Captured charge ch_354b7849ac669d24 for 132.31 EUR
+2026-07-28T17:07:17.581Z INFO  payments.StripeClient - Captured charge ch_0ee3107f09d272f7 for 480.87 EUR
+2026-07-28T17:07:23.723Z INFO  payments.StripeClient - Captured charge ch_7c91eb8b619ab28d for 460.41 EUR
+2026-07-28T17:07:26.359Z INFO  payments.StripeClient - Captured charge ch_6be6b9b0124a0b13 for 538.18 EUR
+2026-07-28T17:07:30.016Z INFO  payments.StripeClient - Captured charge ch_e63f90fb45dd1c9a for 207.62 EUR
+2026-07-28T17:07:36.281Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_cba7511d35680110 after 889ms
+2026-07-28T17:07:39.660Z INFO  payments.StripeClient - Captured charge ch_78ceeae0d54e0e9a for 642.76 EUR
+2026-07-28T17:07:44.382Z INFO  payments.StripeClient - Captured charge ch_1461dac20a6ea971 for 297.54 EUR
+2026-07-28T17:07:49.950Z INFO  payments.StripeClient - Captured charge ch_7f9900b5ac76b1df for 13.89 EUR
+2026-07-28T17:07:52.267Z INFO  payments.StripeClient - Captured charge ch_44d61d3fcf14b3c7 for 253.38 EUR
+2026-07-28T17:07:58.643Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_d11425f4394aa2d3 after 2550ms
+2026-07-28T17:08:03.806Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_b6724c827ad85dd0 after 1396ms
+2026-07-28T17:08:05.205Z INFO  payments.StripeClient - Captured charge ch_5bc75279c15af273 for 826.76 EUR
+2026-07-28T17:08:07.693Z INFO  payments.StripeClient - Captured charge ch_cba8a948dbec990d for 112.42 EUR
+2026-07-28T17:08:09.538Z INFO  payments.StripeClient - Captured charge ch_f49cf7cdbc4341c0 for 378.11 EUR
+2026-07-28T17:08:10.072Z INFO  payments.StripeClient - Captured charge ch_b79bca79fcf927f2 for 441.80 EUR
+2026-07-28T17:08:14.194Z ERROR payments.StripeClient - Gateway timeout for charge ch_84355e3a4846edd2 after 6247ms
+2026-07-28T17:08:16.856Z INFO  payments.StripeClient - Captured charge ch_4c366235bee36373 for 274.73 EUR
+2026-07-28T17:08:21.272Z INFO  payments.StripeClient - Captured charge ch_33ecc20c26f62f0a for 462.63 EUR
+2026-07-28T17:08:27.466Z INFO  payments.StripeClient - Captured charge ch_7f59b0de36a100ee for 328.33 EUR
+2026-07-28T17:08:31.564Z ERROR payments.StripeClient - Gateway timeout for charge ch_da83d07dd02ff162 after 7108ms
+2026-07-28T17:08:33.248Z INFO  payments.StripeClient - Captured charge ch_3350428c29d48096 for 772.77 EUR
+2026-07-28T17:08:36.317Z INFO  payments.StripeClient - Captured charge ch_d68a97065e246509 for 258.95 EUR
+2026-07-28T17:08:42.795Z INFO  payments.StripeClient - Captured charge ch_6adcec41929d2275 for 391.83 EUR
+2026-07-28T17:08:43.887Z INFO  payments.StripeClient - Captured charge ch_60406bde4700af3d for 155.75 EUR
+2026-07-28T17:08:44.871Z INFO  payments.StripeClient - Captured charge ch_d64485f4357ddd3e for 358.28 EUR
+2026-07-28T17:08:47.807Z INFO  payments.StripeClient - Captured charge ch_404cba06d9b0a379 for 787.95 EUR
+2026-07-28T17:08:52.831Z INFO  payments.StripeClient - Captured charge ch_90fc96adcb96c325 for 108.80 EUR
+2026-07-28T17:08:55.499Z INFO  payments.StripeClient - Captured charge ch_95b87ccb98f9dd0f for 724.90 EUR
+2026-07-28T17:09:00.920Z ERROR payments.StripeClient - Gateway timeout for charge ch_852fb9eaee2810e4 after 4436ms
+2026-07-28T17:09:02.048Z INFO  payments.StripeClient - Captured charge ch_2abad091ea12c9d6 for 849.51 EUR
+2026-07-28T17:09:05.698Z INFO  payments.StripeClient - Captured charge ch_41a364d351889c50 for 657.33 EUR
+2026-07-28T17:09:09.667Z INFO  payments.StripeClient - Captured charge ch_b49ea53b4db0c38c for 699.76 EUR
+2026-07-28T17:09:13.883Z INFO  payments.StripeClient - Captured charge ch_07d98c2d3cc23083 for 732.99 EUR
+2026-07-28T17:09:18.418Z INFO  payments.StripeClient - Captured charge ch_36b29d81c1e65253 for 773.24 EUR
+2026-07-28T17:09:24.520Z INFO  payments.StripeClient - Captured charge ch_9415a9858073bc9b for 568.94 EUR
+2026-07-28T17:09:30.074Z INFO  payments.StripeClient - Captured charge ch_af215367e14ed176 for 541.79 EUR
+2026-07-28T17:09:32.024Z INFO  payments.StripeClient - Captured charge ch_51e979d236327700 for 42.97 EUR
+2026-07-28T17:09:34.359Z INFO  payments.StripeClient - Captured charge ch_4cc49f48278f396b for 414.05 EUR
+2026-07-28T17:09:36.686Z INFO  payments.StripeClient - Captured charge ch_b4b2671959e510de for 312.19 EUR
+2026-07-28T17:09:37.777Z INFO  payments.StripeClient - Captured charge ch_1a8abcd6c69c0a3d for 885.33 EUR
+2026-07-28T17:09:43.994Z INFO  payments.StripeClient - Captured charge ch_d3a1f13333279978 for 34.99 EUR
+2026-07-28T17:09:47.852Z INFO  payments.StripeClient - Captured charge ch_ae49ac57c963c5d5 for 870.71 EUR
+2026-07-28T17:09:50.432Z INFO  payments.StripeClient - Captured charge ch_9d19f9a3bbde3621 for 573.02 EUR
+2026-07-28T17:09:52.330Z INFO  payments.StripeClient - Captured charge ch_9a6a7d5fb6059db2 for 417.49 EUR
+2026-07-28T17:09:56.528Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_07ebece4ad84dd62 after 2283ms
+2026-07-28T17:09:58.639Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_50eb094e14527b59 after 662ms
+2026-07-28T17:10:00.869Z INFO  payments.StripeClient - Captured charge ch_e2b1cf9793c01887 for 216.95 EUR
+2026-07-28T17:10:05.218Z INFO  payments.StripeClient - Captured charge ch_c99fa099442a0ebf for 64.47 EUR
+2026-07-28T17:10:06.491Z ERROR payments.StripeClient - Gateway timeout for charge ch_ff720b0d7ec6d723 after 5089ms
+2026-07-28T17:10:09.877Z INFO  payments.StripeClient - Captured charge ch_ea06ec8a7eb232f9 for 230.71 EUR
+2026-07-28T17:10:15.962Z INFO  payments.StripeClient - Captured charge ch_c411128cf8342263 for 656.36 EUR
+2026-07-28T17:10:20.135Z INFO  payments.StripeClient - Captured charge ch_43cd3857496a1ad1 for 664.95 EUR
+2026-07-28T17:10:23.026Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_c426e06fee59201f after 1186ms
+2026-07-28T17:10:24.263Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_d292d794c3d2b4c2 after 310ms
+2026-07-28T17:10:27.178Z INFO  payments.StripeClient - Captured charge ch_33cfc77bac392087 for 624.69 EUR
+2026-07-28T17:10:31.962Z INFO  payments.StripeClient - Captured charge ch_9db7fb3588c0123a for 877.53 EUR
+2026-07-28T17:10:37.929Z INFO  payments.StripeClient - Captured charge ch_776a0945bbaba557 for 310.32 EUR
+2026-07-28T17:10:38.793Z INFO  payments.StripeClient - Captured charge ch_edd0d576582d7456 for 215.00 EUR
+2026-07-28T17:10:43.454Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_e6b29d3741f9dc34 after 1664ms
+2026-07-28T17:10:47.126Z INFO  payments.StripeClient - Captured charge ch_a56323173dee9833 for 663.81 EUR
+2026-07-28T17:10:48.669Z INFO  payments.StripeClient - Captured charge ch_6daf808e07bc2513 for 820.37 EUR
+2026-07-28T17:10:54.153Z INFO  payments.StripeClient - Captured charge ch_553090f5599fc1f7 for 120.46 EUR
+2026-07-28T17:10:56.945Z INFO  payments.StripeClient - Captured charge ch_f0193d31ee07e109 for 324.59 EUR
+2026-07-28T17:11:02.390Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_a2f2608c922e3506, ignoring
+2026-07-28T17:11:08.110Z INFO  payments.StripeClient - Captured charge ch_074a6bfa83dbcb78 for 413.34 EUR
+2026-07-28T17:11:13.268Z INFO  payments.StripeClient - Captured charge ch_07fd34c931b3adc1 for 447.32 EUR
+2026-07-28T17:11:18.340Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_a38480c1558671aa after 2035ms
+2026-07-28T17:11:21.883Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_f518641c1d9e7dab after 1694ms
+2026-07-28T17:11:23.019Z INFO  payments.StripeClient - Captured charge ch_2bb3b112d61eddb6 for 734.93 EUR
+2026-07-28T17:11:24.925Z INFO  payments.StripeClient - Captured charge ch_f7bfd6ca96b0856c for 657.93 EUR
+2026-07-28T17:11:30.447Z INFO  payments.StripeClient - Captured charge ch_76316b570754eadf for 317.21 EUR
+2026-07-28T17:11:31.648Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_1b717ff50e6e38c4, ignoring
+2026-07-28T17:11:32.783Z ERROR payments.StripeClient - Gateway timeout for charge ch_79f95b06e07e0c66 after 4113ms
+2026-07-28T17:11:33.094Z INFO  payments.StripeClient - Captured charge ch_85ab97a50b7d8013 for 412.76 EUR
+2026-07-28T17:11:39.263Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_f7879ad927b97b9a, ignoring
+2026-07-28T17:11:42.766Z INFO  payments.StripeClient - Captured charge ch_6124251d43323484 for 785.03 EUR
+2026-07-28T17:11:44.602Z INFO  payments.StripeClient - Captured charge ch_3cf1af5817956ffd for 234.97 EUR
+2026-07-28T17:11:49.169Z INFO  payments.StripeClient - Captured charge ch_e46b47f8b7c63f53 for 162.64 EUR
+2026-07-28T17:11:51.151Z INFO  payments.StripeClient - Captured charge ch_4a759ef0526fd5e2 for 539.92 EUR
+2026-07-28T17:11:53.170Z INFO  payments.StripeClient - Captured charge ch_5b652df2ba039506 for 419.44 EUR
+2026-07-28T17:11:59.904Z INFO  payments.StripeClient - Captured charge ch_9f93869776d94612 for 226.34 EUR
+2026-07-28T17:12:03.986Z INFO  payments.StripeClient - Captured charge ch_8a87823e73f4319f for 797.83 EUR
+2026-07-28T17:12:06.653Z INFO  payments.StripeClient - Captured charge ch_ce5837e1c33be55f for 316.91 EUR
+2026-07-28T17:12:10.165Z INFO  payments.StripeClient - Captured charge ch_5bbe194838b894be for 245.23 EUR
+2026-07-28T17:12:16.766Z INFO  payments.StripeClient - Captured charge ch_0a99b49d5ca77e90 for 604.27 EUR
+2026-07-28T17:12:21.931Z INFO  payments.StripeClient - Captured charge ch_e03c08662f3faace for 601.62 EUR
+2026-07-28T17:12:22.035Z INFO  payments.StripeClient - Captured charge ch_24bbcc3596679591 for 500.89 EUR
+2026-07-28T17:12:28.491Z INFO  payments.StripeClient - Captured charge ch_4db89d8e6cf65284 for 336.66 EUR
+2026-07-28T17:12:30.169Z INFO  payments.StripeClient - Captured charge ch_6ffe0164f3a759b7 for 773.51 EUR
+2026-07-28T17:12:31.608Z INFO  payments.StripeClient - Captured charge ch_80b5ae158d926b01 for 734.85 EUR
+2026-07-28T17:12:34.201Z INFO  payments.StripeClient - Captured charge ch_0aac97b2d42aae5a for 24.26 EUR
+2026-07-28T17:12:35.848Z ERROR payments.StripeClient - Gateway timeout for charge ch_6673d60f1ee47e04 after 4050ms
+2026-07-28T17:12:40.359Z INFO  payments.StripeClient - Captured charge ch_f035d032a85171da for 846.77 EUR
+2026-07-28T17:12:41.462Z INFO  payments.StripeClient - Captured charge ch_e6c5df01b543594e for 753.25 EUR
+2026-07-28T17:12:45.137Z INFO  payments.StripeClient - Captured charge ch_fb60c0751477ec9a for 200.64 EUR
+2026-07-28T17:12:51.152Z INFO  payments.StripeClient - Captured charge ch_1cc56fddb02b5eda for 80.06 EUR
+2026-07-28T17:12:55.669Z INFO  payments.StripeClient - Captured charge ch_941633a837dc3f93 for 427.10 EUR
+2026-07-28T17:13:00.608Z INFO  payments.StripeClient - Captured charge ch_c4d44839eb4977af for 528.28 EUR
+2026-07-28T17:13:04.230Z INFO  payments.StripeClient - Captured charge ch_e90bb8594def3250 for 297.87 EUR
+2026-07-28T17:13:07.965Z INFO  payments.StripeClient - Captured charge ch_eb17482ef067b018 for 642.48 EUR
+2026-07-28T17:13:09.561Z INFO  payments.StripeClient - Captured charge ch_a22e22e5c263e565 for 66.28 EUR
+2026-07-28T17:13:11.489Z INFO  payments.StripeClient - Captured charge ch_b2ee3bc1c1d948a4 for 296.24 EUR
+2026-07-28T17:13:12.786Z ERROR payments.StripeClient - Gateway timeout for charge ch_d0edc32a114e0f54 after 3295ms
+2026-07-28T17:13:14.399Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_9e368372ce91bb41, ignoring
+2026-07-28T17:13:20.063Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_ff26e6aa5bf47374 after 489ms
+2026-07-28T17:13:24.210Z INFO  payments.StripeClient - Captured charge ch_e7171b6a3a024210 for 29.67 EUR
+2026-07-28T17:13:30.713Z INFO  payments.StripeClient - Captured charge ch_09d8e4516a8e6a64 for 653.37 EUR
+2026-07-28T17:13:33.699Z INFO  payments.StripeClient - Captured charge ch_890afef3a87de5a3 for 597.99 EUR
+2026-07-28T17:13:35.316Z INFO  payments.StripeClient - Captured charge ch_6cac2dfcc92414eb for 700.16 EUR
+2026-07-28T17:13:39.121Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_abc292841e655c00 after 1295ms
+2026-07-28T17:13:42.210Z INFO  payments.StripeClient - Captured charge ch_6fb7e103bf43aa95 for 641.72 EUR
+2026-07-28T17:13:44.883Z INFO  payments.StripeClient - Captured charge ch_03f86341a8ba2f07 for 323.54 EUR
+2026-07-28T17:13:45.138Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_f53d84fe81b2dd0d, ignoring
+2026-07-28T17:13:48.829Z INFO  payments.StripeClient - Captured charge ch_f12b2ab1f708ce0e for 264.52 EUR
+2026-07-28T17:13:53.781Z INFO  payments.StripeClient - Captured charge ch_622711eedc1613fb for 517.36 EUR
+2026-07-28T17:13:54.153Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_973191b7c1594a47 after 2664ms
+2026-07-28T17:13:56.356Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_7f969c45cb43fd1a, ignoring
+2026-07-28T17:14:00.380Z INFO  payments.StripeClient - Captured charge ch_689d363bb8be2c49 for 65.89 EUR
+2026-07-28T17:14:05.180Z INFO  payments.StripeClient - Captured charge ch_9ddde40cc2becd06 for 303.54 EUR
+2026-07-28T17:14:08.623Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_a3a22998093d8efc after 1447ms
+2026-07-28T17:14:09.664Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_f96be5a3e2952997 after 2192ms
+2026-07-28T17:14:15.242Z INFO  payments.StripeClient - Captured charge ch_e3c2427c6a16a5fd for 489.31 EUR
+2026-07-28T17:14:17.002Z INFO  payments.StripeClient - Captured charge ch_efe9fd3330d7d2c1 for 493.78 EUR
+2026-07-28T17:14:20.117Z ERROR payments.StripeClient - Gateway timeout for charge ch_0933a59a31342c5d after 8366ms
+2026-07-28T17:14:25.524Z INFO  payments.StripeClient - Captured charge ch_e1117a998695947a for 794.93 EUR
+2026-07-28T17:14:27.210Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_0c557c97714d28ef after 637ms
+2026-07-28T17:14:33.480Z INFO  payments.StripeClient - Captured charge ch_491d0b2b64798c3f for 291.09 EUR
+2026-07-28T17:14:35.602Z INFO  payments.StripeClient - Captured charge ch_95e92a0f7f0d5b43 for 398.00 EUR
+2026-07-28T17:14:41.757Z INFO  payments.StripeClient - Captured charge ch_ac1b58f34d9594a5 for 293.18 EUR
+2026-07-28T17:14:47.390Z INFO  payments.StripeClient - Captured charge ch_0882127c236bd563 for 669.20 EUR
+2026-07-28T17:14:52.399Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_3817b20abc847474 after 1070ms
+2026-07-28T17:14:55.926Z INFO  payments.StripeClient - Captured charge ch_62d71e1adb84963d for 529.77 EUR
+2026-07-28T17:15:00.898Z INFO  payments.StripeClient - Captured charge ch_71c5fcde89c53e88 for 32.67 EUR
+2026-07-28T17:15:05.179Z INFO  payments.StripeClient - Captured charge ch_bd51f6fc3c0af5bb for 756.11 EUR
+2026-07-28T17:15:07.292Z INFO  payments.StripeClient - Captured charge ch_45470fcca73d57d1 for 581.40 EUR
+2026-07-28T17:15:11.778Z INFO  payments.StripeClient - Captured charge ch_585656f8029deb4d for 755.05 EUR
+2026-07-28T17:15:16.164Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_5d0fb8fdebf7b17f, ignoring
+2026-07-28T17:15:18.909Z INFO  payments.StripeClient - Captured charge ch_a9f76edd11326220 for 397.97 EUR
+2026-07-28T17:15:21.241Z INFO  payments.StripeClient - Captured charge ch_f7a32fc58e79d517 for 539.99 EUR
+2026-07-28T17:15:25.776Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_989c271a8ae88496 after 434ms
+2026-07-28T17:15:30.799Z ERROR payments.StripeClient - Gateway timeout for charge ch_5a29cea56d6db0f3 after 3990ms
+2026-07-28T17:15:35.295Z ERROR payments.StripeClient - Gateway timeout for charge ch_9d63bdd1121b33a6 after 7334ms
+2026-07-28T17:15:36.711Z INFO  payments.StripeClient - Captured charge ch_52458e330c5a9240 for 791.95 EUR
+2026-07-28T17:15:39.337Z INFO  payments.StripeClient - Captured charge ch_443e8d0e8d2bb2fc for 465.97 EUR
+2026-07-28T17:15:45.515Z INFO  payments.StripeClient - Captured charge ch_f6030545040f7770 for 271.29 EUR
+2026-07-28T17:15:47.412Z INFO  payments.StripeClient - Captured charge ch_da8cf77309c38487 for 439.11 EUR
+2026-07-28T17:15:51.065Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_8c5b05c7e1c7660a, ignoring
+2026-07-28T17:15:53.450Z INFO  payments.StripeClient - Captured charge ch_75254f64aa98ade8 for 181.04 EUR
+2026-07-28T17:15:59.511Z ERROR payments.StripeClient - Gateway timeout for charge ch_7e27c6e72ce672db after 5796ms
+2026-07-28T17:16:02.295Z INFO  payments.StripeClient - Captured charge ch_5af4d71dc144eb04 for 120.78 EUR
+2026-07-28T17:16:03.190Z INFO  payments.StripeClient - Captured charge ch_5f2f1bc99abadb31 for 806.30 EUR
+2026-07-28T17:16:09.798Z INFO  payments.StripeClient - Captured charge ch_6728bab530c50c6d for 618.47 EUR
+2026-07-28T17:16:11.753Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_ec87616c36391db4, ignoring
+2026-07-28T17:16:15.927Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_39ae4187f307df47 after 2008ms
+2026-07-28T17:16:18.990Z INFO  payments.StripeClient - Captured charge ch_316ea5e32236db9f for 508.68 EUR
+2026-07-28T17:16:22.712Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_e96fc33ba0257b84, ignoring
+2026-07-28T17:16:23.468Z INFO  payments.StripeClient - Captured charge ch_8e255a175468ff0d for 26.62 EUR
+2026-07-28T17:16:26.257Z INFO  payments.StripeClient - Captured charge ch_d04e4b078fcb1abb for 644.07 EUR
+2026-07-28T17:16:30.621Z INFO  payments.StripeClient - Captured charge ch_08318630c5eeefcc for 723.03 EUR
+2026-07-28T17:16:32.631Z INFO  payments.StripeClient - Captured charge ch_d4bbaf45a2b4f63d for 716.58 EUR
+2026-07-28T17:16:34.629Z INFO  payments.StripeClient - Captured charge ch_5ccd81e4ac8a82ff for 712.53 EUR
+2026-07-28T17:16:37.805Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_bb5cad2c7b761f82 after 1250ms
+2026-07-28T17:16:40.532Z INFO  payments.StripeClient - Captured charge ch_2d2936fb015f1ceb for 444.39 EUR
+2026-07-28T17:16:41.421Z INFO  payments.StripeClient - Captured charge ch_726d5946b14f4e42 for 58.73 EUR
+2026-07-28T17:16:44.929Z INFO  payments.StripeClient - Captured charge ch_54aaa59897647f2f for 553.29 EUR
+2026-07-28T17:16:48.454Z INFO  payments.StripeClient - Captured charge ch_8c92fafeb768a625 for 488.43 EUR
+2026-07-28T17:16:49.348Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_b7e50b32f25739bc after 1783ms
+2026-07-28T17:16:55.119Z INFO  payments.StripeClient - Captured charge ch_b12510a89ce99772 for 164.13 EUR
+2026-07-28T17:16:58.174Z WARN  payments.StripeClient - Retry 3 of 5 for charge ch_1cadd0f1bdde0a8e after 717ms
+2026-07-28T17:17:02.972Z INFO  payments.StripeClient - Captured charge ch_1edac54db862fb56 for 279.07 EUR
+2026-07-28T17:17:05.041Z INFO  payments.StripeClient - Captured charge ch_e24524379ce94b7b for 816.87 EUR
+2026-07-28T17:17:10.930Z INFO  payments.StripeClient - Captured charge ch_624e2ee107738c0f for 70.28 EUR
+2026-07-28T17:17:15.269Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_f9b423a0dfd7dd37 after 2301ms
+2026-07-28T17:17:21.063Z ERROR payments.StripeClient - Gateway timeout for charge ch_424936631590e23a after 4319ms
+2026-07-28T17:17:26.827Z ERROR payments.StripeClient - Gateway timeout for charge ch_6840a40d24ad1b3f after 7705ms
+2026-07-28T17:17:29.405Z INFO  payments.StripeClient - Captured charge ch_7a2a177280123b12 for 444.54 EUR
+2026-07-28T17:17:31.221Z INFO  payments.StripeClient - Captured charge ch_15e142a445f600e5 for 880.40 EUR
+2026-07-28T17:17:33.670Z INFO  payments.StripeClient - Captured charge ch_bcdb36d1de4d168c for 187.27 EUR
+2026-07-28T17:17:35.970Z INFO  payments.StripeClient - Captured charge ch_32e3144ca70cbb8f for 280.37 EUR
+2026-07-28T17:17:41.781Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_c8eb6ea8ae77f160, ignoring
+2026-07-28T17:17:47.226Z INFO  payments.StripeClient - Captured charge ch_76d81a0a5fa0d0a5 for 667.12 EUR
+2026-07-28T17:17:48.248Z INFO  payments.StripeClient - Captured charge ch_322f9638f0d99439 for 629.83 EUR
+2026-07-28T17:17:53.574Z INFO  payments.StripeClient - Captured charge ch_2385161376c9e5f5 for 519.01 EUR
+2026-07-28T17:17:56.494Z INFO  payments.StripeClient - Captured charge ch_f4cc4bbe02b6b348 for 629.74 EUR
+2026-07-28T17:17:57.390Z ERROR payments.StripeClient - Gateway timeout for charge ch_b6f6b6c5f697ba31 after 5695ms
+2026-07-28T17:17:58.964Z INFO  payments.StripeClient - Captured charge ch_709462e6f12f88a6 for 419.95 EUR
+2026-07-28T17:18:00.370Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_3fa0e65d168bb849 after 844ms
+2026-07-28T17:18:02.615Z ERROR payments.StripeClient - Gateway timeout for charge ch_cf284033237ec0ca after 6719ms
+2026-07-28T17:18:03.634Z INFO  payments.StripeClient - Captured charge ch_a399fc7cec8dc711 for 725.08 EUR
+2026-07-28T17:18:07.592Z INFO  payments.StripeClient - Captured charge ch_192f64acb94dcb57 for 610.14 EUR
+2026-07-28T17:18:09.424Z INFO  payments.StripeClient - Captured charge ch_99a577d4c6e3afb2 for 385.26 EUR
+2026-07-28T17:18:15.935Z INFO  payments.StripeClient - Captured charge ch_57ab5f51ff6bf9cb for 511.27 EUR
+2026-07-28T17:18:20.289Z INFO  payments.StripeClient - Captured charge ch_27c4686cdc12ec16 for 758.55 EUR
+2026-07-28T17:18:26.639Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_7de0e14031e745de after 2323ms
+2026-07-28T17:18:32.202Z WARN  payments.StripeClient - Retry 2 of 5 for charge ch_7382f9b7468d64ca after 1581ms
+2026-07-28T17:18:35.875Z INFO  payments.StripeClient - Captured charge ch_ad70a6eb1669892b for 483.74 EUR
+2026-07-28T17:18:36.594Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_912167bdbbfdaaec after 2815ms
+2026-07-28T17:18:38.168Z ERROR payments.StripeClient - Gateway timeout for charge ch_5ec2bea76812fd58 after 6206ms
+2026-07-28T17:18:39.997Z INFO  payments.StripeClient - Captured charge ch_fd3985145a9f04f0 for 444.39 EUR
+2026-07-28T17:18:40.485Z ERROR payments.StripeClient - Gateway timeout for charge ch_ebb3be42e0165738 after 4929ms
+2026-07-28T17:18:43.437Z INFO  payments.StripeClient - Captured charge ch_dc853505a9dcfdc9 for 664.41 EUR
+2026-07-28T17:18:48.450Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_cf1a34d83a64c7c7 after 1301ms
+2026-07-28T17:18:49.096Z INFO  payments.StripeClient - Captured charge ch_4e2ad5cbde84cb7f for 553.04 EUR
+2026-07-28T17:18:50.251Z WARN  payments.StripeClient - Retry 1 of 5 for charge ch_8d4e6b63e802288e after 2192ms
+2026-07-28T17:18:56.918Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_98820570af65d9c2, ignoring
+2026-07-28T17:18:58.082Z ERROR payments.StripeClient - Gateway timeout for charge ch_44107962a21fdf7b after 5451ms
+2026-07-28T17:19:01.141Z INFO  payments.StripeClient - Captured charge ch_827d91bda7aae589 for 357.32 EUR
+2026-07-28T17:19:03.741Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_3db80d365b2a8994 after 1889ms
+2026-07-28T17:19:06.422Z INFO  payments.StripeClient - Captured charge ch_d2921461826f5b8a for 661.11 EUR
+2026-07-28T17:19:09.797Z INFO  payments.StripeClient - Captured charge ch_946b156fd63d24e1 for 442.79 EUR
+2026-07-28T17:19:15.911Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_0e16d9d9f4fd27f1, ignoring
+2026-07-28T17:19:20.653Z INFO  payments.StripeClient - Captured charge ch_5d241936d4c51349 for 254.28 EUR
+2026-07-28T17:19:21.092Z INFO  payments.StripeClient - Captured charge ch_7e8450c2b3c4ccf5 for 515.32 EUR
+2026-07-28T17:19:23.704Z INFO  payments.StripeClient - Captured charge ch_5ac908d3d5d63d92 for 27.39 EUR
+2026-07-28T17:19:25.461Z INFO  payments.StripeClient - Captured charge ch_5ed47571895c925f for 714.20 EUR
+2026-07-28T17:19:26.270Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_2cb0038943757647, ignoring
+2026-07-28T17:19:29.746Z INFO  payments.StripeClient - Captured charge ch_08e23f6f7295610a for 641.12 EUR
+2026-07-28T17:19:33.834Z INFO  payments.StripeClient - Captured charge ch_bd0484228ee5342b for 401.22 EUR
+2026-07-28T17:19:35.952Z INFO  payments.StripeClient - Captured charge ch_dfacfa3470581ad3 for 125.98 EUR
+2026-07-28T17:19:38.640Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_0d8992a3fb507f38 after 1548ms
+2026-07-28T17:19:44.623Z INFO  payments.StripeClient - Captured charge ch_3000848798005107 for 317.41 EUR
+2026-07-28T17:19:50.454Z INFO  payments.StripeClient - Captured charge ch_176958648af2a3a5 for 525.81 EUR
+2026-07-28T17:19:56.486Z INFO  payments.StripeClient - Captured charge ch_9e39be2b1aee3cf3 for 847.87 EUR
+2026-07-28T17:19:58.784Z INFO  payments.StripeClient - Captured charge ch_e3e6d7a9ca4e2f7d for 697.40 EUR
+2026-07-28T17:20:01.259Z INFO  payments.StripeClient - Captured charge ch_22278e5ac0e8e5f7 for 453.23 EUR
+2026-07-28T17:20:02.876Z INFO  payments.StripeClient - Captured charge ch_80cd3eeed502f1d3 for 241.65 EUR
+2026-07-28T17:20:07.544Z INFO  payments.StripeClient - Captured charge ch_45766f4a1f22cf97 for 143.62 EUR
+2026-07-28T17:20:10.109Z INFO  payments.StripeClient - Captured charge ch_e6a243c5f55ccb80 for 741.85 EUR
+2026-07-28T17:20:12.005Z ERROR payments.LedgerWriter - Duplicate settlement detected for charge ch_16826caae43cfa99, ignoring
+2026-07-28T17:20:17.381Z INFO  payments.StripeClient - Captured charge ch_3a637100ef3fdf41 for 7.12 EUR
+2026-07-28T17:20:20.618Z INFO  payments.StripeClient - Captured charge ch_042f2c2148dafd02 for 259.81 EUR
+2026-07-28T17:20:23.091Z INFO  payments.StripeClient - Captured charge ch_c4b535bca49e56cf for 551.86 EUR
+2026-07-28T17:20:28.493Z ERROR payments.StripeClient - Gateway timeout for charge ch_bd256496c3aadda8 after 4459ms
+2026-07-28T17:20:30.279Z WARN  payments.StripeClient - Retry 4 of 5 for charge ch_ccf45a54804da1d0 after 1962ms
+2026-07-28T17:20:35.920Z INFO  payments.StripeClient - Captured charge ch_4deab3bc9eb725cd for 144.60 EUR

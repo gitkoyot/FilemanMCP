@@ -1,0 +1,500 @@
+Jul 28 10:44:29 batch-01 worker[4067]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 10:44:56 batch-01 worker[4039]: INFO processed batch 1217 in 2210ms
+Jul 28 10:45:12 batch-01 worker[4016]: INFO processed batch 1232 in 855ms
+Jul 28 10:45:18 batch-01 worker[4081]: INFO processed batch 1209 in 2277ms
+Jul 28 10:45:47 batch-01 worker[4090]: INFO processed batch 1102 in 2184ms
+Jul 28 10:46:05 batch-01 worker[4084]: INFO processed batch 1299 in 2528ms
+Jul 28 10:46:19 batch-01 worker[4086]: WARN queue depth 38965 exceeds threshold 10000
+Jul 28 10:46:42 batch-01 worker[4019]: INFO processed batch 1074 in 1990ms
+Jul 28 10:46:53 batch-01 worker[4034]: INFO processed batch 1216 in 1425ms
+Jul 28 10:46:59 batch-01 worker[4003]: WARN queue depth 21078 exceeds threshold 10000
+Jul 28 10:47:23 batch-01 worker[4049]: INFO processed batch 1028 in 651ms
+Jul 28 10:47:53 batch-01 worker[4005]: WARN queue depth 11100 exceeds threshold 10000
+Jul 28 10:48:11 batch-01 worker[4065]: INFO processed batch 1078 in 755ms
+Jul 28 10:48:26 batch-01 worker[4006]: INFO processed batch 1322 in 739ms
+Jul 28 10:48:34 batch-01 worker[4097]: WARN queue depth 28678 exceeds threshold 10000
+Jul 28 10:49:02 batch-01 worker[4012]: INFO processed batch 1054 in 1746ms
+Jul 28 10:49:32 batch-01 worker[4092]: INFO processed batch 1130 in 1727ms
+Jul 28 10:49:41 batch-01 worker[4058]: INFO processed batch 1261 in 500ms
+Jul 28 10:50:04 batch-01 worker[4008]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 10:50:13 batch-01 worker[4050]: INFO processed batch 1031 in 1490ms
+Jul 28 10:50:36 batch-01 worker[4073]: WARN queue depth 35207 exceeds threshold 10000
+Jul 28 10:50:47 batch-01 worker[4012]: INFO processed batch 1211 in 1876ms
+Jul 28 10:51:16 batch-01 worker[4079]: INFO processed batch 1262 in 1266ms
+Jul 28 10:51:29 batch-01 worker[4049]: INFO processed batch 1134 in 466ms
+Jul 28 10:51:42 batch-01 worker[4093]: INFO processed batch 985 in 1067ms
+Jul 28 10:52:00 batch-01 worker[4025]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 10:52:06 batch-01 worker[4013]: INFO processed batch 1095 in 2331ms
+Jul 28 10:52:11 batch-01 worker[4100]: INFO processed batch 1124 in 1604ms
+Jul 28 10:52:34 batch-01 worker[4037]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 10:53:03 batch-01 worker[4068]: INFO processed batch 1275 in 780ms
+Jul 28 10:53:16 batch-01 worker[4037]: ERROR failed to acquire lock for batch 1113 after 6917ms
+Jul 28 10:53:27 batch-01 worker[4054]: WARN queue depth 22596 exceeds threshold 10000
+Jul 28 10:53:52 batch-01 worker[4058]: INFO processed batch 1169 in 276ms
+Jul 28 10:54:09 batch-01 worker[4024]: INFO processed batch 902 in 1558ms
+Jul 28 10:54:32 batch-01 worker[4001]: INFO processed batch 1021 in 1336ms
+Jul 28 10:54:48 batch-01 worker[4036]: INFO processed batch 1324 in 2344ms
+Jul 28 10:55:18 batch-01 worker[4042]: INFO processed batch 1094 in 1082ms
+Jul 28 10:55:42 batch-01 worker[4025]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 10:56:03 batch-01 worker[4030]: INFO processed batch 1091 in 1606ms
+Jul 28 10:56:08 batch-01 worker[4023]: ERROR failed to acquire lock for batch 906 after 23669ms
+Jul 28 10:56:28 batch-01 worker[4012]: INFO processed batch 1029 in 1515ms
+Jul 28 10:56:50 batch-01 worker[4090]: INFO processed batch 1027 in 2028ms
+Jul 28 10:57:01 batch-01 worker[4025]: WARN queue depth 32877 exceeds threshold 10000
+Jul 28 10:57:21 batch-01 worker[4020]: INFO processed batch 1002 in 2300ms
+Jul 28 10:57:34 batch-01 worker[4044]: INFO processed batch 1108 in 304ms
+Jul 28 10:57:42 batch-01 worker[4016]: INFO processed batch 1168 in 704ms
+Jul 28 10:58:00 batch-01 worker[4007]: WARN queue depth 20390 exceeds threshold 10000
+Jul 28 10:58:08 batch-01 worker[4085]: INFO processed batch 1042 in 1074ms
+Jul 28 10:58:19 batch-01 worker[4039]: WARN queue depth 15121 exceeds threshold 10000
+Jul 28 10:58:40 batch-01 worker[4060]: INFO processed batch 1275 in 1656ms
+Jul 28 10:58:48 batch-01 worker[4035]: INFO processed batch 1147 in 503ms
+Jul 28 10:58:58 batch-01 worker[4011]: INFO processed batch 965 in 1803ms
+Jul 28 10:59:07 batch-01 worker[4087]: INFO processed batch 1089 in 1517ms
+Jul 28 10:59:31 batch-01 worker[4014]: INFO processed batch 1265 in 295ms
+Jul 28 10:59:59 batch-01 worker[4059]: WARN queue depth 25645 exceeds threshold 10000
+Jul 28 11:00:22 batch-01 worker[4031]: WARN queue depth 30611 exceeds threshold 10000
+Jul 28 11:00:34 batch-01 worker[4046]: INFO processed batch 1368 in 1059ms
+Jul 28 11:00:42 batch-01 worker[4025]: WARN queue depth 33518 exceeds threshold 10000
+Jul 28 11:00:49 batch-01 worker[4019]: WARN queue depth 18102 exceeds threshold 10000
+Jul 28 11:01:08 batch-01 worker[4014]: INFO processed batch 1373 in 1842ms
+Jul 28 11:01:16 batch-01 worker[4045]: INFO processed batch 1361 in 2466ms
+Jul 28 11:01:30 batch-01 worker[4005]: WARN queue depth 23378 exceeds threshold 10000
+Jul 28 11:01:36 batch-01 worker[4011]: WARN queue depth 32010 exceeds threshold 10000
+Jul 28 11:01:44 batch-01 worker[4008]: INFO processed batch 1142 in 1891ms
+Jul 28 11:02:09 batch-01 worker[4055]: WARN queue depth 33617 exceeds threshold 10000
+Jul 28 11:02:21 batch-01 worker[4076]: INFO processed batch 916 in 674ms
+Jul 28 11:02:37 batch-01 worker[4009]: ERROR failed to acquire lock for batch 1200 after 22543ms
+Jul 28 11:03:04 batch-01 worker[4076]: INFO processed batch 1139 in 707ms
+Jul 28 11:03:22 batch-01 worker[4047]: INFO processed batch 1232 in 1218ms
+Jul 28 11:03:39 batch-01 worker[4091]: INFO processed batch 1231 in 123ms
+Jul 28 11:04:00 batch-01 worker[4075]: WARN queue depth 39937 exceeds threshold 10000
+Jul 28 11:04:30 batch-01 worker[4046]: WARN queue depth 31902 exceeds threshold 10000
+Jul 28 11:04:52 batch-01 worker[4095]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:05:15 batch-01 worker[4016]: ERROR failed to acquire lock for batch 1377 after 9597ms
+Jul 28 11:05:45 batch-01 worker[4040]: INFO processed batch 1109 in 357ms
+Jul 28 11:06:13 batch-01 worker[4030]: INFO processed batch 1338 in 1856ms
+Jul 28 11:06:19 batch-01 worker[4032]: INFO processed batch 1140 in 1580ms
+Jul 28 11:06:34 batch-01 worker[4040]: WARN queue depth 31931 exceeds threshold 10000
+Jul 28 11:06:48 batch-01 worker[4072]: INFO processed batch 967 in 1896ms
+Jul 28 11:07:10 batch-01 worker[4040]: ERROR failed to acquire lock for batch 1183 after 10563ms
+Jul 28 11:07:25 batch-01 worker[4002]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:07:40 batch-01 worker[4071]: INFO processed batch 1379 in 199ms
+Jul 28 11:07:59 batch-01 worker[4089]: INFO processed batch 1183 in 792ms
+Jul 28 11:08:06 batch-01 worker[4026]: INFO processed batch 1059 in 2300ms
+Jul 28 11:08:17 batch-01 worker[4055]: WARN queue depth 32296 exceeds threshold 10000
+Jul 28 11:08:34 batch-01 worker[4070]: WARN queue depth 21947 exceeds threshold 10000
+Jul 28 11:08:58 batch-01 worker[4099]: INFO processed batch 1233 in 2012ms
+Jul 28 11:09:05 batch-01 worker[4000]: ERROR failed to acquire lock for batch 990 after 5531ms
+Jul 28 11:09:23 batch-01 worker[4091]: WARN queue depth 38467 exceeds threshold 10000
+Jul 28 11:09:34 batch-01 worker[4043]: INFO processed batch 1092 in 1725ms
+Jul 28 11:09:39 batch-01 worker[4016]: INFO processed batch 1245 in 1226ms
+Jul 28 11:10:02 batch-01 worker[4093]: INFO processed batch 908 in 550ms
+Jul 28 11:10:18 batch-01 worker[4090]: INFO processed batch 1181 in 2563ms
+Jul 28 11:10:36 batch-01 worker[4030]: INFO processed batch 1302 in 2221ms
+Jul 28 11:10:56 batch-01 worker[4083]: WARN queue depth 16923 exceeds threshold 10000
+Jul 28 11:11:09 batch-01 worker[4010]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:11:38 batch-01 worker[4079]: WARN queue depth 31675 exceeds threshold 10000
+Jul 28 11:12:02 batch-01 worker[4064]: INFO processed batch 930 in 1331ms
+Jul 28 11:12:21 batch-01 worker[4100]: WARN queue depth 17348 exceeds threshold 10000
+Jul 28 11:12:47 batch-01 worker[4064]: INFO processed batch 949 in 1648ms
+Jul 28 11:13:16 batch-01 worker[4069]: INFO processed batch 1334 in 2407ms
+Jul 28 11:13:25 batch-01 worker[4017]: INFO processed batch 1311 in 480ms
+Jul 28 11:13:31 batch-01 worker[4046]: WARN queue depth 18049 exceeds threshold 10000
+Jul 28 11:13:36 batch-01 worker[4085]: WARN queue depth 35955 exceeds threshold 10000
+Jul 28 11:13:53 batch-01 worker[4000]: WARN queue depth 21957 exceeds threshold 10000
+Jul 28 11:14:03 batch-01 worker[4060]: INFO processed batch 1333 in 2397ms
+Jul 28 11:14:32 batch-01 worker[4001]: INFO processed batch 912 in 1074ms
+Jul 28 11:14:55 batch-01 worker[4053]: WARN queue depth 30834 exceeds threshold 10000
+Jul 28 11:15:02 batch-01 worker[4098]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:15:29 batch-01 worker[4041]: INFO processed batch 1069 in 1007ms
+Jul 28 11:15:47 batch-01 worker[4057]: ERROR failed to acquire lock for batch 1308 after 10863ms
+Jul 28 11:16:17 batch-01 worker[4004]: INFO processed batch 1340 in 1652ms
+Jul 28 11:16:36 batch-01 worker[4027]: ERROR failed to acquire lock for batch 1099 after 24316ms
+Jul 28 11:17:03 batch-01 worker[4094]: ERROR failed to acquire lock for batch 1094 after 23826ms
+Jul 28 11:17:27 batch-01 worker[4045]: INFO processed batch 1360 in 831ms
+Jul 28 11:17:42 batch-01 worker[4097]: INFO processed batch 1113 in 2163ms
+Jul 28 11:17:59 batch-01 worker[4013]: INFO processed batch 1211 in 1721ms
+Jul 28 11:18:15 batch-01 worker[4072]: INFO processed batch 933 in 633ms
+Jul 28 11:18:29 batch-01 worker[4003]: INFO processed batch 1183 in 2219ms
+Jul 28 11:18:40 batch-01 worker[4084]: INFO processed batch 1276 in 443ms
+Jul 28 11:18:48 batch-01 worker[4017]: WARN queue depth 34378 exceeds threshold 10000
+Jul 28 11:18:59 batch-01 worker[4035]: WARN queue depth 35640 exceeds threshold 10000
+Jul 28 11:19:25 batch-01 worker[4076]: INFO processed batch 1257 in 1969ms
+Jul 28 11:19:50 batch-01 worker[4045]: ERROR failed to acquire lock for batch 1212 after 10729ms
+Jul 28 11:20:12 batch-01 worker[4091]: WARN queue depth 24183 exceeds threshold 10000
+Jul 28 11:20:40 batch-01 worker[4083]: INFO processed batch 1272 in 750ms
+Jul 28 11:20:49 batch-01 worker[4042]: INFO processed batch 905 in 1479ms
+Jul 28 11:21:06 batch-01 worker[4043]: INFO processed batch 1294 in 2423ms
+Jul 28 11:21:20 batch-01 worker[4050]: WARN queue depth 32847 exceeds threshold 10000
+Jul 28 11:21:27 batch-01 worker[4092]: WARN queue depth 13267 exceeds threshold 10000
+Jul 28 11:21:39 batch-01 worker[4015]: INFO processed batch 1397 in 1960ms
+Jul 28 11:22:09 batch-01 worker[4076]: ERROR failed to acquire lock for batch 1310 after 6257ms
+Jul 28 11:22:24 batch-01 worker[4020]: INFO processed batch 1120 in 2134ms
+Jul 28 11:22:43 batch-01 worker[4016]: WARN queue depth 27021 exceeds threshold 10000
+Jul 28 11:23:04 batch-01 worker[4092]: ERROR failed to acquire lock for batch 991 after 6645ms
+Jul 28 11:23:28 batch-01 worker[4096]: INFO processed batch 1053 in 455ms
+Jul 28 11:23:36 batch-01 worker[4083]: INFO processed batch 1300 in 1011ms
+Jul 28 11:23:54 batch-01 worker[4037]: ERROR failed to acquire lock for batch 1268 after 17748ms
+Jul 28 11:24:11 batch-01 worker[4078]: WARN queue depth 25180 exceeds threshold 10000
+Jul 28 11:24:36 batch-01 worker[4034]: INFO processed batch 1135 in 361ms
+Jul 28 11:24:54 batch-01 worker[4078]: INFO processed batch 1389 in 2208ms
+Jul 28 11:25:05 batch-01 worker[4053]: WARN queue depth 38128 exceeds threshold 10000
+Jul 28 11:25:26 batch-01 worker[4043]: ERROR failed to acquire lock for batch 1219 after 9836ms
+Jul 28 11:25:34 batch-01 worker[4093]: INFO processed batch 1148 in 1712ms
+Jul 28 11:25:56 batch-01 worker[4021]: WARN queue depth 36143 exceeds threshold 10000
+Jul 28 11:26:24 batch-01 worker[4054]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:26:35 batch-01 worker[4088]: INFO processed batch 1133 in 1795ms
+Jul 28 11:26:59 batch-01 worker[4015]: INFO processed batch 1305 in 1183ms
+Jul 28 11:27:11 batch-01 worker[4078]: INFO processed batch 1014 in 575ms
+Jul 28 11:27:34 batch-01 worker[4088]: INFO processed batch 1057 in 1717ms
+Jul 28 11:27:45 batch-01 worker[4027]: INFO processed batch 1074 in 1847ms
+Jul 28 11:28:04 batch-01 worker[4081]: INFO processed batch 1013 in 830ms
+Jul 28 11:28:11 batch-01 worker[4016]: INFO processed batch 1348 in 770ms
+Jul 28 11:28:25 batch-01 worker[4056]: INFO processed batch 923 in 1190ms
+Jul 28 11:28:53 batch-01 worker[4029]: WARN queue depth 17728 exceeds threshold 10000
+Jul 28 11:29:23 batch-01 worker[4024]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:29:34 batch-01 worker[4054]: ERROR failed to acquire lock for batch 1006 after 18302ms
+Jul 28 11:30:03 batch-01 worker[4046]: INFO processed batch 1027 in 2033ms
+Jul 28 11:30:27 batch-01 worker[4080]: INFO processed batch 1163 in 378ms
+Jul 28 11:30:55 batch-01 worker[4030]: INFO processed batch 949 in 2381ms
+Jul 28 11:31:14 batch-01 worker[4080]: INFO processed batch 1333 in 643ms
+Jul 28 11:31:23 batch-01 worker[4003]: INFO processed batch 1039 in 1925ms
+Jul 28 11:31:33 batch-01 worker[4024]: INFO processed batch 1334 in 1667ms
+Jul 28 11:31:44 batch-01 worker[4053]: INFO processed batch 916 in 907ms
+Jul 28 11:32:01 batch-01 worker[4058]: ERROR failed to acquire lock for batch 1313 after 6878ms
+Jul 28 11:32:09 batch-01 worker[4030]: ERROR failed to acquire lock for batch 963 after 28075ms
+Jul 28 11:32:17 batch-01 worker[4069]: ERROR failed to acquire lock for batch 1300 after 18879ms
+Jul 28 11:32:29 batch-01 worker[4097]: INFO processed batch 1156 in 2567ms
+Jul 28 11:32:56 batch-01 worker[4098]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:33:23 batch-01 worker[4028]: ERROR failed to acquire lock for batch 1291 after 14768ms
+Jul 28 11:33:48 batch-01 worker[4008]: WARN queue depth 35575 exceeds threshold 10000
+Jul 28 11:34:15 batch-01 worker[4066]: WARN queue depth 14841 exceeds threshold 10000
+Jul 28 11:34:31 batch-01 worker[4072]: INFO processed batch 1122 in 322ms
+Jul 28 11:34:55 batch-01 worker[4063]: INFO processed batch 979 in 1891ms
+Jul 28 11:35:12 batch-01 worker[4062]: INFO processed batch 991 in 2579ms
+Jul 28 11:35:42 batch-01 worker[4058]: INFO processed batch 1331 in 1405ms
+Jul 28 11:36:01 batch-01 worker[4015]: INFO processed batch 1052 in 422ms
+Jul 28 11:36:25 batch-01 worker[4024]: INFO processed batch 926 in 2003ms
+Jul 28 11:36:51 batch-01 worker[4017]: INFO processed batch 1180 in 2139ms
+Jul 28 11:37:16 batch-01 worker[4068]: INFO processed batch 964 in 539ms
+Jul 28 11:37:43 batch-01 worker[4008]: INFO processed batch 1198 in 2402ms
+Jul 28 11:38:13 batch-01 worker[4033]: INFO processed batch 913 in 1719ms
+Jul 28 11:38:29 batch-01 worker[4033]: INFO processed batch 987 in 983ms
+Jul 28 11:38:38 batch-01 worker[4075]: WARN queue depth 20309 exceeds threshold 10000
+Jul 28 11:38:56 batch-01 worker[4019]: INFO processed batch 1323 in 1557ms
+Jul 28 11:39:10 batch-01 worker[4084]: INFO processed batch 966 in 1721ms
+Jul 28 11:39:22 batch-01 worker[4027]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:39:32 batch-01 worker[4095]: ERROR failed to acquire lock for batch 918 after 9765ms
+Jul 28 11:39:50 batch-01 worker[4053]: WARN queue depth 32352 exceeds threshold 10000
+Jul 28 11:40:07 batch-01 worker[4049]: INFO processed batch 1074 in 2171ms
+Jul 28 11:40:21 batch-01 worker[4044]: WARN queue depth 22749 exceeds threshold 10000
+Jul 28 11:40:47 batch-01 worker[4078]: INFO processed batch 1320 in 805ms
+Jul 28 11:41:02 batch-01 worker[4076]: INFO processed batch 1156 in 1698ms
+Jul 28 11:41:27 batch-01 worker[4095]: INFO processed batch 921 in 788ms
+Jul 28 11:41:54 batch-01 worker[4053]: INFO processed batch 1316 in 2404ms
+Jul 28 11:42:13 batch-01 worker[4092]: INFO processed batch 1056 in 2299ms
+Jul 28 11:42:36 batch-01 worker[4096]: INFO processed batch 1358 in 2163ms
+Jul 28 11:42:42 batch-01 worker[4017]: WARN queue depth 39535 exceeds threshold 10000
+Jul 28 11:43:04 batch-01 worker[4036]: WARN queue depth 29576 exceeds threshold 10000
+Jul 28 11:43:31 batch-01 worker[4086]: INFO processed batch 1135 in 237ms
+Jul 28 11:43:57 batch-01 worker[4088]: WARN queue depth 26549 exceeds threshold 10000
+Jul 28 11:44:26 batch-01 worker[4081]: INFO processed batch 1247 in 2012ms
+Jul 28 11:44:56 batch-01 worker[4079]: INFO processed batch 1348 in 2525ms
+Jul 28 11:45:24 batch-01 worker[4085]: WARN queue depth 11039 exceeds threshold 10000
+Jul 28 11:45:50 batch-01 worker[4031]: ERROR failed to acquire lock for batch 1319 after 27582ms
+Jul 28 11:46:10 batch-01 worker[4013]: INFO processed batch 1191 in 1206ms
+Jul 28 11:46:24 batch-01 worker[4041]: INFO processed batch 996 in 1359ms
+Jul 28 11:46:37 batch-01 worker[4093]: INFO processed batch 1046 in 2144ms
+Jul 28 11:46:42 batch-01 worker[4000]: INFO processed batch 978 in 816ms
+Jul 28 11:47:05 batch-01 worker[4065]: INFO processed batch 1300 in 1697ms
+Jul 28 11:47:14 batch-01 worker[4038]: ERROR failed to acquire lock for batch 1126 after 8613ms
+Jul 28 11:47:29 batch-01 worker[4094]: INFO processed batch 1298 in 1957ms
+Jul 28 11:47:37 batch-01 worker[4022]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:48:00 batch-01 worker[4051]: ERROR failed to acquire lock for batch 1369 after 12573ms
+Jul 28 11:48:14 batch-01 worker[4055]: INFO processed batch 1059 in 816ms
+Jul 28 11:48:26 batch-01 worker[4079]: INFO processed batch 1018 in 165ms
+Jul 28 11:48:34 batch-01 worker[4027]: INFO processed batch 1181 in 2508ms
+Jul 28 11:48:41 batch-01 worker[4076]: WARN queue depth 13219 exceeds threshold 10000
+Jul 28 11:48:54 batch-01 worker[4061]: INFO processed batch 945 in 932ms
+Jul 28 11:49:11 batch-01 worker[4085]: INFO processed batch 1157 in 1746ms
+Jul 28 11:49:31 batch-01 worker[4012]: WARN queue depth 31619 exceeds threshold 10000
+Jul 28 11:49:57 batch-01 worker[4010]: INFO processed batch 1303 in 1551ms
+Jul 28 11:50:27 batch-01 worker[4026]: INFO processed batch 1119 in 862ms
+Jul 28 11:50:40 batch-01 worker[4026]: INFO processed batch 1316 in 732ms
+Jul 28 11:50:47 batch-01 worker[4009]: INFO processed batch 1381 in 139ms
+Jul 28 11:51:14 batch-01 worker[4016]: INFO processed batch 1300 in 2506ms
+Jul 28 11:51:31 batch-01 worker[4004]: INFO processed batch 1197 in 2096ms
+Jul 28 11:51:44 batch-01 worker[4022]: ERROR failed to acquire lock for batch 1218 after 14143ms
+Jul 28 11:51:57 batch-01 worker[4006]: INFO processed batch 933 in 199ms
+Jul 28 11:52:24 batch-01 worker[4059]: WARN queue depth 36024 exceeds threshold 10000
+Jul 28 11:52:43 batch-01 worker[4053]: INFO processed batch 1373 in 1664ms
+Jul 28 11:53:05 batch-01 worker[4049]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:53:20 batch-01 worker[4045]: INFO processed batch 1197 in 500ms
+Jul 28 11:53:29 batch-01 worker[4082]: INFO processed batch 1061 in 657ms
+Jul 28 11:53:35 batch-01 worker[4065]: WARN queue depth 14559 exceeds threshold 10000
+Jul 28 11:53:58 batch-01 worker[4053]: WARN queue depth 26523 exceeds threshold 10000
+Jul 28 11:54:16 batch-01 worker[4050]: INFO processed batch 1276 in 1667ms
+Jul 28 11:54:33 batch-01 worker[4061]: ERROR failed to acquire lock for batch 1231 after 16670ms
+Jul 28 11:54:46 batch-01 worker[4066]: ERROR failed to acquire lock for batch 994 after 29786ms
+Jul 28 11:55:10 batch-01 worker[4097]: INFO processed batch 1165 in 876ms
+Jul 28 11:55:30 batch-01 worker[4087]: INFO processed batch 1338 in 1221ms
+Jul 28 11:55:41 batch-01 worker[4039]: WARN queue depth 27164 exceeds threshold 10000
+Jul 28 11:55:49 batch-01 worker[4061]: WARN queue depth 16271 exceeds threshold 10000
+Jul 28 11:56:13 batch-01 worker[4046]: INFO processed batch 1031 in 2425ms
+Jul 28 11:56:43 batch-01 worker[4005]: INFO processed batch 1280 in 1331ms
+Jul 28 11:57:00 batch-01 worker[4000]: INFO processed batch 1094 in 744ms
+Jul 28 11:57:12 batch-01 worker[4095]: INFO processed batch 1271 in 1772ms
+Jul 28 11:57:41 batch-01 worker[4091]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 11:57:46 batch-01 worker[4046]: INFO processed batch 1398 in 2116ms
+Jul 28 11:58:12 batch-01 worker[4006]: INFO processed batch 1252 in 1683ms
+Jul 28 11:58:41 batch-01 worker[4081]: INFO processed batch 1063 in 1912ms
+Jul 28 11:58:51 batch-01 worker[4012]: ERROR failed to acquire lock for batch 1197 after 6335ms
+Jul 28 11:59:13 batch-01 worker[4000]: ERROR failed to acquire lock for batch 1335 after 6009ms
+Jul 28 11:59:18 batch-01 worker[4007]: WARN queue depth 16046 exceeds threshold 10000
+Jul 28 11:59:27 batch-01 worker[4077]: INFO processed batch 961 in 2426ms
+Jul 28 11:59:43 batch-01 worker[4078]: INFO processed batch 1314 in 863ms
+Jul 28 11:59:49 batch-01 worker[4079]: WARN queue depth 39712 exceeds threshold 10000
+Jul 28 12:00:19 batch-01 worker[4021]: WARN queue depth 12473 exceeds threshold 10000
+Jul 28 12:00:47 batch-01 worker[4092]: ERROR failed to acquire lock for batch 1388 after 26521ms
+Jul 28 12:01:10 batch-01 worker[4039]: INFO processed batch 1134 in 2431ms
+Jul 28 12:01:20 batch-01 worker[4079]: INFO processed batch 1059 in 1290ms
+Jul 28 12:01:32 batch-01 worker[4059]: ERROR failed to acquire lock for batch 1363 after 16656ms
+Jul 28 12:01:50 batch-01 worker[4053]: INFO processed batch 1044 in 453ms
+Jul 28 12:02:01 batch-01 worker[4094]: ERROR failed to acquire lock for batch 924 after 18635ms
+Jul 28 12:02:07 batch-01 worker[4054]: ERROR failed to acquire lock for batch 975 after 27505ms
+Jul 28 12:02:36 batch-01 worker[4066]: INFO processed batch 1208 in 2264ms
+Jul 28 12:02:57 batch-01 worker[4090]: INFO processed batch 1321 in 450ms
+Jul 28 12:03:03 batch-01 worker[4011]: INFO processed batch 1274 in 2532ms
+Jul 28 12:03:32 batch-01 worker[4056]: INFO processed batch 1007 in 400ms
+Jul 28 12:03:38 batch-01 worker[4015]: WARN queue depth 17551 exceeds threshold 10000
+Jul 28 12:03:52 batch-01 worker[4073]: WARN queue depth 24643 exceeds threshold 10000
+Jul 28 12:04:10 batch-01 worker[4042]: INFO processed batch 1308 in 992ms
+Jul 28 12:04:17 batch-01 worker[4036]: INFO processed batch 1368 in 175ms
+Jul 28 12:04:31 batch-01 worker[4048]: INFO processed batch 1340 in 154ms
+Jul 28 12:04:45 batch-01 worker[4098]: INFO processed batch 1116 in 513ms
+Jul 28 12:04:55 batch-01 worker[4051]: INFO processed batch 1190 in 2486ms
+Jul 28 12:05:07 batch-01 worker[4008]: INFO processed batch 1183 in 201ms
+Jul 28 12:05:20 batch-01 worker[4020]: INFO processed batch 1326 in 1667ms
+Jul 28 12:05:48 batch-01 worker[4053]: INFO processed batch 1362 in 1420ms
+Jul 28 12:05:58 batch-01 worker[4031]: INFO processed batch 1201 in 2011ms
+Jul 28 12:06:27 batch-01 worker[4092]: INFO processed batch 1162 in 545ms
+Jul 28 12:06:38 batch-01 worker[4064]: INFO processed batch 973 in 2038ms
+Jul 28 12:06:58 batch-01 worker[4018]: ERROR failed to acquire lock for batch 1395 after 11549ms
+Jul 28 12:07:10 batch-01 worker[4033]: INFO processed batch 928 in 668ms
+Jul 28 12:07:39 batch-01 worker[4086]: INFO processed batch 1084 in 609ms
+Jul 28 12:08:05 batch-01 worker[4074]: ERROR failed to acquire lock for batch 984 after 25449ms
+Jul 28 12:08:34 batch-01 worker[4091]: ERROR failed to acquire lock for batch 1200 after 19745ms
+Jul 28 12:08:57 batch-01 worker[4014]: INFO processed batch 1331 in 550ms
+Jul 28 12:09:20 batch-01 worker[4040]: INFO processed batch 1179 in 1267ms
+Jul 28 12:09:37 batch-01 worker[4017]: WARN queue depth 36387 exceeds threshold 10000
+Jul 28 12:09:57 batch-01 worker[4007]: ERROR failed to acquire lock for batch 919 after 14903ms
+Jul 28 12:10:13 batch-01 worker[4021]: INFO processed batch 1227 in 1881ms
+Jul 28 12:10:39 batch-01 worker[4050]: INFO processed batch 1063 in 2007ms
+Jul 28 12:11:01 batch-01 worker[4039]: INFO processed batch 1302 in 1523ms
+Jul 28 12:11:28 batch-01 worker[4002]: INFO processed batch 980 in 2568ms
+Jul 28 12:11:55 batch-01 worker[4062]: WARN queue depth 27221 exceeds threshold 10000
+Jul 28 12:12:00 batch-01 worker[4053]: WARN queue depth 16275 exceeds threshold 10000
+Jul 28 12:12:23 batch-01 worker[4050]: WARN queue depth 25250 exceeds threshold 10000
+Jul 28 12:12:30 batch-01 worker[4017]: INFO processed batch 1136 in 1132ms
+Jul 28 12:12:53 batch-01 worker[4038]: INFO processed batch 1194 in 404ms
+Jul 28 12:13:19 batch-01 worker[4095]: INFO processed batch 1357 in 1566ms
+Jul 28 12:13:25 batch-01 worker[4065]: INFO processed batch 1180 in 1114ms
+Jul 28 12:13:31 batch-01 worker[4051]: INFO processed batch 1266 in 1986ms
+Jul 28 12:13:42 batch-01 worker[4002]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:14:01 batch-01 worker[4057]: INFO processed batch 1252 in 699ms
+Jul 28 12:14:11 batch-01 worker[4091]: INFO processed batch 1376 in 606ms
+Jul 28 12:14:32 batch-01 worker[4048]: ERROR failed to acquire lock for batch 1200 after 10860ms
+Jul 28 12:14:38 batch-01 worker[4002]: INFO processed batch 963 in 2552ms
+Jul 28 12:14:43 batch-01 worker[4099]: ERROR failed to acquire lock for batch 1200 after 29612ms
+Jul 28 12:14:58 batch-01 worker[4026]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:15:24 batch-01 worker[4035]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:15:33 batch-01 worker[4035]: WARN queue depth 21775 exceeds threshold 10000
+Jul 28 12:15:48 batch-01 worker[4064]: INFO processed batch 1376 in 2295ms
+Jul 28 12:16:13 batch-01 worker[4048]: INFO processed batch 1317 in 2456ms
+Jul 28 12:16:25 batch-01 worker[4065]: INFO processed batch 1139 in 2060ms
+Jul 28 12:16:33 batch-01 worker[4008]: WARN queue depth 12606 exceeds threshold 10000
+Jul 28 12:16:47 batch-01 worker[4042]: INFO processed batch 1230 in 294ms
+Jul 28 12:17:12 batch-01 worker[4075]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:17:19 batch-01 worker[4035]: INFO processed batch 1398 in 1142ms
+Jul 28 12:17:37 batch-01 worker[4056]: INFO processed batch 1013 in 163ms
+Jul 28 12:18:00 batch-01 worker[4059]: INFO processed batch 1334 in 252ms
+Jul 28 12:18:19 batch-01 worker[4073]: WARN queue depth 22016 exceeds threshold 10000
+Jul 28 12:18:45 batch-01 worker[4009]: INFO processed batch 996 in 2362ms
+Jul 28 12:18:56 batch-01 worker[4032]: ERROR failed to acquire lock for batch 1120 after 10893ms
+Jul 28 12:19:20 batch-01 worker[4061]: INFO processed batch 1212 in 489ms
+Jul 28 12:19:46 batch-01 worker[4018]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:20:02 batch-01 worker[4012]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:20:10 batch-01 worker[4058]: INFO processed batch 1046 in 2007ms
+Jul 28 12:20:28 batch-01 worker[4099]: INFO processed batch 1181 in 496ms
+Jul 28 12:20:36 batch-01 worker[4010]: ERROR failed to acquire lock for batch 1233 after 16385ms
+Jul 28 12:20:55 batch-01 worker[4060]: INFO processed batch 1334 in 928ms
+Jul 28 12:21:18 batch-01 worker[4007]: WARN queue depth 16298 exceeds threshold 10000
+Jul 28 12:21:37 batch-01 worker[4012]: INFO processed batch 1089 in 806ms
+Jul 28 12:21:46 batch-01 worker[4023]: INFO processed batch 1227 in 2036ms
+Jul 28 12:22:02 batch-01 worker[4014]: WARN queue depth 38254 exceeds threshold 10000
+Jul 28 12:22:30 batch-01 worker[4029]: INFO processed batch 1223 in 2574ms
+Jul 28 12:22:40 batch-01 worker[4010]: INFO processed batch 1228 in 1541ms
+Jul 28 12:23:09 batch-01 worker[4019]: INFO processed batch 1328 in 578ms
+Jul 28 12:23:25 batch-01 worker[4032]: ERROR failed to acquire lock for batch 1267 after 26984ms
+Jul 28 12:23:39 batch-01 worker[4022]: INFO processed batch 1250 in 397ms
+Jul 28 12:23:49 batch-01 worker[4018]: INFO processed batch 1050 in 1905ms
+Jul 28 12:24:07 batch-01 worker[4099]: ERROR failed to acquire lock for batch 912 after 6717ms
+Jul 28 12:24:13 batch-01 worker[4057]: WARN queue depth 22405 exceeds threshold 10000
+Jul 28 12:24:18 batch-01 worker[4020]: INFO processed batch 1012 in 1686ms
+Jul 28 12:24:47 batch-01 worker[4011]: INFO processed batch 1006 in 1804ms
+Jul 28 12:24:59 batch-01 worker[4026]: WARN queue depth 30176 exceeds threshold 10000
+Jul 28 12:25:05 batch-01 worker[4086]: WARN queue depth 23812 exceeds threshold 10000
+Jul 28 12:25:31 batch-01 worker[4076]: INFO processed batch 1178 in 172ms
+Jul 28 12:25:51 batch-01 worker[4080]: INFO processed batch 1217 in 1468ms
+Jul 28 12:26:04 batch-01 worker[4093]: INFO processed batch 1183 in 2179ms
+Jul 28 12:26:32 batch-01 worker[4017]: INFO processed batch 1211 in 121ms
+Jul 28 12:27:01 batch-01 worker[4086]: INFO processed batch 994 in 968ms
+Jul 28 12:27:11 batch-01 worker[4092]: INFO processed batch 1110 in 631ms
+Jul 28 12:27:32 batch-01 worker[4055]: INFO processed batch 1160 in 2126ms
+Jul 28 12:27:56 batch-01 worker[4053]: ERROR failed to acquire lock for batch 1046 after 6396ms
+Jul 28 12:28:17 batch-01 worker[4031]: INFO processed batch 1398 in 1828ms
+Jul 28 12:28:29 batch-01 worker[4030]: INFO processed batch 1089 in 2173ms
+Jul 28 12:28:34 batch-01 worker[4079]: INFO processed batch 1275 in 2011ms
+Jul 28 12:28:46 batch-01 worker[4051]: ERROR failed to acquire lock for batch 1330 after 27061ms
+Jul 28 12:29:08 batch-01 worker[4013]: INFO processed batch 1111 in 963ms
+Jul 28 12:29:29 batch-01 worker[4029]: INFO processed batch 1126 in 1268ms
+Jul 28 12:29:51 batch-01 worker[4069]: INFO processed batch 1370 in 1114ms
+Jul 28 12:30:00 batch-01 worker[4010]: INFO processed batch 1048 in 2004ms
+Jul 28 12:30:27 batch-01 worker[4038]: INFO processed batch 1153 in 1609ms
+Jul 28 12:30:44 batch-01 worker[4062]: INFO processed batch 1168 in 2007ms
+Jul 28 12:30:58 batch-01 worker[4042]: INFO processed batch 1269 in 276ms
+Jul 28 12:31:15 batch-01 worker[4042]: INFO processed batch 1242 in 1706ms
+Jul 28 12:31:35 batch-01 worker[4084]: WARN queue depth 23258 exceeds threshold 10000
+Jul 28 12:32:03 batch-01 worker[4042]: WARN queue depth 24730 exceeds threshold 10000
+Jul 28 12:32:12 batch-01 worker[4050]: INFO processed batch 1344 in 2496ms
+Jul 28 12:32:37 batch-01 worker[4049]: INFO processed batch 1028 in 1656ms
+Jul 28 12:32:53 batch-01 worker[4049]: WARN queue depth 18505 exceeds threshold 10000
+Jul 28 12:33:11 batch-01 worker[4010]: INFO processed batch 942 in 932ms
+Jul 28 12:33:21 batch-01 worker[4092]: ERROR failed to acquire lock for batch 1007 after 19000ms
+Jul 28 12:33:31 batch-01 worker[4073]: INFO processed batch 1240 in 1836ms
+Jul 28 12:33:46 batch-01 worker[4072]: WARN queue depth 14719 exceeds threshold 10000
+Jul 28 12:33:54 batch-01 worker[4085]: INFO processed batch 1332 in 1187ms
+Jul 28 12:34:22 batch-01 worker[4053]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:34:39 batch-01 worker[4069]: INFO processed batch 1106 in 1148ms
+Jul 28 12:34:59 batch-01 worker[4034]: ERROR failed to acquire lock for batch 1166 after 14201ms
+Jul 28 12:35:25 batch-01 worker[4065]: WARN queue depth 15175 exceeds threshold 10000
+Jul 28 12:35:43 batch-01 worker[4062]: WARN queue depth 21850 exceeds threshold 10000
+Jul 28 12:35:50 batch-01 worker[4087]: INFO processed batch 1192 in 1305ms
+Jul 28 12:35:59 batch-01 worker[4088]: INFO processed batch 1331 in 1802ms
+Jul 28 12:36:20 batch-01 worker[4054]: INFO processed batch 998 in 2370ms
+Jul 28 12:36:33 batch-01 worker[4034]: INFO processed batch 962 in 544ms
+Jul 28 12:36:44 batch-01 worker[4008]: INFO processed batch 1255 in 2308ms
+Jul 28 12:36:52 batch-01 worker[4053]: ERROR failed to acquire lock for batch 1385 after 12853ms
+Jul 28 12:37:08 batch-01 worker[4093]: ERROR failed to acquire lock for batch 1190 after 27388ms
+Jul 28 12:37:29 batch-01 worker[4080]: INFO processed batch 1170 in 304ms
+Jul 28 12:37:53 batch-01 worker[4048]: ERROR failed to acquire lock for batch 1031 after 26778ms
+Jul 28 12:38:17 batch-01 worker[4052]: INFO processed batch 1300 in 1355ms
+Jul 28 12:38:34 batch-01 worker[4075]: INFO processed batch 1228 in 1019ms
+Jul 28 12:38:46 batch-01 worker[4092]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:39:00 batch-01 worker[4080]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:39:27 batch-01 worker[4077]: INFO processed batch 1346 in 1518ms
+Jul 28 12:39:45 batch-01 worker[4097]: ERROR failed to acquire lock for batch 1223 after 7164ms
+Jul 28 12:39:56 batch-01 worker[4011]: INFO processed batch 1006 in 429ms
+Jul 28 12:40:20 batch-01 worker[4065]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 12:40:25 batch-01 worker[4017]: INFO processed batch 1311 in 1919ms
+Jul 28 12:40:53 batch-01 worker[4061]: INFO processed batch 924 in 314ms
+Jul 28 12:41:03 batch-01 worker[4008]: INFO processed batch 1346 in 286ms
+Jul 28 12:41:28 batch-01 worker[4011]: INFO processed batch 1119 in 1858ms
+Jul 28 12:41:50 batch-01 worker[4044]: WARN queue depth 28398 exceeds threshold 10000
+Jul 28 12:42:11 batch-01 worker[4084]: WARN queue depth 26254 exceeds threshold 10000
+Jul 28 12:42:40 batch-01 worker[4011]: INFO processed batch 923 in 1216ms
+Jul 28 12:43:01 batch-01 worker[4043]: WARN queue depth 12472 exceeds threshold 10000
+Jul 28 12:43:07 batch-01 worker[4081]: WARN queue depth 25707 exceeds threshold 10000
+Jul 28 12:43:16 batch-01 worker[4075]: INFO processed batch 1321 in 940ms
+Jul 28 12:43:43 batch-01 worker[4093]: INFO processed batch 1237 in 660ms
+Jul 28 12:44:02 batch-01 worker[4100]: INFO processed batch 1218 in 2220ms
+Jul 28 12:44:07 batch-01 worker[4002]: INFO processed batch 1120 in 2359ms
+Jul 28 12:44:32 batch-01 worker[4072]: INFO processed batch 943 in 2487ms
+Jul 28 12:45:02 batch-01 worker[4055]: INFO processed batch 1032 in 1687ms
+Jul 28 12:45:08 batch-01 worker[4036]: INFO processed batch 907 in 970ms
+Jul 28 12:45:15 batch-01 worker[4050]: INFO processed batch 919 in 933ms
+Jul 28 12:45:28 batch-01 worker[4090]: WARN queue depth 37325 exceeds threshold 10000
+Jul 28 12:45:45 batch-01 worker[4033]: WARN queue depth 33765 exceeds threshold 10000
+Jul 28 12:46:11 batch-01 worker[4062]: WARN queue depth 19922 exceeds threshold 10000
+Jul 28 12:46:26 batch-01 worker[4026]: INFO processed batch 1170 in 1859ms
+Jul 28 12:46:48 batch-01 worker[4001]: INFO processed batch 1022 in 2480ms
+Jul 28 12:47:12 batch-01 worker[4047]: INFO processed batch 1332 in 1881ms
+Jul 28 12:47:25 batch-01 worker[4034]: INFO processed batch 1172 in 1454ms
+Jul 28 12:47:36 batch-01 worker[4029]: INFO processed batch 924 in 816ms
+Jul 28 12:47:52 batch-01 worker[4002]: INFO processed batch 1145 in 2505ms
+Jul 28 12:48:03 batch-01 worker[4004]: WARN queue depth 37808 exceeds threshold 10000
+Jul 28 12:48:10 batch-01 worker[4094]: INFO processed batch 913 in 300ms
+Jul 28 12:48:17 batch-01 worker[4048]: INFO processed batch 1106 in 2395ms
+Jul 28 12:48:35 batch-01 worker[4062]: ERROR failed to acquire lock for batch 1008 after 20527ms
+Jul 28 12:49:00 batch-01 worker[4074]: INFO processed batch 1252 in 972ms
+Jul 28 12:49:23 batch-01 worker[4009]: INFO processed batch 1207 in 325ms
+Jul 28 12:49:44 batch-01 worker[4021]: INFO processed batch 1000 in 2465ms
+Jul 28 12:50:10 batch-01 worker[4096]: ERROR failed to acquire lock for batch 921 after 27620ms
+Jul 28 12:50:33 batch-01 worker[4071]: WARN queue depth 37652 exceeds threshold 10000
+Jul 28 12:50:54 batch-01 worker[4078]: INFO processed batch 946 in 1991ms
+Jul 28 12:51:19 batch-01 worker[4088]: INFO processed batch 1276 in 1260ms
+Jul 28 12:51:26 batch-01 worker[4078]: INFO processed batch 974 in 240ms
+Jul 28 12:51:51 batch-01 worker[4092]: INFO processed batch 1331 in 2272ms
+Jul 28 12:52:00 batch-01 worker[4092]: INFO processed batch 1219 in 1024ms
+Jul 28 12:52:12 batch-01 worker[4075]: INFO processed batch 1060 in 857ms
+Jul 28 12:52:28 batch-01 worker[4098]: INFO processed batch 1364 in 278ms
+Jul 28 12:52:48 batch-01 worker[4016]: INFO processed batch 1381 in 947ms
+Jul 28 12:53:11 batch-01 worker[4017]: WARN queue depth 26684 exceeds threshold 10000
+Jul 28 12:53:24 batch-01 worker[4051]: INFO processed batch 1183 in 955ms
+Jul 28 12:53:42 batch-01 worker[4003]: INFO processed batch 1324 in 2578ms
+Jul 28 12:54:01 batch-01 worker[4063]: WARN queue depth 38681 exceeds threshold 10000
+Jul 28 12:54:16 batch-01 worker[4084]: ERROR failed to acquire lock for batch 935 after 18469ms
+Jul 28 12:54:34 batch-01 worker[4074]: INFO processed batch 1101 in 1373ms
+Jul 28 12:55:00 batch-01 worker[4019]: WARN queue depth 38156 exceeds threshold 10000
+Jul 28 12:55:21 batch-01 worker[4002]: ERROR failed to acquire lock for batch 915 after 16980ms
+Jul 28 12:55:32 batch-01 worker[4089]: ERROR failed to acquire lock for batch 1016 after 20111ms
+Jul 28 12:55:46 batch-01 worker[4030]: INFO processed batch 1089 in 1243ms
+Jul 28 12:56:01 batch-01 worker[4057]: WARN queue depth 17821 exceeds threshold 10000
+Jul 28 12:56:20 batch-01 worker[4045]: INFO processed batch 991 in 213ms
+Jul 28 12:56:50 batch-01 worker[4051]: WARN queue depth 28502 exceeds threshold 10000
+Jul 28 12:57:19 batch-01 worker[4065]: INFO processed batch 1162 in 194ms
+Jul 28 12:57:38 batch-01 worker[4003]: WARN queue depth 20631 exceeds threshold 10000
+Jul 28 12:58:01 batch-01 worker[4059]: WARN queue depth 12770 exceeds threshold 10000
+Jul 28 12:58:24 batch-01 worker[4039]: WARN queue depth 27570 exceeds threshold 10000
+Jul 28 12:58:53 batch-01 worker[4049]: INFO processed batch 1260 in 2599ms
+Jul 28 12:59:08 batch-01 worker[4015]: WARN queue depth 24064 exceeds threshold 10000
+Jul 28 12:59:33 batch-01 worker[4047]: INFO processed batch 1052 in 343ms
+Jul 28 12:59:45 batch-01 worker[4057]: INFO processed batch 976 in 2431ms
+Jul 28 13:00:07 batch-01 worker[4001]: WARN queue depth 23596 exceeds threshold 10000
+Jul 28 13:00:22 batch-01 worker[4006]: ERROR failed to acquire lock for batch 1123 after 22437ms
+Jul 28 13:00:42 batch-01 worker[4063]: INFO processed batch 1170 in 2460ms
+Jul 28 13:00:59 batch-01 worker[4083]: INFO processed batch 1100 in 1487ms
+Jul 28 13:01:21 batch-01 worker[4093]: INFO processed batch 983 in 683ms
+Jul 28 13:01:44 batch-01 worker[4000]: ERROR failed to acquire lock for batch 1203 after 19489ms
+Jul 28 13:02:13 batch-01 worker[4034]: WARN queue depth 19801 exceeds threshold 10000
+Jul 28 13:02:25 batch-01 worker[4041]: INFO processed batch 1175 in 2452ms
+Jul 28 13:02:30 batch-01 worker[4046]: INFO processed batch 1395 in 2513ms
+Jul 28 13:02:48 batch-01 worker[4008]: WARN queue depth 23012 exceeds threshold 10000
+Jul 28 13:03:03 batch-01 worker[4041]: INFO processed batch 1077 in 1314ms
+Jul 28 13:03:11 batch-01 worker[4013]: INFO processed batch 1016 in 1192ms
+Jul 28 13:03:21 batch-01 worker[4047]: INFO processed batch 1088 in 881ms
+Jul 28 13:03:51 batch-01 worker[4048]: WARN queue depth 11020 exceeds threshold 10000
+Jul 28 13:04:02 batch-01 worker[4011]: INFO processed batch 1030 in 557ms
+Jul 28 13:04:07 batch-01 worker[4090]: INFO processed batch 1292 in 1128ms
+Jul 28 13:04:30 batch-01 worker[4050]: WARN queue depth 26200 exceeds threshold 10000
+Jul 28 13:05:00 batch-01 worker[4074]: INFO processed batch 1048 in 2214ms
+Jul 28 13:05:13 batch-01 worker[4070]: INFO processed batch 1141 in 1210ms
+Jul 28 13:05:22 batch-01 worker[4001]: INFO processed batch 920 in 250ms
+Jul 28 13:05:38 batch-01 worker[4071]: INFO processed batch 1104 in 2119ms
+Jul 28 13:05:52 batch-01 worker[4078]: INFO processed batch 1021 in 546ms
+Jul 28 13:06:04 batch-01 worker[4055]: INFO processed batch 931 in 1866ms
+Jul 28 13:06:19 batch-01 worker[4060]: ERROR failed to acquire lock for batch 908 after 18576ms
+Jul 28 13:06:36 batch-01 worker[4078]: INFO processed batch 1065 in 1218ms
+Jul 28 13:06:59 batch-01 worker[4047]: ERROR failed to acquire lock for batch 1343 after 7268ms
+Jul 28 13:07:13 batch-01 worker[4035]: INFO processed batch 947 in 1438ms
+Jul 28 13:07:21 batch-01 worker[4089]: WARN queue depth 37257 exceeds threshold 10000
+Jul 28 13:07:49 batch-01 worker[4016]: WARN queue depth 38425 exceeds threshold 10000
+Jul 28 13:08:01 batch-01 worker[4050]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 13:08:12 batch-01 worker[4008]: INFO processed batch 958 in 1182ms
+Jul 28 13:08:37 batch-01 worker[4072]: ERROR disk write failed: No space left on device (/var/lib/batch)
+Jul 28 13:08:57 batch-01 worker[4003]: INFO processed batch 1199 in 2074ms
+Jul 28 13:09:16 batch-01 worker[4069]: INFO processed batch 1309 in 1546ms
+Jul 28 13:09:29 batch-01 worker[4052]: INFO processed batch 1142 in 328ms
+Jul 28 13:09:39 batch-01 worker[4043]: ERROR failed to acquire lock for batch 1388 after 29890ms
+Jul 28 13:10:09 batch-01 worker[4095]: WARN queue depth 24013 exceeds threshold 10000

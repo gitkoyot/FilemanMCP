@@ -30,8 +30,12 @@ public class LogsProperties {
 
     /**
      * Root directory containing the log files. All other paths are relative to it.
+     *
+     * <p>
+     * Defaults to the {@code sample_logs} fixture committed with this project so a fresh
+     * checkout has something to read. Point it at a real directory on a real host.
      */
-    private Path directory = Path.of("logs");
+    private Path directory = Path.of("sample_logs");
 
     /**
      * Glob patterns deciding which files count as log files when no explicit pattern is

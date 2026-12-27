@@ -4,6 +4,10 @@
 # Log file
 *.log
 
+# ...except the sample_logs fixture, which is committed on purpose: it is the default
+# fileman.logs.directory and the only thing a fresh checkout has to read.
+!sample_logs/**
+
 # BlueJ files
 *.ctxt
 

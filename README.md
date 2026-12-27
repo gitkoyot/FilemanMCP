@@ -77,7 +77,17 @@ used when present but are not required.
 
 ```bash
 ./gradlew build
+./gradlew bootRun
+```
 
+That works with no arguments: the default log directory is `sample_logs/`, a committed
+fixture of five fake microservices logging in five different formats. See
+[sample_logs/README.md](sample_logs/README.md) for a step-by-step end-to-end walkthrough
+against it — every tool, with the numbers you should get back.
+
+On a real host, point it somewhere real:
+
+```bash
 java -jar build/libs/fileman-mcp-0.0.1-SNAPSHOT.jar \
   --fileman.logs.directory=/var/log/myapp
 ```
@@ -90,7 +100,7 @@ SERVER_PORT=8080 \
 java -jar build/libs/fileman-mcp-0.0.1-SNAPSHOT.jar
 ```
 
-Smoke-test it without an MCP client:
+Smoke-test it without an MCP client (these hit the fixture as-is):
 
 ```bash
 curl 'http://localhost:8080/api/server/info'
@@ -106,6 +116,10 @@ curl 'http://localhost:8080/api/system/processes?sortBy=MEMORY&limit=10'
 If `fileman.logs.directory` does not exist the application still starts — it logs a warning
 and every log tool returns a clear error. That is deliberate: a mistyped path should not
 prevent you from reaching `get_server_info` or the metrics tools to find out why.
+
+> **After a fresh clone, run `python3 sample_logs/generate.py sample_logs`.** Git does not
+> preserve modification times, so every fixture file arrives stamped with the checkout time
+> and the `modifiedSince` examples stop distinguishing anything until you refresh them.
 
 ## Connecting an MCP client
 
@@ -347,7 +361,7 @@ usual Spring Boot mechanisms (`--key=value`, `KEY_WITH_UNDERSCORES`, external
 
 | Key                         | Default                           | Purpose                                                                                                                                                            |
 |-----------------------------|-----------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `directory`                 | `./logs`                          | **The only directory the server may read.** Set this per host.                                                                                                     |
+| `directory`                 | `./sample_logs`                   | **The only directory the server may read.** Defaults to the committed fixture; set this per host.                                                                  |
 | `include-globs`             | `*.log`, `*.txt`, `*.out`, `*.gz` | What counts as a log file when the caller supplies no pattern and does not pass `allFiles`.                                                                        |
 | `max-lines`                 | `2000`                            | Ceiling on lines per read/tail call.                                                                                                                               |
 | `max-files`                 | `500`                             | Ceiling on files per listing.                                                                                                                                      |

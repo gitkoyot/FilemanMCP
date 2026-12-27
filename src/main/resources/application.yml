@@ -37,9 +37,10 @@ server:
 
 fileman:
   logs:
-    # The single directory this server may read. Override per host, e.g. with
+    # The single directory this server may read. Defaults to the committed sample_logs
+    # fixture so a fresh checkout is immediately explorable; override per host with
     # FILEMAN_LOGS_DIRECTORY=/var/log/myapp or --fileman.logs.directory=/var/log/myapp.
-    directory: ./logs
+    directory: ./sample_logs
     include-globs:
       - "*.log"
       - "*.txt"
