@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * <p>
  * The log directory is pointed at the JVM temp directory so the test does not depend on
- * {@code ./logs} existing on the machine running the build.
+ * {@code ./sample_logs} existing on the machine running the build.
  */
 @SpringBootTest(properties = "fileman.logs.directory=${java.io.tmpdir}")
 class FilemanMcpApplicationTests {

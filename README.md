@@ -536,15 +536,15 @@ so they run in well under a second.
 
 | Component              | Version                           |
 |------------------------|-----------------------------------|
-| Spring Boot            | 4.1.0                             |
-| Spring AI (MCP server) | 2.0.0                             |
+| Spring Boot            | 4.2.1                             |
+| Spring AI (MCP server) | 2.1.1                             |
 | Java                   | 21                                |
-| Gradle wrapper         | 9.6.1                             |
-| OSHI                   | 7.3.0                             |
-| springdoc-openapi      | 3.0.3                             |
-| Lombok                 | managed by the Boot BOM (1.18.46) |
+| Gradle wrapper         | 9.9.4                             |
+| OSHI                   | 7.9.1                             |
+| springdoc-openapi      | 3.3.1                             |
+| Lombok                 | managed by the Boot BOM (1.18.48) |
 
-These versions are coupled: **Spring AI 2.0 requires Spring Boot 4.x**, and springdoc 3.x
+These versions are coupled: **Spring AI 2.1 is built against Spring Boot 4.2**, and springdoc 3.x
 is the Spring Boot 4 line (2.x is for Boot 3.x). Downgrading Boot means downgrading Spring
 AI to 1.1.x as well.
 

@@ -104,20 +104,20 @@ Break one of these and the change is wrong regardless of whether it compiles.
 
 | Component         | Version | Constraint                                   |
 |-------------------|---------|----------------------------------------------|
-| Spring Boot       | 4.1.0   | Spring AI 2.0 **requires** Boot 4.x.         |
-| Spring AI         | 2.0.0   | Boot 3.x would force Spring AI 1.1.x.        |
-| springdoc-openapi | 3.0.3   | 3.x is the Boot 4 line; 2.x is for Boot 3.x. |
+| Spring Boot       | 4.2.1   | Spring AI 2.1 is built against Boot 4.2.     |
+| Spring AI         | 2.1.1   | Boot 3.x would force Spring AI 1.1.x.        |
+| springdoc-openapi | 3.3.1   | 3.x is the Boot 4 line; 2.x is for Boot 3.x. |
 | Java              | 21      | Toolchain in `build.gradle`.                 |
-| OSHI              | 7.3.0   | 7.x removed `getResidentSetSize()`.          |
-| Lombok            | managed | Version comes from the Boot BOM (1.18.46).   |
-| Gradle wrapper    | 9.6.1   | —                                            |
+| OSHI              | 7.9.1   | 7.x removed `getResidentSetSize()`.          |
+| Lombok            | managed | Version comes from the Boot BOM (1.18.48).   |
+| Gradle wrapper    | 9.9.4   | —                                            |
 
 Two API details that are easy to get wrong from memory:
 
 - MCP annotations live in **`org.springframework.ai.mcp.annotation`** (`McpTool`,
   `McpToolParam`) — *not* `org.springaicommunity.*` (the old incubator) and not
-  `...mcp.server.annotation` (which some blog posts claim). Verified against the v2.0.0
-  sources.
+  `...mcp.server.annotation` (which some blog posts claim). Verified against the 2.1.1
+  jar.
 - `@McpToolParam` has **no `name()` attribute**. Parameter names come from reflection, which
   works because the Spring Boot Gradle plugin compiles with `-parameters`. If you ever
   replace that plugin, add the flag explicitly or every tool schema loses its argument names.
@@ -232,7 +232,7 @@ Any change ships with tests.
 - `SinceParserTest` — every accepted spelling of `modifiedSince`, and the rejection message.
 - `FilemanMcpApplicationTests` — context starts and all three surfaces are wired, and
   `get_server_info` reflects the running configuration. It overrides
-  `fileman.logs.directory=${java.io.tmpdir}` so the build does not depend on `./logs`
+  `fileman.logs.directory=${java.io.tmpdir}` so the build does not depend on `./sample_logs`
   existing.
 
 **`sample_logs/` is a fixture, not a test dependency.** It is the default
